@@ -141,6 +141,8 @@
 第一步用到了二次多项式的二阶导数为常数。对所有 $i,j$ 都成立，故 $D^2p=0$。于是 $p$ 是仿射函数，在三个不共线顶点为零，只能恒为零。
 
 这说明自由度映射 $\mathcal L:P_2(T)\to\R^6$ 的核为 $\{0\}$。又 $\dim P_2(T)=1+2+3=6$，秩零度定理给出 $\dim\operatorname{im}\mathcal L=6$，所以任给六个数都有且只有一个原像。
+\sub{局部基函数的构造}
+取两个独立重心坐标 $r,s$，记 $(m_1,\ldots,m_6)=(1,r,s,r^2,rs,s^2)$，令 $M_{ij}=\ell_i(m_j)$。由上述双射性知 $M$ 可逆。要使 $\phi_j=\sum_k c_{kj}m_k$ 满足 $\ell_i(\phi_j)=\delta_{ij}$，只需解 $Mc_j=e_j$。因此 $M^{-1}$ 的各列就是局部基的系数。
 \begin{question}{2(b) · 连续形式}
 在 $\Omega=(0,1)^2$ 上考虑夹持双调和方程 $\Delta^2 u=f$，边界条件为 $u=\p_n u=0$。证明对任意 $w,v\in H_0^2(\Omega)$，采用 Frobenius 矩阵内积时有
 \[
@@ -178,19 +180,25 @@
 \]
 求 $u_h\in M_h^0$，使 $a_h(u_h,v_h)=(f,v_h)_\Omega$ 对每个 $v_h\in M_h^0$ 成立。
 \end{question}
-\sub{(b) 分片双线性形式}
-取 $M_h^0$ 为分片 $P_2$ 空间，内顶点值和按同一法向定义的边中点法向导数分别共享，边界上两类自由度置零。对 $S=H,\Delta$ 分别求 $u_h^S\in M_h^0$，使任意 $v_h\in M_h^0$ 满足
+\sub{(b) 由离散方程求 $u_h$}
+消去边界自由度后，记全局基为 $\Phi_1,\ldots,\Phi_M$。令 $u_h^S=\sum_{j=1}^M U_j^S\Phi_j$，逐一取 $v_h=\Phi_i$。由双线性性，对 $S=H,\Delta$ 得
 \[
- \sum_{T\in\Th}(L_S u_h^S,L_S v_h)_T=(f,v_h)_\Omega,\qquad
- L_H=D^2,\quad L_\Delta=\Delta .
+ A_S U^S=F,\qquad (A_S)_{ij}=a_S(\Phi_j,\Phi_i),\qquad F_i=(f,\Phi_i)_\Omega .
 \]
-这里导数逐单元计算。$M_h^0$ 一般不含于 $H_0^2$，分部积分产生的内边项未必抵消。
-取两个独立重心坐标 $r,s$，记 $(m_1,\ldots,m_6)=(1,r,s,r^2,rs,s^2)$，令 $M_{ij}=\ell_i(m_j)$。第 (a) 问保证 $M$ 可逆。要使 $\phi_j=\sum_k c_{kj}m_k$ 满足 $\ell_i(\phi_j)=\delta_{ij}$，只需解 $Mc_j=e_j$。因此 $M^{-1}$ 的各列就是局部基的系数。由于二阶导数为常数，两个单元矩阵分别为
+$M_h^0$ 一般不含于 $H_0^2$，分部积分的内边项未必抵消，因此两种矩阵须分别组装。
+记本单元的对偶基为 $\phi_i$。二阶导数为常数，故单元矩阵和载荷为
 \[
  K^H_{ij}=|T|\,D^2\phi_i:D^2\phi_j,\quad
- K^\Delta_{ij}=|T|\,\Delta\phi_i\,\Delta\phi_j,\quad F_i=\int_T f\phi_i\dx .
+ K^\Delta_{ij}=|T|\,\Delta\phi_i\,\Delta\phi_j,\quad F_i^T=\int_T f\phi_i\dx .
 \]
 全局边按顶点编号从小到大定向，单位切向逆时针旋转 $90^\circ$ 得固定法向。按共享自由度累加上述矩阵与载荷，再消去边界自由度。
+\[
+ \boxed{\displaystyle u_h^H(x)=\sum_{j=1}^M(A_H^{-1}F)_j\Phi_j(x)}
+ \qquad
+ \boxed{\displaystyle u_h^\Delta\text{ 存在}\ \Longleftrightarrow\
+ F\perp\ker A_\Delta} .
+\]
+左式由下文正定性保证。右式由 $A_\Delta$ 对称得到。若载荷相容且核非零，则特解加任意核向量仍是解。对 (c) 的三个网格，$u_h^H$ 的数值见下一页，$a_\Delta$ 格式因载荷不相容而无解。
 \begin{question}{2(c) · 右端项与可解性}
 令 $g(t)=t^2(1-t)^2$，$u(x,y)=g(x)g(y)$。由精确解求 $f$，证明 Hessian 格式 $a_H$ 的离散解存在且唯一，并判断拉普拉斯格式 $a_\Delta$ 与 Morley 元结合是否可行。
 \end{question}
@@ -223,7 +231,7 @@ $g'=2t(1-t)(1-2t)$，$g''=2-12t+12t^2$，$g^{(4)}=24$。因 $g,g'$ 在两端为�
 $\big(\sum_{T\in\Th}\norm{D^2(u-u_h)}_{L^2(T)}^2\big)^{1/2}$ 及观测阶。提交代码和结果表。
 \end{question}
 \sub{(c) 用中心顶点基函数检验相容条件}
-上页的非零核函数 $\phi$ 满足 $a_\Delta(v_h,\phi)=0$。若 $(f,\phi)\ne0$，则本题右端不满足相容条件，离散方程无解。
+上页的核函数 $\phi$ 满足 $a_\Delta(v_h,\phi)=0$。因此检验 $(f,\phi)$ 是否为零。
 每格取左下至右上的对角线。令 $\delta=1/N$，以中心为原点、以 $\delta$ 为长度单位。中心周围六个三角形经交换坐标或反射后归为两类，这些变换保持 $f$ 不变。两类基函数如下。
 \[
 \begin{array}{ccl}
@@ -253,18 +261,22 @@ $\big(\sum_{T\in\Th}\norm{D^2(u-u_h)}_{L^2(T)}^2\big)^{1/2}$ 及观测阶。提�
  \int_B f_\delta\phi_B=\tfrac54-\tfrac{12}5\delta^2+\tfrac{44}{35}\delta^4 .
 \]
 乘以面积变换因子 $\delta^2$，按 $4:2$ 的片数求和，得 $(f,\phi)=\delta^2(5-12\delta^2+\tfrac{404}{35}\delta^4)>0$，因为 $\delta\le1/4$。因此本题的拉普拉斯格式无解。
-\sub{三级网格的计算结果}
+\sub{三级网格的离散解与误差}
 内顶点共 $(N-1)^2$ 个，内部水平边和竖直边各 $N(N-1)$ 条，另有 $N^2$ 条对角线。因此消去边界数据后，自由度数为 $(N-1)^2+2N(N-1)+N^2=(2N-1)^2$。
 
 令 $h=\sqrt2/N$，$E_H^2=\sum_T\|D^2(u-u_h^H)\|_{L^2(T)}^2$，矩阵范数计入两次混合项。全文观测阶为 $\log_2(E_N/E_{2N})$，列在细网格行。
-\tabstart{rrrrrr}
+\tabstart{rrrrrrr}
 \toprule
-$N$ & $h$ & 自由度数 & $(f,\phi)$ & $E_H$ & 阶\\ \midrule
-4&0.353553&49&0.26844308&0.05332357&—\\
-8&0.176777&225&0.07523935&0.02886661&0.8854\\
-16&0.088388&961&0.01934883&0.01479947&0.9639\\ \bottomrule
+$N$ & $h$ & 自由度 & $(f,\phi)$ & $u_h^H(\tfrac12,\tfrac12)$ & $E_H$ & 阶\\ \midrule
+4&0.353553&49&0.26844308&0.0069675866&0.05332357&—\\
+8&0.176777&225&0.07523935&0.0047537818&0.02886661&0.8854\\
+16&0.088388&961&0.01934883&0.0041256711&0.01479947&0.9639\\ \bottomrule
 \tabend
-另取 $N=32$ 复核，$E_H=0.00745194$，观测阶 $0.9899$，与一阶收敛预期一致。
+$(f,\phi)$ 是载荷，中心点数值解趋近精确值 $1/256$。例如 $N=4$ 时，在 $0\le y\le x\le1/4$ 上，
+\[
+ u_h^H(x,y)\approx0.00028953x-0.00562189y-0.00115811x^2+0.04497512xy+0.02248756y^2 .
+\]
+完整单元系数见 \texttt{q2\_uh\_N*.csv}。另取 $N=32$ 复核，$E_H=0.00745194$，观测阶 $0.9899$，与一阶收敛预期一致。
 
 \newpage
 \src{Note3 第 11、15–16 页\quad 多项式因子与 Argyris 元}

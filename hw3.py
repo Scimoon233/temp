@@ -88,7 +88,36 @@ def plate_data(X):
     return f, np.column_stack((dda*b, np.sqrt(2)*da*db, a*ddb))
 
 
-def morley(N, order=8):
+def export_morley(N, P, T, E, ids, normals, free, uh, coefficients):
+    """导出全局自由度及每个三角形上的物理坐标多项式，包括边界数据。"""
+    with open(f'q2_dofs_N{N}.csv', 'w', newline='', encoding='utf-8') as stream:
+        out = csv.writer(stream)
+        out.writerow(['id', 'type', 'x', 'y', 'nx', 'ny', 'boundary', 'value'])
+        for k, pt in enumerate(P):
+            out.writerow([k, 'vertex', *pt, '', '', int(not free[k]), uh[k]])
+        for j, edge in enumerate(E):
+            k = len(P) + j
+            out.writerow([k, 'normal', *P[edge].mean(axis=0), *normals[j],
+                          int(not free[k]), uh[k]])
+    with open(f'q2_uh_N{N}.csv', 'w', newline='', encoding='utf-8') as stream:
+        out = csv.writer(stream)
+        out.writerow(['cell', 'x0', 'y0', 'x1', 'y1', 'x2', 'y2',
+                      'c00', 'c10', 'c01', 'c20', 'c11', 'c02'])
+        for k, (tri, I, C) in enumerate(zip(T, ids, coefficients)):
+            X = P[tri]
+            # r,s = (x-x0,y-y0) 乘以重心坐标梯度矩阵的转置。
+            G = geometry(X)[0][1:]
+            c = C @ uh[I]
+            linear = G.T @ c[1:3]
+            quad = G.T @ np.array([[c[3], c[4]/2], [c[4]/2, c[5]]]) @ G
+            # 物理坐标展开 c00 + c10*x + c01*y + c20*x² + c11*xy + c02*y²。
+            constant = c[0] - linear @ X[0] + X[0] @ quad @ X[0]
+            linear = linear - 2*quad @ X[0]
+            out.writerow([k, *X.ravel(), constant, *linear, quad[0,0],
+                          2*quad[0,1], quad[1,1]])
+
+
+def morley(N, order=8, export=False):
     P, T, E, TE, bv, be, i, j = mesh(N, 2)
     nv = len(P)
     ids = np.column_stack((T, nv+TE))
@@ -104,6 +133,7 @@ def morley(N, order=8):
     mid = (np.eye(3)[i, 1:] + np.eye(3)[j, 1:])/2
     value = np.array([[1,0,0,0,0,0], [1,1,0,1,0,0], [1,0,1,0,0,1]])
     Hs, As, Ds, Fs, dets = [], [], [], [], []
+    coefficients = []
     for tri, ed in zip(T, TE):
         X = P[tri]
         G, det = geometry(X)
@@ -113,6 +143,8 @@ def morley(N, order=8):
         deriv = np.column_stack((np.zeros(3), dr, ds, 2*rm*dr,
                                  sm*dr+rm*ds, 2*sm*ds))
         C = np.linalg.inv(np.vstack((value, deriv)))  # 每列是一个对偶基函数
+        if export:
+            coefficients.append(C)
         Hmon = np.array([2*np.outer(a,a), np.outer(a,b)+np.outer(b,a),
                          2*np.outer(b,b)])
         H = C[3:].T @ np.column_stack((Hmon[:,0,0], np.sqrt(2)*Hmon[:,0,1],
@@ -137,6 +169,10 @@ def morley(N, order=8):
     assert abs(load - (5/N**2 - 12/N**4 + 404/(35*N**6))) < 1.e-12
     assert load > 1.e-10
     uh = constrained(A, F, free)
+    if export:
+        export_morley(N, P, T, E, ids, normals, free, uh, coefficients)
+        residual = np.linalg.norm((A @ uh - F)[free])/np.linalg.norm(F[free])
+        print(f'N={N}, uh(1/2,1/2)={uh[center]:.12f}, relative residual={residual:.3e}')
     err = 0.
     for tri, I, H, det in zip(T, ids, Hs, dets):
         diff = plate_data(L @ P[tri])[1] - uh[I] @ H
@@ -289,7 +325,7 @@ def report(name, method, levels, d, errors, details):
 
 
 if __name__ == '__main__':
-    report('q2_morley', morley, (4,8,16), 2, ['broken_Hessian'],
+    report('q2_morley', lambda n: morley(n, export=True), (4,8,16), 2, ['broken_Hessian'],
            ['center_vertex_load', 'free_dofs'])
     report('q6_stokes', stokes, (4,8,16), 2, ['velocity_H1_semi', 'pressure_L2'],
            ['P1_P1_mean_zero_pressure_nullity'])
