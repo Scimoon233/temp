@@ -2,8 +2,10 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage[margin=22mm,top=23mm,bottom=22mm,headheight=23pt,headsep=7mm,footskip=11mm]{geometry}
 \usepackage{amsmath,amssymb,mathtools,booktabs,fontspec,fancyhdr,xcolor}
+\usepackage{lastpage}
+\usepackage{tcolorbox}
 \usepackage[unicode,hidelinks]{hyperref}
-\hypersetup{pdftitle={有限元方法 · 作业三},pdfsubject={推导、证明与数值实验}}
+\hypersetup{pdftitle={有限元方法 · 作业三 · 题解对照版},pdfsubject={题目复述、理论推导与数值实验}}
 \setmainfont{Noto Serif CJK SC}
 \setsansfont{Noto Sans CJK SC}
 \XeTeXlinebreaklocale "zh"
@@ -14,9 +16,9 @@
 \definecolor{rulec}{HTML}{A6BBC4}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\sffamily\small\bfseries\color{ink}有限元方法\quad {\color{teal}作业三}}
-\fancyhead[R]{\sffamily\small\color{muted}2026 秋冬\quad / \quad 推导与数值实验}
+\fancyhead[R]{\sffamily\small\color{muted}2026 秋冬\quad / \quad \hyperlink{q01.1}{题解对照版\quad · \quad 目录}}
 \fancyfoot[L]{\sffamily\footnotesize\color{muted}\source}
-\fancyfoot[R]{\sffamily\small\bfseries\color{teal}\thepage\quad/\quad 11}
+\fancyfoot[R]{\sffamily\small\bfseries\color{teal}\thepage\quad/\quad \pageref*{LastPage}}
 \renewcommand{\headrule}{\hbox to\headwidth{\color{rulec}\leaders\hrule height .5pt\hfill}}
 \newcommand{\source}{}
 \newcommand{\src}[1]{\renewcommand{\source}{#1}}
@@ -44,14 +46,27 @@
 \linespread{1.12}
 \setlength{\emergencystretch}{2em}
 \raggedbottom
+\definecolor{pale}{HTML}{EDF4F8}
+\definecolor{labelblue}{HTML}{215278}
+\newtcolorbox{question}[1]{colframe=pale,colback=pale,coltext=ink,boxrule=0pt,arc=1pt,
+ boxsep=0pt,left=9pt,right=9pt,top=6pt,bottom=6pt,before skip=6pt,after skip=4pt,
+ before upper={\small\setlength{\parskip}{2pt}\setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}\setlength{\abovedisplayshortskip}{2pt}\setlength{\belowdisplayshortskip}{2pt}{\sffamily\bfseries\color{labelblue}题目 #1}\enspace}}
+\newcommand{\jump}[2]{\hyperlink{q#1.1}{\textcolor{labelblue}{\textsf{#1\enspace #2}}}}
 \begin{document}
 \setlength{\abovedisplayskip}{6pt}
 \setlength{\belowdisplayskip}{6pt}
 \setlength{\abovedisplayshortskip}{3pt}
 \setlength{\belowdisplayshortskip}{5pt}
-\src{Note3 第 3、5、10、11、17 页\quad 仿射变换、逆估计与 Morley 元}
+\src{Note3 第 3、5、10 页\quad 仿射变换与逆估计}
 \pdfbookmark[1]{01 逆估计}{q01}
 \topic{01}{逆估计中的形状条件}
+\begin{question}{1(a)}
+设三角形 $T$ 的直径为 $h_T$，内切圆半径为 $\rho_T$，$p\in P_1(T)$。参考三角形 $\TT$ 的三个顶点为 $(0,0),(1,0),(0,1)$，且 $T=b+B\TT$。从 $P_1(\TT)$ 上的范数等价出发，证明
+\[
+  \norm{\grad p}_{L^2(T)}\le C\norm{B^{-1}}_2\norm p_{L^2(T)} .
+\]
+若 $h_T/\rho_T\le\gamma$，说明为何能把右端写成 $C_\gamma h_T^{-1}\norm p_{L^2(T)}$。
+\end{question}
 \sub{(a) 从参考三角形回到物理单元}
 令 $F(\hat x)=b+B\hat x$，$\hat p=p\circ F\in P_1(\TT)$。在这个固定的有限维空间中，$H^1$ 范数和 $L^2$ 范数等价。先用全范数控制梯度半范数，得到
 \[
@@ -90,8 +105,28 @@
 \]
 其中 $C_\gamma=C_{\TT}\gamma/\sqrt 2$，与单元尺寸无关。
 
+\vfill
+\sub{按题号跳转}
+{\small\color{muted}浅蓝底为题目复述。点击题名可跳至对应解答，点击页眉“目录”返回本页。}
+\par\smallskip
+{\small\renewcommand{\arraystretch}{1.4}
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}rlr@{}}
+\toprule
+\jump{01}{逆估计} & 1 & \jump{05}{对称梯度与 Korn 不等式} & 8 \\
+\jump{02}{Morley 元与双调和方程} & 2–4 & \jump{06}{Stokes 方程} & 9–12 \\
+\jump{03}{Argyris 元的连续性} & 5 & \jump{07}{三角形上的迹不等式} & 13 \\
+\jump{04}{九次四面体元} & 6–7 & \jump{08}{最低阶 Nédélec 棱元} & 14–16 \\
+\bottomrule
+\end{tabular*}}
+\newpage
+\src{Note3 第 11、16–17 页\quad 局部唯一可解性与双调和方程}
 \pdfbookmark[1]{02 Morley 元}{q02}
 \topic{02}{Morley 元与夹持双调和问题}
+\begin{question}{2(a)}
+在三角形 $T$ 上取 $P_2(T)$ 为形函数空间。每条边 $e$ 固定单位法向 $n_e$，中点记为 $m_e$。Morley 元的六个自由度是三个顶点值和三条边上的 $\p_{n_e}p(m_e)$。
+
+假设六个自由度都为零。由顶点值和中点法向导数分别求出切向、法向导数的边积分，用散度定理推出 $D^2p=0$。据此说明任给六个自由度的值为何恰好确定一个 $p\in P_2(T)$。
+\end{question}
 \sub{(a) 六个自由度唯一确定二次多项式}
 设六个自由度全为零。沿边 $e=[a,b]$ 取单位切向 $t=(b-a)/|e|$。切向导数的积分只需两个端点值。又因 $p$ 至多二次，$\p_{n_e}p(m_e+\xi t)=\alpha+\beta\xi$。在 $[-|e|/2,|e|/2]$ 上积分时奇次项抵消，所以
 \[
@@ -106,9 +141,12 @@
 第一步用到了二次多项式的二阶导数为常数。对所有 $i,j$ 都成立，故 $D^2p=0$。于是 $p$ 是仿射函数，在三个不共线顶点为零，只能恒为零。
 
 这说明自由度映射 $\mathcal L:P_2(T)\to\R^6$ 的核为 $\{0\}$。又 $\dim P_2(T)=1+2+3=6$，秩零度定理给出 $\dim\operatorname{im}\mathcal L=6$，所以任给六个数都有且只有一个原像。
-\newpage
-\src{Note3 第 16–17 页\quad 非协调离散\qquad 数值实现见 hw3.py 中的 morley}
-\topic{02}{连续恒等式与 Morley 离散}
+\begin{question}{2(b) · 连续形式}
+在 $\Omega=(0,1)^2$ 上考虑夹持双调和方程 $\Delta^2 u=f$，边界条件为 $u=\p_n u=0$。证明对任意 $w,v\in H_0^2(\Omega)$，采用 Frobenius 矩阵内积时有
+\[
+   (D^2w,D^2v)_\Omega=(\Delta w,\Delta v)_\Omega .
+\]
+\end{question}
 \sub{(b) 连续空间中的恒等式}
 先取 $w,v\in C_c^\infty(\Omega)$。对每个 $i,j$，在 $i,j$ 方向各分部积分一次，得
 \[
@@ -129,6 +167,17 @@
  \int_{\p\Omega}\big[v\,\p_n(\Delta u)-(\Delta u)\p_n v\big]\ds
  =(D^2u,D^2v)_\Omega .
 \]
+\newpage
+\src{Note3 第 16–17 页\quad 非协调离散\qquad 数值实现见 hw3.py 中的 morley}
+\topic{02}{两种变分形式的离散与判定}
+\begin{question}{2(b) · 离散形式}
+在同一剖分 $\Th$ 上组装 $M_h^0$。相邻单元共享顶点值和按相同法向定义的边自由度，边界顶点和边界边的自由度置零。分别选用
+\[
+ a_H(w,v)=\sum_{T\in\Th}\int_T D^2w:D^2v\dx,\qquad
+ a_\Delta(w,v)=\sum_{T\in\Th}\int_T(\Delta w)(\Delta v)\dx .
+\]
+求 $u_h\in M_h^0$，使 $a_h(u_h,v_h)=(f,v_h)_\Omega$ 对每个 $v_h\in M_h^0$ 成立。
+\end{question}
 \sub{(b) 分片双线性形式}
 取 $M_h^0$ 为分片 $P_2$ 空间，内顶点值和按同一法向定义的边中点法向导数分别共享，边界上两类自由度置零。对 $S=H,\Delta$ 分别求 $u_h^S\in M_h^0$，使任意 $v_h\in M_h^0$ 满足
 \[
@@ -142,6 +191,9 @@
  K^\Delta_{ij}=|T|\,\Delta\phi_i\,\Delta\phi_j,\quad F_i=\int_T f\phi_i\dx .
 \]
 全局边按顶点编号从小到大定向，单位切向逆时针旋转 $90^\circ$ 得固定法向。按共享自由度累加上述矩阵与载荷，再消去边界自由度。
+\begin{question}{2(c) · 右端项与可解性}
+令 $g(t)=t^2(1-t)^2$，$u(x,y)=g(x)g(y)$。由精确解求 $f$，证明 Hessian 格式 $a_H$ 的离散解存在且唯一，并判断拉普拉斯格式 $a_\Delta$ 与 Morley 元结合是否可行。
+\end{question}
 \sub{(c) 右端项与 Hessian 格式的正定性}
 $g'=2t(1-t)(1-2t)$，$g''=2-12t+12t^2$，$g^{(4)}=24$。因 $g,g'$ 在两端为零，$u=g(x)g(y)$ 满足夹持条件。展开双调和算子得到
 \[
@@ -154,10 +206,7 @@ $g'=2t(1-t)(1-2t)$，$g''=2-12t+12t^2$，$g^{(4)}=24$。因 $g,g'$ 在两端为�
 若 $a_H(v_h,v_h)=0$，则每个非负项 $|T|\,|D^2v_h|_F^2$ 都为零，所以各片为仿射函数。公共边 $[a,b]$ 上两侧的切向导数均为 $(v_h(b)-v_h(a))/|b-a|$，法向导数也因中点自由度相同而相等。于是两侧梯度相同，又在 $a$ 处取值相同，故是同一仿射函数。
 
 逐边传递可知 $v_h$ 在整个正方形上仿射，边界上三个不共线顶点的零值使其恒为零。因此 $a_H$ 对称正定，消元后的方阵可逆，对任意载荷都有唯一离散解。
-\newpage
-\src{Note3 第 17 页\quad Morley 元\qquad 数值实现见 hw3.py 中的 morley}
-\topic{02}{拉普拉斯格式的相容性与误差比较}
-\sub{(c) 为什么有非零核，以及本题为何无解}
+\sub{(c) 拉普拉斯格式的非零核}
 对任意分片二次函数，$\Delta v_h$ 在单元上为常数。利用散度定理和法向导数的中点积分公式，
 \[
  |T|\Delta v_h=\int_T\diver(\grad v_h)\dx
@@ -166,7 +215,15 @@ $g'=2t(1-t)(1-2t)$，$g''=2-12t+12t^2$，$g^{(4)}=24$。因 $g,g'$ 在两端为�
 \]
 取中心顶点基函数 $\phi$，其中心值为 $1$，其余顶点值和全部边自由度为零。上式说明每片 $\Delta\phi=0$，故 $\phi$ 是非零核函数。若方程有解，用 $\phi$ 测试必有 $(f,\phi)=a_\Delta(u_h,\phi)=0$。下面检验这一必要条件。
 
-\sub{中心基函数的载荷}
+\newpage
+\src{Note3 第 17 页\quad Morley 元\qquad 数值实现见 hw3.py 中的 morley}
+\topic{02}{拉普拉斯格式的相容性与误差比较}
+\begin{question}{2(c) · 数值比较}
+将单位正方形均分为 $N\times N$ 个小正方形，每格沿相同方向的对角线剖分。取 $N=4,8,16$，检验 $a_\Delta$ 格式的可行性。对 $a_H$ 格式计算分片 Hessian 误差
+$\big(\sum_{T\in\Th}\norm{D^2(u-u_h)}_{L^2(T)}^2\big)^{1/2}$ 及观测阶。提交代码和结果表。
+\end{question}
+\sub{(c) 用中心顶点基函数检验相容条件}
+上页的非零核函数 $\phi$ 满足 $a_\Delta(v_h,\phi)=0$。若 $(f,\phi)\ne0$，则本题右端不满足相容条件，离散方程无解。
 每格取左下至右上的对角线。令 $\delta=1/N$，以中心为原点、以 $\delta$ 为长度单位。中心周围六个三角形经交换坐标或反射后归为两类，这些变换保持 $f$ 不变。两类基函数如下。
 \[
 \begin{array}{ccl}
@@ -213,16 +270,24 @@ $N$ & $h$ & 自由度数 & $(f,\phi)$ & $E_H$ & 阶\\ \midrule
 \src{Note3 第 11、15–16 页\quad 多项式因子与 Argyris 元}
 \pdfbookmark[1]{03 Argyris 元}{q03}
 \topic{03}{Argyris 空间的 $C^1$ 连续性}
+\begin{question}{3(a)}
+设 $\Th$ 是多边形区域 $\Omega$ 的协调三角剖分，$V_h^A$ 由分片五次多项式组成。每个顶点共享函数值、梯度和 Hessian 的三个独立分量，每条边中点共享沿固定单位法向的导数。记公共边 $e=[a,b]$ 两侧多项式为 $p^+,p^-$，单位切向和法向为 $t,n$，中点为 $m$。
+
+令 $r=(p^+-p^-)|_e$。求 $r,\p_t r,\p_t^2r$ 在两端的值，并用次数和零点重数证明两侧函数在整条边上相等。
+\end{question}
+\sub{(a) 函数迹的六个端点条件}
 设 $d=p^+-p^-$，公共边 $e$ 按弧长参数化为 $x(\xi)=a+\xi t$，$0\le\xi\le L=|b-a|$。两侧使用相同的切向 $t$ 和法向 $n$。顶点共享的自由度给出
 \[
  d(z)=0,\qquad \grad d(z)=0,\qquad D^2d(z)=0,\qquad z=a,b .
 \]
-\sub{(a) 函数迹的六个端点条件}
 对 $r(\xi)=d(x(\xi))\in P_5([0,L])$，在两个端点均有
 \[
  r=d=0,\qquad r'=t^\top\grad d=0,\qquad r''=t^\top D^2d\,t=0 .
 \]
 把 $r$ 在 $\xi=0$ 处作多项式展开，前三项系数 $r(0),r'(0),r''(0)/2$ 全为零，故 $\xi^3\mid r$。在另一端同理有 $(\xi-L)^3\mid r$。两因子互素，乘积次数为 $6$，超过 $5$，故 $r\equiv0$。对这一恒等式求导还得到 $\p_t p^+=\p_t p^-$。
+\begin{question}{3(b)}
+对 $s=\p_n(p^+-p^-)|_e\in P_4(e)$，列出五个标量条件，说明哪些来自顶点混合方向导数、哪个来自中点。证明 $s\equiv0$，再比较两侧梯度的切向和法向分量。
+\end{question}
 \sub{(b) 法向导数迹的五个条件}
 令 $s(\xi)=n^\top\grad d(x(\xi))\in P_4([0,L])$。五个标量条件按来源分别为
 \[
@@ -235,6 +300,9 @@ $N$ & $h$ & 自由度数 & $(f,\phi)$ & $E_H$ & 阶\\ \midrule
  \grad p^+-\grad p^- = t\,r'+n\,s=0\qquad\text{于整条 }e .
 \]
 
+\begin{question}{3(c)}
+证明 $V_h^A\subset C^1(\overline\Omega)$。解释在内边和顶点处各片的一阶 Taylor 展开为何有相同的值和梯度，以及分片梯度如何连续延拓到 $\overline\Omega$。
+\end{question}
 \sub{(c) 拼接后的一阶可微性与梯度连续性}
 取 $x_0\in\overline\Omega$。若 $x_0$ 在内边相对内部，以上两步说明两个相邻多项式在此有公共值 $c$ 与公共梯度 $G$。若 $x_0$ 是顶点，同样的结论直接来自所有关联单元共享的顶点自由度。边界点只考虑区域内的相邻单元。
 
@@ -249,8 +317,27 @@ $N$ & $h$ & 自由度数 & $(f,\phi)$ & $E_H$ & 阶\\ \midrule
  |\grad p_T(x)-G|\le M|x-x_0| .
 \]
 前式给出内点处的可微性，后式对所有相邻单元同时成立，故梯度连续延拓至闭域，$V_h^A\subset C^1(\overline\Omega)$。
+
+\newpage
+\src{Note2 第 8–9 页、Note3 第 11 页\quad 唯一可解性与多项式因子引理}
 \pdfbookmark[1]{04 三维九次四面体元}{q04}
 \topic{04}{三维九次 {\fontspec{DejaVu Sans}Ženíšek} 四面体元}
+\begin{question}{4(a)}
+设非退化四面体 $T$ 上的形函数空间为 $P_9(T)$。每条棱取两个垂直于棱的正交单位向量 $s,t$，每个面取单位法向 $n$ 和正交单位切向 $u,v$，公共棱和公共面上的方向取法一致。对 $p\in P_9(T)$，自由度如下。
+\par\smallskip
+{\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{@{}ll@{}}
+\toprule
+位置 & 函数值或导数\\\midrule
+每个顶点 & $D^\alpha p,\quad 0\le|\alpha|\le4$\\
+每条棱的中点 & $\p_s p,\ \p_t p$\\
+每条棱的两个三等分点 & 每点取 $\p_{ss}p,\ \p_{st}p,\ \p_{tt}p$\\
+每个面的重心 & $p$ 及 $\p_u^i\p_v^j\p_n p,\quad i,j\ge0,\ i+j\le2$\\
+四面体重心 & $p$ 和 $\grad p$ 的三个分量\\\bottomrule
+\end{tabular}}
+\par\smallskip
+分别计算顶点、棱、面和单元内部的自由度数，验证总数等于 $\dim P_9(T)$。
+\end{question}
 \sub{(a) 自由度计数}
 对顶点处 $|\alpha|\le4$ 的三维多重指标，添加 $\alpha_4=4-|\alpha|$，就变为四个非负整数之和等于 $4$，故每顶点有 $\binom73=35$ 个数据。同理面重心处 $\p_n p$ 的切向偏导共有 $\binom42=6$ 个。每棱中点取两个一阶导数，两个三等分点各取三个二阶导数。每个面重心还要计入函数值。
 \[
@@ -259,9 +346,9 @@ $N$ & $h$ & 自由度数 & $(f,\phi)$ & $E_H$ & 阶\\ \midrule
  \underbrace{4(1+6)}_{\text{面}}+
  \underbrace{(1+3)}_{\text{内部}}=140+48+28+4=220=\binom{12}3=\dim P_9(T) .
 \]
-\newpage
-\src{Note2 第 8–9 页、Note3 第 11 页\quad 唯一可解性与多项式因子引理}
-\topic{04}{由棱到面，再到四面体内部}
+\begin{question}{4(b)}
+设上述自由度全部为零。沿任意一条棱，对 $k=0,1,2$ 分析 $\p_s^i\p_t^j p$（$i+j=k$）的次数和两端点的零点重数，再结合棱内取值，证明这些多项式在整条棱上恒为零。
+\end{question}
 \sub{(b) 棱上的零点重数}
 设所有自由度为零。固定一条棱，以 $\tau$ 表示沿棱的单位切向，$s,t$ 为与棱垂直的两个正交方向。令 $w=(\p_s^i\p_t^j p)|_e$，$k=i+j\le2$。则 $\deg w\le9-k$。在每个端点，
 \[
@@ -276,6 +363,17 @@ $k$ & 次数上界 & 每端重数 & 棱内附加零点 & 总重数下界\\\midru
 2&7&3&两个三等分点&8\\\bottomrule
 \tabend
 每行的总重数都超过次数上界，故这些 $w$ 在棱上恒为零。沿 $\tau$ 对恒等式求导，还能得到 $\p_\tau p,\p_{\tau\tau}p,\p_{\tau s}p,\p_{\tau t}p$ 都为零。因 $(\tau,s,t)$ 构成正交基，任意一、二阶方向导数均为这些零量及已知横向导数的线性组合。
+\newpage
+\src{Note2 第 8–9 页、Note3 第 11 页\quad 唯一可解性与多项式因子引理}
+\topic{04}{由棱到面，再到四面体内部}
+\begin{question}{4(c)}
+令 $b_F$ 为面 $F$ 上三个重心坐标的乘积。利用 (b) 证明
+\[
+ p|_F=b_F^3 c,\quad c\text{ 为常数},\qquad
+ (\p_n p)|_F=b_F^2r,\quad r\in P_2(F).
+\]
+由面重心的数据推出两个迹均为零，说明相邻四面体共享自由度为何保证跨面 $C^1$ 连续。
+\end{question}
 \sub{(c) 面上的两类迹及跨面连续性}
 固定面 $F$，以 $\mu_1,\mu_2,\mu_3$ 表示面内重心坐标，令 $b_F=\mu_1\mu_2\mu_3$。考察面内一条边 $\mu_i=0$。取 $\eta=\mu_i$ 和沿边坐标 $\xi$ 为面内仿射坐标。把多项式写成
 \[
@@ -299,6 +397,9 @@ $k$ & 次数上界 & 每端重数 & 棱内附加零点 & 总重数下界\\\midru
 因为 $B(z_F)>0$，每一步都可除以 $B$。二次多项式 $r$ 等于它在重心的二阶 Taylor 展开，故 $r\equiv0$。
 对相邻单元的两个多项式之差，只需公共面及其各棱、顶点的数据即可重复以上证明。函数迹相同给出两个切向导数相同，固定法向的导数也相同，所以梯度相同。结合第 3 题的局部 Taylor 论证，得到跨面 $C^1$ 连续性。
 
+\begin{question}{4(d)}
+记四面体的重心坐标为 $\lambda_1,\ldots,\lambda_4$。由四个面的结论推出 $p=(\lambda_1\lambda_2\lambda_3\lambda_4)^2q$，其中 $q\in P_1(T)$。用单元重心数据证明 $q=0$，并说明任给自由度值为何唯一确定一个形函数。
+\end{question}
 \sub{(d) 单元内部与唯一性}
 在面 $\lambda_i=0$ 上，先由 $p=0$ 得 $p=\lambda_i p_i$。对该式沿面法向求导并限制到面上，得 $0=(\p_n\lambda_i)p_i+\lambda_i\p_np_i=(\p_n\lambda_i)p_i$。因 $\grad\lambda_i$ 是非零法向量，故 $p_i$ 也在面上为零，$\lambda_i^2\mid p$。对四个面分别应用此结论，
 \[
@@ -308,9 +409,16 @@ $k$ & 次数上界 & 每端重数 & 棱内附加零点 & 总重数下界\\\midru
 单元重心 $z_T$ 处 $B_T(z_T)>0$。由 $p(z_T)=0$ 得 $q(z_T)=0$，再由 $0=\grad p(z_T)=B_T(z_T)\grad q$ 得 $\grad q=0$。所以 $q=0$，进而 $p=0$。结合 (a)，自由度映射为同维空间间的单射，故任给 $220$ 个值均有唯一形函数与之对应。
 
 \newpage
-\src{Note1 第 1–4 页\quad 弱形式与有限元空间\qquad Note3 第 21–23 页\quad 稳定性与零均值约束}
+\src{Note1 第 1–4 页\quad 分部积分与弱形式}
 \pdfbookmark[1]{05 对称梯度与 Korn 不等式}{q05}
 \topic{05}{线弹性中的对称梯度}
+\begin{question}{5(a)}
+设 $\Omega\subset\R^2$ 为有界连通多边形区域，定义对称梯度
+\[
+ \eps(v)=\tfrac12\big(\grad v+(\grad v)^\top\big).
+\]
+矩阵范数取 Frobenius 范数。求所有满足 $\eps(v)=0$ 的仿射位移 $v(x)=Ax+b$，并指出平移和转动各由哪些参数描述。
+\end{question}
 \sub{(a) 仿射刚体位移}
 对 $v(x)=Ax+b$，$\grad v=A$。由 $A+A^\top=0$ 逐项得到 $a_{11}=a_{22}=0$ 及 $a_{12}=-a_{21}$。记 $a_{21}=\omega$，全体解为
 \[
@@ -320,6 +428,13 @@ $k$ & 次数上界 & 每端重数 & 棱内附加零点 & 总重数下界\\\midru
 \]
 $b_1,b_2$ 表示两个方向的平移，$\omega$ 表示绕原点的无穷小转动。
 
+\begin{question}{5(b)}
+对 $v\in C_c^\infty(\Omega;\R^2)$，展开平方并分部积分，证明
+\[
+ 2\norm{\eps(v)}_{L^2}^2=\norm{\grad v}_{L^2}^2+\norm{\diver v}_{L^2}^2 .
+\]
+把恒等式推广到 $H_0^1(\Omega;\R^2)$，推导该空间上的 Korn 不等式。用 (a) 中的一个位移说明去掉边界条件后此不等式为何可能失效。
+\end{question}
 \sub{(b) 积分恒等式与 Korn 不等式}
 约定 $(\grad v)_{ij}=\p_jv_i$。对 $v\in C_c^\infty(\Omega;\R^2)$，逐项展开 Frobenius 范数，
 \[
@@ -345,8 +460,18 @@ $b_1,b_2$ 表示两个方向的平移，$\omega$ 表示绕原点的无穷小转�
 \]
 若去掉零边界条件，取 $v=(-x_2,x_1)^\top$，则 $\eps(v)=0$ 而 $\norm{\grad v}_{L^2}^2=2|\Omega|>0$，故连梯度半范数的估计也不成立。
 
+\newpage
+\src{Note1 第 1–4 页\quad 弱形式与有限元空间\qquad Note3 第 21–23 页\quad 稳定性与零均值约束}
 \pdfbookmark[1]{06 Stokes 方程}{q06}
 \topic{06}{对称梯度形式的 Stokes 方程}
+\begin{question}{6(a)}
+设黏度 $\nu>0$ 为常数，$\eps(u)=\tfrac12(\grad u+(\grad u)^\top)$。速度 $u$ 和压力 $p$ 满足
+\[
+ -\diver(2\nu\eps(u))+\grad p=f,\quad \diver u=0\quad\text{于 }\Omega,\qquad
+ u=0\quad\text{于 }\p\Omega .
+\]
+取 $V=H_0^1(\Omega;\R^2)$、$Q=\{q\in L^2(\Omega):\int_\Omega q\dx=0\}$。从动量方程和不可压缩条件推导混合弱形式，说明黏性项为何能写成 $2\nu(\eps(u),\eps(v))$，并解释压力零均值条件。
+\end{question}
 \sub{(a) 混合弱形式}
 令 $V=H_0^1(\Omega;\R^2)$，$Q=L_0^2(\Omega)=\{q\in L^2(\Omega):\int_\Omega q\dx=0\}$。记 $\sigma=2\nu\eps(u)$。用 $v\in V$ 测试动量方程，先对光滑函数逐分量分部积分，
 \[
@@ -364,9 +489,9 @@ $b_1,b_2$ 表示两个方向的平移，$\omega$ 表示绕原点的无穷小转�
 \]
 由于 $\int_\Omega\diver v\dx=0$，常数压力不影响动量方程，零均值固定这个常数。又 $\diver u\in Q$，可令 $q=\diver u$，故第二式确实推出 $\diver u=0$。
 
-\newpage
-\src{Note2 第 9 页\quad 二次 Lagrange 基\qquad Note1 算法 1、2 与第 3 节\quad 组装及稀疏存储}
-\topic{06}{Taylor–Hood 离散与矩阵组装}
+\begin{question}{6(b) · 离散空间与方程}
+在三角形网格上使用 Taylor–Hood 元，取连续分片二次速度和连续分片一次压力。写出离散空间和混合有限元方程。
+\end{question}
 \sub{(b) 离散空间和混合方程}
 记 $S_h^k=\{w\in C^0(\overline\Omega):w|_T\in P_k(T),\,T\in\Th\}$。选取
 \[
@@ -376,7 +501,13 @@ $b_1,b_2$ 表示两个方向的平移，$\omega$ 表示绕原点的无穷小转�
 \[
  2\nu(\eps(u_h),\eps(v_h))-(p_h,\diver v_h)-(q_h,\diver u_h)=(f,v_h).
 \]
-\sub{从标量基函数到速度块}
+\newpage
+\src{Note2 第 9 页\quad 二次 Lagrange 基\qquad Note1 算法 1、2 与第 3 节\quad 组装及稀疏存储}
+\topic{06}{Taylor–Hood 离散与矩阵组装}
+\begin{question}{6(b) · 矩阵与约束}
+写出 Taylor–Hood 离散的分块矩阵以及速度块和散度块的元素表达式。说明组装时如何施加速度的齐次边界条件和压力零均值约束。
+\end{question}
+\sub{(b) 从标量基函数到速度块}
 在三角形上，标量速度基为 $\lambda_i(2\lambda_i-1)$ 和 $4\lambda_i\lambda_j$（$i<j$），压力基为 $\lambda_i$。这六个二次基在三个顶点和三个边中点上分别取 Kronecker 数据。用乘积法则计算梯度，
 \[
  \grad[\lambda_i(2\lambda_i-1)]=(4\lambda_i-1)\grad\lambda_i,\qquad
@@ -418,6 +549,14 @@ $A_{a1,b2}=\nu\int_\Omega(\p_y\varphi_a)(\p_x\varphi_b)\dx$。反过来得到它
 \newpage
 \src{Taylor–Hood 元\quad 精确解与误差\qquad 数值实现见 hw3.py 中的 stokes}
 \topic{06}{解析载荷与误差阶}
+\begin{question}{6(c) · 精确解与右端项}
+取 $\nu=1$，$\Omega=(0,1)^2$。令
+\[
+ \psi=\sin^2(\pi x)\sin^2(\pi y),\qquad
+ u=(\p_y\psi,-\p_x\psi)^\top,\qquad p=\cos(\pi x)\cos(\pi y).
+\]
+验证不可压缩条件、边界条件和压力归一化条件，再由动量方程求出 $f$。
+\end{question}
 \sub{(c) 验证精确解并计算载荷}
 记 $s_x=\sin(\pi x)$，$c_x=\cos(\pi x)$，$S_x=\sin(2\pi x)$，$C_x=\cos(2\pi x)$，$y$ 方向同理。注意 $\p_x(s_x^2)=\pi S_x$，$\p_x S_x=2\pi C_x$。由 $u=(\p_y\psi,-\p_x\psi)^\top$，对 $\psi=s_x^2s_y^2$ 求导得
 \[
@@ -448,8 +587,11 @@ $A_{a1,b2}=\nu\int_\Omega(\p_y\varphi_a)(\p_x\varphi_b)\dx$。反过来得到它
  -2\pi^3(1-2C_y)S_x-\pi c_xs_y
  \end{pmatrix}} .
 \]
-\sub{(c) 观测阶与理论预期}
-沿用第 2 题的网格，计算 $E_u^2=\int_\Omega|\grad u-\grad u_h|_F^2\dx$ 和 $E_p^2=\int_\Omega|p-p_h|^2\dx$。表中最后三行是为检验压力阶而追加的加密结果。
+\begin{question}{6(c) · 数值测试}
+将区域均分为 $N\times N$ 个正方形，沿同一方向的对角线剖分，取 $N=4,8,16$。用 (b) 的方法求解，提交代码，列表报告 $|u-u_h|_{H^1}$、$\norm{p-p_h}_{L^2}$ 和各自的收敛阶，并与理论预期比较。
+\end{question}
+\sub{(c) 速度与压力的误差表}
+沿用第 2 题的网格，计算 $E_u^2=\int_\Omega|\grad u-\grad u_h|_F^2\dx$ 和 $E_p^2=\int_\Omega|p-p_h|^2\dx$。表中上三行对应题设网格，下三行为检验压力收敛阶的补充计算。
 \tabstart{rrrrrr}
 \toprule
 $N$ & $h$ & $E_u$ & 速度阶 & $E_p$ & 压力阶\\\midrule
@@ -460,20 +602,27 @@ $N$ & $h$ & $E_u$ & 速度阶 & $E_p$ & 压力阶\\\midrule
 64&0.022097&0.01002160&1.9976&0.00010555&2.3932\\
 128&0.011049&0.00250644&1.9994&0.00002526&2.0631\\\bottomrule
 \tabend
+\newpage
+\src{Note3 第 21–23 页\quad inf-sup 条件\qquad 数值实现见 hw3.py 中的 stokes}
+\topic{06}{收敛阶与等阶元检验}
+\begin{question}{6(c) · 收敛性}
+根据相邻两级网格的误差求观测收敛阶，判断 Taylor–Hood 元的速度与压力误差是否符合理论预期。
+\end{question}
+\sub{(c) 观测阶与理论预期}
 以最后两层压力误差为例，网格尺寸减半，观测阶为
 \[
  \frac{\log(E_{p,64}/E_{p,128})}{\log(h_{64}/h_{128})}
  \approx\log_2\!\left(\frac{1.05554\times10^{-4}}{2.52591\times10^{-5}}\right)
  \approx2.0631.
 \]
-在这族网格上，Taylor–Hood 元满足离散 inf-sup 条件，混合误差可由两个空间的最佳逼近误差控制。二次速度的 $H^1$ 插值误差为 $O(h^{3-1})$，一次压力的 $L^2$ 插值误差为 $O(h^{2})$，故
+这里引用 Taylor–Hood 元在该网格族上的标准离散 inf-sup 稳定性结论。结合混合有限元拟最优估计，误差可由两个空间的最佳逼近误差控制。二次速度的 $H^1$ 插值误差为 $O(h^{3-1})$，一次压力的 $L^2$ 插值误差为 $O(h^{2})$，故
 \[
  E_u+E_p\le Ch^2\big(|u|_{H^3}+|p|_{H^2}\big).
 \]
 速度趋于二阶。压力在题设网格上观测到约 $3.5$ 阶，继续加密到 $N=128$ 后降至 $2.0631$ 阶，与理论估计相符。仅凭前三层数据无法断言压力具有普遍的 $3.5$ 阶收敛性。
-\newpage
-\src{Note3 第 10–11、21–23 页\quad 迹不等式和 inf-sup 条件\qquad 数值实现见 hw3.py 中的 stokes}
-\topic{06}{等阶元的压力为什么不唯一}
+\begin{question}{6(c) · 等阶元}
+将速度空间改为连续分片一次向量场，压力仍取连续分片一次函数。验证 $[P_1]^2\times P_1$ 元能否求解本题的 Stokes 方程。
+\end{question}
 \sub{未稳定化的 $[P_1]^2\times P_1$ 元}
 把网格点 $(i/N,j/N)$ 按 $i+j$ 除以 $3$ 的余数着色。余数为 $0$ 时取压力值 $2$，其余取 $-1$，再作连续分片线性插值得 $q_h$。若一个小正方形左下角的指标和为 $k$，则右下角和左上角均为 $k+1$，右上角为 $k+2$。沿左下至右上的对角线剖分后，两片的三个顶点均恰有三种颜色。
 
@@ -489,8 +638,17 @@ $N$ & $h$ & $E_u$ & 速度阶 & $E_p$ & 压力阶\\\midrule
 因此若 $(u_h,p_h)$ 是解，则 $(u_h,p_h+cq_h)$ 对任意 $c\in\R$ 仍是解。此压力模式使离散 inf-sup 常数为零，零均值条件无法消除它。
 
 数值检验中，设 $B_1$ 为一次速度的散度块，$Q$ 为压力系数向量。联立 $B_1^\top Q=0$ 和 $m^\top Q=0$，得到零均值压力核的维数为 $(N+1)^2-\operatorname{rank}[B_1\ \ m]$。取 $N=4,8,16$ 时该维数均为 $7$。故未稳定化的等阶元无法唯一确定速度和压力对。
+\newpage
+\src{Note3 第 10–11 页\quad 迹不等式}
 \pdfbookmark[1]{07 迹不等式}{q07}
 \topic{07}{三角形上的迹不等式}
+\begin{question}{7(a)}
+设 $T$ 为非退化三角形，直径 $h_T$，内心 $z$，内切圆半径 $\rho_T$，且 $h_T/\rho_T\le\gamma$。目标是证明对任意 $v\in H^1(T)$ 有
+\[
+ \norm v_{L^2(\p T)}\le C_\gamma\left(h_T^{-1/2}\norm v_{L^2(T)}+h_T^{1/2}|v|_{H^1(T)}\right).
+\]
+先取 $v\in C^1(\overline T)$。对各边 $e$ 和 $x\in e$，求 $(x-z)\cdot n_e$，其中 $n_e$ 是单位外法向。将散度定理用于 $v^2(x)(x-z)$，把 $\rho_T\int_{\p T}v^2\ds$ 写成三角形内部的积分。
+\end{question}
 \sub{(a) 内心与散度定理}
 取 $v\in C^1(\overline T)$，记内心 $z$ 到边 $e$ 的垂足为 $z_e$。对 $x\in e$，有 $(x-z_e)\cdot n_e=0$，且 $z_e-z=\rho_Tn_e$，故 $(x-z)\cdot n_e=\rho_T$。再利用二维恒等式
 \[
@@ -503,6 +661,9 @@ $N$ & $h$ & $E_u$ & 速度阶 & $E_p$ & 压力阶\\\midrule
  =\int_T\diver\big(v^2(x-z)\big)\dx
  =2\int_Tv^2\dx+2\int_T v(x-z)\cdot\grad v\dx .
 \]
+\begin{question}{7(b)}
+用 $|x-z|\le h_T$、Cauchy–Schwarz 不等式和形状条件导出目标估计，解释常数为何只依赖于 $\gamma$。再利用光滑函数的稠密性，将边界限制延拓到 $H^1(T)$。
+\end{question}
 \sub{(b) 估计及向 $H^1$ 的延拓}
 记 $A=\norm v_{L^2(T)}$，$D=|v|_{H^1(T)}$。由 $|x-z|\le h_T$ 和 Cauchy–Schwarz 不等式，
 \[
@@ -520,6 +681,15 @@ $N$ & $h$ & $E_u$ & 速度阶 & $E_p$ & 压力阶\\\midrule
 \src{Note3 第 19–21 页\quad 最低阶 Nédélec 元与棱自由度}
 \pdfbookmark[1]{08 四面体棱元}{q08}
 \topic{08}{四面体上的最低阶 Nédélec 棱元}
+
+\begin{question}{8(a)}
+记四面体 $T$ 的顶点为 $a_i$，重心坐标为 $\lambda_i$（$1\le i\le4$）。第一族最低阶 Nédélec 元取
+\[
+ \mathcal N(T)=\{c+d\times x:c,d\in\R^3\},\qquad
+ \ell_{ij}(v)=\int_{e_{ij}}v\cdot t_{ij}\ds .
+\]
+棱 $e_{ij}$（$i<j$）由 $a_i$ 指向 $a_j$，$t_{ij}$ 为相应单位切向。证明 $\phi_{ij}=\lambda_i\grad\lambda_j-\lambda_j\grad\lambda_i$ 属于 $\mathcal N(T)$，计算它在六条有向棱上的线积分，并证明棱自由度唯一确定形函数。
+\end{question}
 \sub{(a) 基函数、线积分与唯一性}
 写 $\lambda_i=\alpha_i+g_i\cdot x$，其中 $g_i=\grad\lambda_i$ 为常向量。由向量三重积公式，
 \[
@@ -547,6 +717,9 @@ $N$ & $h$ & $E_u$ & 速度阶 & $E_p$ & 压力阶\\\midrule
  v=\sum_{i<j}\ell_{ij}(v)\phi_{ij}.
 \]
 
+\begin{question}{8(b)}
+两四面体共享面 $F$，公共棱采用相同定向。利用 (a) 的基函数证明，若 $F$ 上三条棱的自由度分别相等，两侧的切向分量就在整个面 $F$ 上相等。
+\end{question}
 \sub{(b) 公共面的切向迹}
 设公共面 $F$ 的单位法向为 $n$，切向投影为 $P_F=I-nn^\top$。记 $\mu_i=\lambda_i|_F$。对任意切向量 $\tau$，有 $\tau\cdot\grad\lambda_i=\p_\tau\mu_i$，故
 \[
@@ -561,6 +734,22 @@ $N$ & $h$ & $E_u$ & 速度阶 & $E_p$ & 压力阶\\\midrule
 \]
 两侧共享三条有向棱上的积分，故整个面上的切向分量一致。这里面切向迹可以随位置变化，三条棱的积分共同确定这个迹。
 
+\newpage
+\src{Note3 第 20 页\quad 棱元基函数\qquad 数值实现见 hw3.py 中的 nedelec}
+\topic{08}{单位立方体上的旋度方程}
+\begin{question}{8(c) · 精确解与载荷}
+在 $\Omega=(0,1)^3$ 上求解
+\[
+ \curl(\curl u)+u=f\quad\text{于 }\Omega,\qquad
+ n\times u=0\quad\text{于 }\p\Omega ,
+\]
+其中 $n$ 是单位外法向。给定精确解
+\[
+ u(x,y,z)=\big(\sin(\pi y)\sin(\pi z),\ \sin(\pi z)\sin(\pi x),\
+ \sin(\pi x)\sin(\pi y)\big)^\top .
+\]
+验证边界条件并计算右端项 $f$。
+\end{question}
 \sub{(c) 边界条件和右端项}
 记 $s_x=\sin(\pi x)$，$c_x=\cos(\pi x)$，其余坐标同理。精确解为 $u=(s_ys_z,s_zs_x,s_xs_y)^\top$。在 $x=0,1$ 上，第二、三分量均为零，故 $n\times u=0$。其余四面由循环置换同理可得。
 
@@ -573,9 +762,9 @@ $N$ & $h$ & $E_u$ & 速度阶 & $E_p$ & 压力阶\\\midrule
  \boxed{f=\curl(\curl u)+u=\grad(\diver u)-\Delta u+u=(1+2\pi^2)u} .
 \]
 
-\newpage
-\src{Note3 第 20 页\quad 棱元基函数\qquad 数值实现见 hw3.py 中的 nedelec}
-\topic{08}{旋度方程的离散与误差}
+\begin{question}{8(c) · 弱形式}
+写出上述边值问题的离散弱形式，用第一族最低阶 Nédélec 棱元组装并求解线性方程组。
+\end{question}
 \sub{(c) 离散弱形式}
 设 $H_0(\mathrm{curl};\Omega)$ 为向量场和旋度均平方可积、边界切向迹为零的空间，取
 \[
@@ -594,7 +783,13 @@ $N$ & $h$ & $E_u$ & 速度阶 & $E_p$ & 压力阶\\\midrule
 \]
 取 $v_h=u_h$ 时左边为 $H(\mathrm{curl})$ 范数的平方，故离散矩阵对称正定。
 
-\sub{网格、定向与组装}
+\newpage
+\src{Note3 第 20 页\quad 棱元基函数\qquad 数值实现见 hw3.py 中的 nedelec}
+\topic{08}{棱的定向、边界处理与数值结果}
+\begin{question}{8(c) · 组装}
+说明如何统一各单元上棱的定向，哪些棱自由度应置为零，以及如何得到线性方程组。
+\end{question}
+\sub{(c) 网格、定向与组装}
 沿每个坐标轴等分为 $N$ 段。设小立方体的最小坐标顶点为 $a$、边长为 $\delta=1/N$。对 $(1,2,3)$ 的每个排列 $\sigma$，用以下四个顶点构造一个四面体，
 \[
  a,\quad a+\delta e_{\sigma_1},\quad
@@ -616,6 +811,13 @@ $N$ & $h$ & $E_u$ & 速度阶 & $E_p$ & 压力阶\\\midrule
 \]
 按全局棱编号累加，消去边界棱，求解内部棱系数。
 
+\begin{question}{8(c) · 误差与观测阶}
+在至少三级逐次均匀加密的四面体网格上，计算
+\[
+ \norm{u-u_h}_{L^2(\Omega)},\qquad \norm{\curl(u-u_h)}_{L^2(\Omega)} .
+\]
+提交代码，并列表给出网格尺寸、两项误差和各自的观测收敛阶。
+\end{question}
 \sub{均匀加密结果}
 记 $E_0=\norm{u-u_h}_{L^2(\Omega)}$，$E_c=\norm{\curl(u-u_h)}_{L^2(\Omega)}$。
 \tabstart{rrrrrrr}
