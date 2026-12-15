@@ -119,164 +119,152 @@
 \bottomrule
 \end{tabular*}}
 \newpage
-\src{Note3 第 11、16–17 页\quad 局部唯一可解性与双调和方程}
+\src{Note3 第 11、16–17 页\quad 局部唯一可解性与 Morley 元}
 \pdfbookmark[1]{02 Morley 元}{q02}
-\topic{02}{Morley 元与夹持双调和问题}
-\begin{question}{2(a)}
-在三角形 $T$ 上取 $P_2(T)$ 为形函数空间。每条边 $e$ 固定单位法向 $n_e$，中点记为 $m_e$。Morley 元的六个自由度是三个顶点值和三条边上的 $\p_{n_e}p(m_e)$。
+\topic{02}{Morley 元的唯一可解性与双调和方程}
+\begin{question}{2(a) · 局部唯一可解性}
+设三角形 $T$ 上的形函数空间为 $P_2(T)$。对每条边 $e$ 固定单位法向 $n_e$，记 $m_e$ 为边中点。Morley 元的六个自由度为三个顶点处的函数值和三条边上的 $\p_{n_e}p(m_e)$。
 
-假设六个自由度都为零。由顶点值和中点法向导数分别求出切向、法向导数的边积分，用散度定理推出 $D^2p=0$。据此说明任给六个自由度的值为何恰好确定一个 $p\in P_2(T)$。
+设六个自由度均为零。由顶点值求切向导数的边积分，由中点值求法向导数的边积分，进而用散度定理证明 $D^2p=0$。说明为什么任意给定六个自由度的值，都恰有一个 $p\in P_2(T)$ 与之对应。
 \end{question}
-\sub{(a) 六个自由度唯一确定二次多项式}
-设六个自由度全为零。沿边 $e=[a,b]$ 取单位切向 $t=(b-a)/|e|$。切向导数的积分只需两个端点值。又因 $p$ 至多二次，$\p_{n_e}p(m_e+\xi t)=\alpha+\beta\xi$。在 $[-|e|/2,|e|/2]$ 上积分时奇次项抵消，所以
+\sub{第一步\quad 由顶点值求切向导数的边积分}
+任取一条边 $e=[a,b]$，记边长为 $L=|b-a|$，沿 $a$ 到 $b$ 的单位切向为 $t_e=(b-a)/L$。用弧长参数写成 $x(s)=a+st_e$，其中 $0\le s\le L$。由链式法则，
 \[
- \int_e\p_t p\ds=p(b)-p(a)=0,\qquad
- \int_e\p_{n_e}p\ds=|e|\p_{n_e}p(m_e)=0 .
+ \frac{\dd}{\dd s}p(x(s))=\grad p(x(s))\cdot t_e=\p_{t_e}p(x(s)).
 \]
-将 $\grad p=t\,\p_t p+n_e\,\p_{n_e}p$ 沿边积分，两个分量都为零。记外法向为 $\nu_e=\pm n_e$。对向量场 $(\p_i p)e_j$ 使用散度定理，其中 $e_j$ 是第 $j$ 个坐标单位向量，则
+沿边积分，用两个顶点的自由度 $p(a)=p(b)=0$，得到
 \[
- |T|\,\p_{ji}p=\int_T\p_j(\p_i p)\dx
- =\sum_{e\subset\p T}(\nu_e)_j\int_e\p_i p\ds=0 .
+ \int_e\p_{t_e}p\ds=\int_0^L\frac{\dd}{\dd s}p(a+st_e)\ds=p(b)-p(a)=0 .
 \]
-第一步用到了二次多项式的二阶导数为常数。对所有 $i,j$ 都成立，故 $D^2p=0$。于是 $p$ 是仿射函数，在三个不共线顶点为零，只能恒为零。
-
-这说明自由度映射 $\mathcal L:P_2(T)\to\R^6$ 的核为 $\{0\}$。又 $\dim P_2(T)=1+2+3=6$，秩零度定理给出 $\dim\operatorname{im}\mathcal L=6$，所以任给六个数都有且只有一个原像。
-\sub{局部基函数的构造}
-取两个独立重心坐标 $r,s$，记 $(m_1,\ldots,m_6)=(1,r,s,r^2,rs,s^2)$，令 $M_{ij}=\ell_i(m_j)$。由上述双射性知 $M$ 可逆。要使 $\phi_j=\sum_k c_{kj}m_k$ 满足 $\ell_i(\phi_j)=\delta_{ij}$，只需解 $Mc_j=e_j$。因此 $M^{-1}$ 的各列就是局部基的系数。
-\begin{question}{2(b) · 连续形式}
-在 $\Omega=(0,1)^2$ 上考虑夹持双调和方程 $\Delta^2 u=f$，边界条件为 $u=\p_n u=0$。证明对任意 $w,v\in H_0^2(\Omega)$，采用 Frobenius 矩阵内积时有
+\sub{第二步\quad 由中点值求法向导数的边积分}
+因为 $p\in P_2(T)$，$\grad p$ 的两个分量至多一次，且 $n_e$ 在整条边上固定。以中点为原点，可写成 $\p_{n_e}p(m_e+\xi t_e)=\alpha+\beta\xi$，其中 $\alpha=\p_{n_e}p(m_e)=0$。因此
 \[
-   (D^2w,D^2v)_\Omega=(\Delta w,\Delta v)_\Omega .
+ \int_e\p_{n_e}p\ds=\int_{-L/2}^{L/2}(\alpha+\beta\xi)\dd\xi
+ =L\p_{n_e}p(m_e)=0 .
 \]
-\end{question}
-\sub{(b) 连续空间中的恒等式}
-先取 $w,v\in C_c^\infty(\Omega)$。对每个 $i,j$，在 $i,j$ 方向各分部积分一次，得
+由于 $t_e,n_e$ 构成一组标准正交基，合并这两个积分，得到每条边上都有
 \[
- \int_\Omega w_{ij}v_{ij}\dx=-\int_\Omega w_j v_{iij}\dx
- =\int_\Omega w_{jj}v_{ii}\dx .
+ \int_e\grad p\ds=t_e\int_e\p_{t_e}p\ds+n_e\int_e\p_{n_e}p\ds=0 .
 \]
-两次边界项都因紧支撑而消失。对 $i,j$ 求和，左侧是 Hessian 的 Frobenius 内积，右侧可以分解为两个求和的乘积，
+\sub{第三步\quad 用散度定理证明 $D^2p=0$}
+记 $T$ 在边 $e$ 上的单位外法向为 $\nu_{T,e}=\pm n_e$，第 $j$ 个坐标单位向量为 $\mathbf e_j$。对向量场 $(\p_i p)\mathbf e_j$ 使用散度定理。因二阶导数在 $T$ 上为常数，故对 $i,j=1,2$，
 \[
- \sum_{i,j}\int_\Omega w_{ij}v_{ij}\dx
- =\int_\Omega\Big(\sum_j w_{jj}\Big)\Big(\sum_i v_{ii}\Big)\dx
- =(\Delta w,\Delta v)_\Omega .
+ |T|\,\p_{ji}p
+ =\int_T\p_j(\p_i p)\dx
+ =\sum_{e\subset\p T}(\nu_{T,e})_j\int_e\p_i p\ds=0 .
 \]
-取 $w_k,v_k\in C_c^\infty(\Omega)$ 在 $H^2$ 中分别趋于 $w,v\in H_0^2(\Omega)$。各二阶导数均在 $L^2$ 中收敛，由内积连续性，上式对 $w,v$ 仍成立。
-
-对光滑解将 $\Delta^2u=f$ 乘以 $v$，在边界上利用 $v=\p_n v=0$，得到
+由 $|T|>0$ 得 $D^2p=0$。于是 $\grad p$ 是常向量 $b_0$，可写成 $p(x)=c+b_0\cdot x$。设三个顶点为 $a_1,a_2,a_3$。从后两个顶点的值分别减去第一个顶点的值，得到
 \[
- (f,v)_\Omega=(\Delta u,\Delta v)_\Omega+
- \int_{\p\Omega}\big[v\,\p_n(\Delta u)-(\Delta u)\p_n v\big]\ds
- =(D^2u,D^2v)_\Omega .
+ b_0\cdot(a_2-a_1)=0,\qquad b_0\cdot(a_3-a_1)=0 .
 \]
+三个顶点不共线，故这两个向量张成 $\R^2$，从而 $b_0=0$。再由 $p(a_1)=0$ 知 $c=0$，即 $p\equiv0$。
+\sub{第四步\quad 说明任意六个数都恰好确定一个多项式}
+将三条边记为 $e_1,e_2,e_3$。将六个自由度写为线性映射
+\[
+ \mathcal L:P_2(T)\longrightarrow\R^6,\qquad
+ p\longmapsto\big((p(a_k))_{k=1}^3,\,(\p_{n_{e_k}}p(m_{e_k}))_{k=1}^3\big).
+\]
+前三步证明了 $\ker\mathcal L=\{0\}$，故相同数据对应的两个多项式之差为零，解至多有一个。又 $P_2(T)$ 的一组基为 $1,x,y,x^2,xy,y^2$。由秩零度定理，
+\[
+ \dim\operatorname{im}\mathcal L=\dim P_2(T)-\dim\ker\mathcal L=6-0=6 .
+\]
+故像空间为整个 $\R^6$，解必然存在。因此对每个 $d\in\R^6$，都存在唯一的 $p\in P_2(T)$ 满足 $\mathcal Lp=d$。
 \newpage
-\src{Note3 第 16–17 页\quad 非协调离散\qquad 数值实现见 hw3.py 中的 morley}
-\topic{02}{两种变分形式的离散与判定}
-\begin{question}{2(b) · 离散形式}
-在同一剖分 $\Th$ 上组装 $M_h^0$。相邻单元共享顶点值和按相同法向定义的边自由度，边界顶点和边界边的自由度置零。分别选用
+\src{Note3 第 16–17 页\quad 夹持边界与 Morley 元\qquad 组装见 hw3.py 的 morley 函数}
+\topic{02}{两种变分形式}
+\begin{question}{2(b)}
+在 $\Omega=(0,1)^2$ 上考虑夹持边界问题 $\Delta^2u=f$，边界上 $u=\p_n u=0$。先证明对 $w,v\in H_0^2(\Omega)$，有 $(D^2w,D^2v)_\Omega=(\Delta w,\Delta v)_\Omega$，其中矩阵内积取 Frobenius 内积。
+
+在同一三角剖分 $\Th$ 上组装 Morley 空间 $M_h^0$。相邻单元共享顶点值和按同一法向定义的边自由度，边界顶点和边界边的自由度均置零。分别用以下两个双线性形式求 $u_h\in M_h^0$，使 $a_h(u_h,v_h)=(f,v_h)_\Omega$ 对每个 $v_h\in M_h^0$ 成立。
 \[
  a_H(w,v)=\sum_{T\in\Th}\int_T D^2w:D^2v\dx,\qquad
  a_\Delta(w,v)=\sum_{T\in\Th}\int_T(\Delta w)(\Delta v)\dx .
 \]
-求 $u_h\in M_h^0$，使 $a_h(u_h,v_h)=(f,v_h)_\Omega$ 对每个 $v_h\in M_h^0$ 成立。
 \end{question}
-\sub{(b) 由离散方程求 $u_h$}
-消去边界自由度后，记全局基为 $\Phi_1,\ldots,\Phi_M$。令 $u_h^S=\sum_{j=1}^M U_j^S\Phi_j$，逐一取 $v_h=\Phi_i$。由双线性性，对 $S=H,\Delta$ 得
+\sub{第一步\quad 证明连续空间中的恒等式}
+先取 $w,v\in C_c^\infty(\Omega)$，即在 $\Omega$ 内无穷次可微且支集是 $\Omega$ 内紧集的函数。它们在边界附近为零。记 $w_{ij}=\p_i\p_jw$，先对 $i$ 再对 $j$ 分部积分，两次边界项都为零，
 \[
- A_S U^S=F,\qquad (A_S)_{ij}=a_S(\Phi_j,\Phi_i),\qquad F_i=(f,\Phi_i)_\Omega .
+ \int_\Omega w_{ij}v_{ij}\dx=-\int_\Omega w_j v_{iij}\dx
+ =\int_\Omega w_{jj}v_{ii}\dx .
 \]
-$M_h^0$ 一般不含于 $H_0^2$，分部积分的内边项未必抵消，因此两种矩阵须分别组装。
-记本单元的对偶基为 $\phi_i$。二阶导数为常数，故单元矩阵和载荷为
+按 Frobenius 内积的定义对 $i,j$ 求和，得
 \[
- K^H_{ij}=|T|\,D^2\phi_i:D^2\phi_j,\quad
- K^\Delta_{ij}=|T|\,\Delta\phi_i\,\Delta\phi_j,\quad F_i^T=\int_T f\phi_i\dx .
+ (D^2w,D^2v)_\Omega=\sum_{i,j=1}^2\int_\Omega w_{ij}v_{ij}\dx
+ =\int_\Omega\Big(\sum_j w_{jj}\Big)\Big(\sum_i v_{ii}\Big)\dx
+ =(\Delta w,\Delta v)_\Omega .
 \]
-全局边按顶点编号从小到大定向，单位切向逆时针旋转 $90^\circ$ 得固定法向。按共享自由度累加上述矩阵与载荷，再消去边界自由度。
-\[
- \boxed{\displaystyle u_h^H(x)=\sum_{j=1}^M(A_H^{-1}F)_j\Phi_j(x)}
- \qquad
- \boxed{\displaystyle u_h^\Delta\text{ 存在}\ \Longleftrightarrow\
- F\perp\ker A_\Delta} .
-\]
-左式由下文正定性保证。右式由 $A_\Delta$ 对称得到。若载荷相容且核非零，则特解加任意核向量仍是解。对 (c) 的三个网格，$u_h^H$ 的数值见下一页，$a_\Delta$ 格式因载荷不相容而无解。
-\begin{question}{2(c) · 右端项与可解性}
-令 $g(t)=t^2(1-t)^2$，$u(x,y)=g(x)g(y)$。由精确解求 $f$，证明 Hessian 格式 $a_H$ 的离散解存在且唯一，并判断拉普拉斯格式 $a_\Delta$ 与 Morley 元结合是否可行。
-\end{question}
-\sub{(c) 右端项与 Hessian 格式的正定性}
-$g'=2t(1-t)(1-2t)$，$g''=2-12t+12t^2$，$g^{(4)}=24$。因 $g,g'$ 在两端为零，$u=g(x)g(y)$ 满足夹持条件。展开双调和算子得到
-\[
- \Delta^2u=(\p_x^4+2\p_x^2\p_y^2+\p_y^4)u
- =g^{(4)}(x)g(y)+2g''(x)g''(y)+g(x)g^{(4)}(y).
-\]
-\[
- \boxed{f=24[g(x)+g(y)]+2g''(x)g''(y)} .
-\]
-若 $a_H(v_h,v_h)=0$，则每个非负项 $|T|\,|D^2v_h|_F^2$ 都为零，所以各片为仿射函数。公共边 $[a,b]$ 上两侧的切向导数均为 $(v_h(b)-v_h(a))/|b-a|$，法向导数也因中点自由度相同而相等。于是两侧梯度相同，又在 $a$ 处取值相同，故是同一仿射函数。
+由 $H_0^2(\Omega)=\overline{C_c^\infty(\Omega)}^{\,H^2}$，任意 $w,v\in H_0^2$ 都可用上述光滑函数在 $H^2$ 中逼近。各二阶导数在 $L^2$ 中收敛，取极限即得所求恒等式。对光滑解，将 $\Delta^2u=f$ 乘以 $v$ 并分部积分两次，利用 $v=\p_n v=0$，得到弱形式 $(D^2u,D^2v)_\Omega=(\Delta u,\Delta v)_\Omega=(f,v)_\Omega$。
+\sub{第二步\quad 在同一剖分上组装 $M_h^0$}
+取所有满足 $v_h|_T\in P_2(T)$ 的分片函数，按以下规则组装。相邻单元的公共顶点值共用一个编号，公共边的中点法向导数也共用一个编号。沿边从小编号顶点指向大编号顶点，将单位切向逆时针旋转 $90^\circ$ 得 $n_e$，两侧都用它。边界顶点值和边界边的法向自由度置零，即得到 $M_h^0$。
 
-逐边传递可知 $v_h$ 在整个正方形上仿射，边界上三个不共线顶点的零值使其恒为零。因此 $a_H$ 对称正定，消元后的方阵可逆，对任意载荷都有唯一离散解。
-\sub{(c) 拉普拉斯格式的非零核}
-对任意分片二次函数，$\Delta v_h$ 在单元上为常数。利用散度定理和法向导数的中点积分公式，
+在各单元取两个独立的重心坐标 $r,s$，令 $q=(1,r,s,r^2,rs,s^2)$，$B_{ik}=\ell_i(q_k)$，其中 $\ell_i$ 是 (a) 的六个自由度。由 (a) 知 $B$ 可逆，故 $\phi_j=\sum_k(B^{-1})_{kj}q_k$ 满足 $\ell_i(\phi_j)=\delta_{ij}$。消去边界自由度后，将同一编号的局部基拼成全局基 $\Phi_1,\ldots,\Phi_M$。这些函数一般不属于 $H_0^2$，故上面的连续恒等式不能直接用于离散空间。
+\sub{第三步\quad 分别求两种形式的离散解}
+对 $S=H,\Delta$，写 $u_h^S=\sum_j U_j^S\Phi_j$。逐一用 $v_h=\Phi_i$ 测试。因基函数张成 $M_h^0$，原方程等价于 $A_SU^S=F$，其中 $(A_S)_{ij}=a_S(\Phi_j,\Phi_i)$，$F_i=(f,\Phi_i)_\Omega$。按编号累加单元项，
 \[
- |T|\Delta v_h=\int_T\diver(\grad v_h)\dx
- =\sum_{e\subset\p T}\int_e\p_{\nu_e}v_h\ds
- =\sum_{e\subset\p T}|e|\p_{\nu_e}v_h(m_e).
+ K^H_{ij}=|T|D^2\phi_j:D^2\phi_i,\qquad
+ K^\Delta_{ij}=|T|\Delta\phi_j\,\Delta\phi_i,\qquad F_i^T=\int_T f\phi_i\dx .
 \]
-取中心顶点基函数 $\phi$，其中心值为 $1$，其余顶点值和全部边自由度为零。上式说明每片 $\Delta\phi=0$，故 $\phi$ 是非零核函数。若方程有解，用 $\phi$ 测试必有 $(f,\phi)=a_\Delta(u_h,\phi)=0$。下面检验这一必要条件。
+\key{Hessian 格式}\quad 由 (c) 的正定性，唯一解是 $\displaystyle u_h^H=\sum_{j=1}^M(A_H^{-1}F)_j\Phi_j$。
 
+\key{拉普拉斯格式}\quad 令 $Z=\ker A_\Delta$。由对称性，$\operatorname{im}A_\Delta\subset Z^\perp$，两者维数均为 $M-\dim Z$，故相等。于是 $F\not\perp Z$ 时无解。若 $F\perp Z$，则 $A_\Delta$ 在 $Z^\perp$ 上可逆，全部解为
+\[
+ u_h^\Delta=\sum_{j=1}^M(U_*+z)_j\Phi_j,\qquad
+ U_*=(A_\Delta|_{Z^\perp})^{-1}F,\quad z\in Z .
+\]
+对 (c) 的三个网格，$F$ 均不与 $Z$ 正交，故 $u_h^\Delta$ 不存在。检验过程和 $u_h^H$ 的数值见下页。
 \newpage
-\src{Note3 第 17 页\quad Morley 元\qquad 数值实现见 hw3.py 中的 morley}
-\topic{02}{拉普拉斯格式的相容性与误差比较}
-\begin{question}{2(c) · 数值比较}
-将单位正方形均分为 $N\times N$ 个小正方形，每格沿相同方向的对角线剖分。取 $N=4,8,16$，检验 $a_\Delta$ 格式的可行性。对 $a_H$ 格式计算分片 Hessian 误差
+\src{Note3 第 17 页\quad Morley 元\qquad 代码 hw3.py\quad 结果表 q2\_morley.csv}
+\begingroup
+\setlength{\abovedisplayskip}{4pt}
+\setlength{\belowdisplayskip}{4pt}
+\setlength{\belowdisplayshortskip}{3pt}
+\setlength{\parskip}{2pt}
+\topic{02}{数值比较}
+\begin{question}{2(c)}
+取 $g(t)=t^2(1-t)^2$，令 $u(x,y)=g(x)g(y)$，由此求出 $f$。将正方形均分为 $N\times N$ 个小正方形，沿同一方向的对角线剖分，取 $N=4,8,16$。判断 $a_\Delta$ 结合 Morley 元是否可行。对 Hessian 格式 $a_H$，证明离散解存在且唯一，计算三级网格上的分片 Hessian 误差
 $\big(\sum_{T\in\Th}\norm{D^2(u-u_h)}_{L^2(T)}^2\big)^{1/2}$ 及观测阶。提交代码和结果表。
 \end{question}
-\sub{(c) 用中心顶点基函数检验相容条件}
-上页的核函数 $\phi$ 满足 $a_\Delta(v_h,\phi)=0$。因此检验 $(f,\phi)$ 是否为零。
-每格取左下至右上的对角线。令 $\delta=1/N$，以中心为原点、以 $\delta$ 为长度单位。中心周围六个三角形经交换坐标或反射后归为两类，这些变换保持 $f$ 不变。两类基函数如下。
+\sub{第一步\quad 由给定的 $u$ 求 $f$}
+$g'=2t(1-t)(1-2t)$，$g''=2-12t+12t^2$，$g^{(4)}=24$。因 $g,g'$ 在两端均为零，$u$ 满足夹持条件。将 $\Delta^2=(\p_x^2+\p_y^2)^2$ 展开得
 \[
-\begin{array}{ccl}
-4\text{ 片}&0\le Y\le X\le1&
- \phi_A=1-\tfrac32X-\tfrac12Y+\tfrac12(X^2-Y^2)+XY,\\
-2\text{ 片}&X,Y\ge0,\ X+Y\le1&\phi_B=1-X-Y+2XY .
-\end{array}
+ f=g^{(4)}(x)g(y)+2g''(x)g''(y)+g(x)g^{(4)}(y)
+ =\boxed{24[g(x)+g(y)]+2g''(x)g''(y)} .
 \]
-以 $A$ 为例，因 $\Delta\phi_A=0$，可设 $\phi_A=1+aX+bY+c(X^2-Y^2)+dXY$。令 $(1,0),(1,1)$ 处的函数值为零，再令 $Y=0$ 和 $X=1$ 两边中点的法向导数为零，得
+\sub{第二步\quad 构造三级网格}
+取 $N=4,8,16$，$\delta=1/N$。每格连接左下角与右上角，得 $2N^2$ 个三角形，$h=\sqrt2/N$。计入内顶点、内部水平边和竖直边及对角线，自由度数为 $M=(N-1)^2+2N(N-1)+N^2=(2N-1)^2$。
+\sub{第三步\quad 判断 $a_\Delta$ 结合 Morley 元是否可行}
+取中心顶点基函数 $\phi$，其在中心的值为 $1$，其余顶点值和所有边中点法向导数均为零。因 $\Delta\phi$ 在每片上为常数，由散度定理与 (a) 的中点积分公式，
 \[
- 1+a+c=0,\quad 1+a+b+d=0,\quad b+d/2=0,\quad a+2c+d/2=0 .
+ |T|\,(\Delta\phi)|_T=\int_T\Delta\phi\dx
+ =\sum_{e\subset\p T}|e|\,\p_{\nu_{T,e}}\phi(m_e)=0 .
 \]
-解得 $(a,b,c,d)=(-3/2,-1/2,1/2,1)$，斜边中点也满足 $\p_X\phi_A-\p_Y\phi_A=0$。在 $B$ 上由坐标交换对称性有 $a=b,c=0$，再用顶点值和轴上中点的法向导数得 $a=-1,d=2$。
+故 $\phi\ne0$ 却满足 $a_\Delta(v_h,\phi)=0$ 对所有 $v_h$ 成立。若有解，取 $\phi$ 测试必有 $(f,\phi)_\Omega=0$。
 
-写 $f_\delta=f(1/2+\delta X,1/2+\delta Y)$。代入 $g(1/2+t)=(1/4-t^2)^2$ 及 $g''(1/2+t)=12t^2-1$ 得
+在中心相邻的六个三角形上，用 (b) 的局部基展开 $f\phi$。设 $c_{ij}^T$ 为它在参考坐标下的 $r^is^j$ 系数。由 $\int_0^1\int_0^{1-r}r^is^j\dd s\dd r=i!j!/(i+j+2)!$，逐项求和得
 \[
- f_\delta=5-36\delta^2(X^2+Y^2)+24\delta^4(X^4+Y^4+12X^2Y^2).
+ (f,\phi)_\Omega=\sum_{T\ni(\half,\half)}2|T|\sum_{i+j\le6}c_{ij}^T\frac{i!j!}{(i+j+2)!}
+ =\delta^2\Big(5-12\delta^2+\frac{404}{35}\delta^4\Big)>0 .
 \]
-分别先对 $Y$ 从 $0$ 到 $X$ 或 $1-X$ 积分，再对 $X$ 从 $0$ 到 $1$ 积分。单项式的积分为
-\[
- \int_A X^iY^j\dd X\dd Y=\frac{1}{(j+1)(i+j+2)},\qquad
- \int_B X^iY^j\dd X\dd Y=\frac{i!j!}{(i+j+2)!}.
-\]
-将 $f_\delta\phi$ 展开逐项代入，得到
-\[
- \int_A f_\delta\phi_A=\tfrac58-\tfrac95\delta^2+\tfrac{79}{35}\delta^4,\qquad
- \int_B f_\delta\phi_B=\tfrac54-\tfrac{12}5\delta^2+\tfrac{44}{35}\delta^4 .
-\]
-乘以面积变换因子 $\delta^2$，按 $4:2$ 的片数求和，得 $(f,\phi)=\delta^2(5-12\delta^2+\tfrac{404}{35}\delta^4)>0$，因为 $\delta\le1/4$。因此本题的拉普拉斯格式无解。
-\sub{三级网格的离散解与误差}
-内顶点共 $(N-1)^2$ 个，内部水平边和竖直边各 $N(N-1)$ 条，另有 $N^2$ 条对角线。因此消去边界数据后，自由度数为 $(N-1)^2+2N(N-1)+N^2=(2N-1)^2$。
+这里 $\delta\le1/4$。这与必要条件矛盾，故\key{三个网格上的拉普拉斯格式均无解}。
+\sub{第四步\quad 证明 $a_H$ 的离散解存在且唯一}
+若 $a_H(v_h,v_h)=0$，则各片 $D^2v_h=0$，即各片均仿射。公共边 $[a,b]$ 两侧的切向导数均为 $(v_h(b)-v_h(a))/|b-a|$，法向导数为常数且在中点相等，故两侧梯度相同。两片在 $a$ 处又有相同的函数值，故是同一仿射函数。
 
-令 $h=\sqrt2/N$，$E_H^2=\sum_T\|D^2(u-u_h^H)\|_{L^2(T)}^2$，矩阵范数计入两次混合项。全文观测阶为 $\log_2(E_N/E_{2N})$，列在细网格行。
+沿相邻单元传递，$v_h$ 在整个正方形上仿射。三个不共线的边界顶点值均为零，故 $v_h=0$。于是 $A_H$ 对称正定，$A_HU^H=F$ 对任意 $F$ 都有唯一解，代入 (b) 即得唯一的 $u_h^H$。
+\sub{第五步\quad 计算分片 Hessian 误差及观测阶}
+令 $e=u-u_h^H$。混合偏导项计两次，观测阶记在细网格行。
+\[
+ E_N=\Big[\sum_T\int_T(e_{xx}^2+2e_{xy}^2+e_{yy}^2)\dx\Big]^{1/2},
+ \qquad p_{2N}=\log_2(E_N/E_{2N}) .
+\]
 \tabstart{rrrrrrr}
 \toprule
-$N$ & $h$ & 自由度 & $(f,\phi)$ & $u_h^H(\tfrac12,\tfrac12)$ & $E_H$ & 阶\\ \midrule
+$N$ & $h$ & 自由度 & $(f,\phi)_\Omega$ & $u_h^H(\tfrac12,\tfrac12)$ & $E_N$ & 观测阶\\ \midrule
 4&0.353553&49&0.26844308&0.0069675866&0.05332357&—\\
 8&0.176777&225&0.07523935&0.0047537818&0.02886661&0.8854\\
 16&0.088388&961&0.01934883&0.0041256711&0.01479947&0.9639\\ \bottomrule
 \tabend
-$(f,\phi)$ 是载荷，中心点数值解趋近精确值 $1/256$。例如 $N=4$ 时，在 $0\le y\le x\le1/4$ 上，
-\[
- u_h^H(x,y)\approx0.00028953x-0.00562189y-0.00115811x^2+0.04497512xy+0.02248756y^2 .
-\]
-完整单元系数见 \texttt{q2\_uh\_N*.csv}。另取 $N=32$ 复核，$E_H=0.00745194$，观测阶 $0.9899$，与一阶收敛预期一致。
+误差接近一阶收敛。各片多项式见 \texttt{q2\_uh\_N*.csv}，自由度见 \texttt{q2\_dofs\_N*.csv}。
+\par\endgroup
 
 \newpage
 \src{Note3 第 11、15–16 页\quad 多项式因子与 Argyris 元}
