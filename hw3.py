@@ -271,7 +271,7 @@ def maxwell_data(X):
     return u, curl
 
 
-def nedelec(N, order=6):
+def nedelec(N, order=6, export=False):
     P, T, E, TE, _, be, i, j = mesh(N, 3)
     L, w = rule(3, order)
     def basis(X):
@@ -299,6 +299,14 @@ def nedelec(N, order=6):
         sol, info = cg(K, rhs, rtol=1.e-11, atol=0., maxiter=5000)
         assert info == 0 and np.linalg.norm(K @ sol - rhs) < 1.e-8*np.linalg.norm(rhs)
         uh[~be] = sol
+    if export:
+        # 以全局编号递增为正向，保存有向棱积分（含已置零的边界棱）。
+        with Path(f'q8_solution_N{N}.csv').open('w', newline='', encoding='utf-8') as out:
+            writer = csv.writer(out, lineterminator='\n')
+            writer.writerow(['edge', 'start', 'end', 'x0', 'y0', 'z0',
+                             'x1', 'y1', 'z1', 'boundary', 'line_integral'])
+            for k, (a, b) in enumerate(E):
+                writer.writerow([k, a, b, *P[a], *P[b], int(be[k]), uh[k]])
     eu, ec = 0., 0.
     for tet, I in zip(T, TE):
         X = P[tet]
@@ -338,7 +346,8 @@ if __name__ == '__main__':
            ['center_vertex_load', 'free_dofs'])
     report('q6_stokes', lambda n: stokes(n, export=True), (4,8,16), 2, ['velocity_H1_semi', 'pressure_L2'],
            ['P1_P1_mean_zero_pressure_nullity'])
-    report('q8_nedelec', nedelec, (2,4,8,16), 3, ['field_L2', 'curl_L2'],
+    report('q8_nedelec', lambda n: nedelec(n, export=True), (2,4,8,16), 3,
+           ['field_L2', 'curl_L2'],
            ['free_edges'])
 
     # 补充加密。第 6 题在细网格上略过等阶元稠密秩计算。

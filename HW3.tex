@@ -714,6 +714,11 @@ $N$ & $h$ & $E_u$ & 速度阶 & $E_p$ & 压力阶\\\midrule
 \newpage
 \src{Note3 第 19–21 页\quad 最低阶 Nédélec 元与棱自由度}
 \pdfbookmark[1]{08 四面体棱元}{q08}
+\begingroup
+\setlength{\abovedisplayskip}{4pt}
+\setlength{\belowdisplayskip}{4pt}
+\setlength{\belowdisplayshortskip}{3pt}
+\setlength{\parskip}{2pt}
 \topic{08}{四面体上的最低阶 Nédélec 棱元}
 
 \begin{question}{8(a)}
@@ -724,147 +729,153 @@ $N$ & $h$ & $E_u$ & 速度阶 & $E_p$ & 压力阶\\\midrule
 \]
 棱 $e_{ij}$（$i<j$）由 $a_i$ 指向 $a_j$，$t_{ij}$ 为相应单位切向。证明 $\phi_{ij}=\lambda_i\grad\lambda_j-\lambda_j\grad\lambda_i$ 属于 $\mathcal N(T)$，计算它在六条有向棱上的线积分，并证明棱自由度唯一确定形函数。
 \end{question}
-\sub{(a) 基函数、线积分与唯一性}
+\sub{第一步\quad 证明 $\phi_{ij}$ 属于形函数空间}
 写 $\lambda_i=\alpha_i+g_i\cdot x$，其中 $g_i=\grad\lambda_i$ 为常向量。由向量三重积公式，
 \[
-\begin{aligned}
- \phi_{ij}
- &=\lambda_i g_j-\lambda_j g_i\\
- &=\alpha_i g_j-\alpha_j g_i+(g_i\cdot x)g_j-(g_j\cdot x)g_i\\
+ \begin{aligned}
+ \phi_{ij}&=\alpha_i g_j-\alpha_j g_i+(g_i\cdot x)g_j-(g_j\cdot x)g_i\\
  &=\underbrace{\alpha_i g_j-\alpha_j g_i}_{c}
-    +\underbrace{(g_i\times g_j)}_{d}\times x .
-\end{aligned}
+  +\underbrace{(g_i\times g_j)}_{d}\times x\in\mathcal N(T).
+ \end{aligned}
 \]
-所以 $\phi_{ij}\in\mathcal N(T)$。沿从 $a_k$ 到 $a_l$ 的棱取 $x(\theta)=(1-\theta)a_k+\theta a_l$，$0\le\theta\le1$，则 $t_{kl}\ds=x'(\theta)\dd\theta$，且
+\sub{第二步\quad 计算六条有向棱上的线积分}
+将 $e_{kl}$ 参数化为 $x(\theta)=(1-\theta)a_k+\theta a_l$，$0\le\theta\le1$。因 $t_{kl}\ds=x'(\theta)\dd\theta$，沿棱有 $\grad\lambda_i\cdot x'(\theta)=\lambda_i'(\theta)$，其中撇号表示对 $\theta$ 求导。因此
 \[
- \lambda_i(x(\theta))=(1-\theta)\delta_{ik}+\theta\delta_{il},
- \qquad \lambda_i'=\delta_{il}-\delta_{ik}.
+ \ell_{kl}(\phi_{ij})=\int_0^1(\lambda_i\lambda_j'-\lambda_j\lambda_i')\dd\theta .
 \]
-特别地，在自身有向棱上 $\lambda_i=1-\theta$、$\lambda_j=\theta$，故被积函数为 $(1-\theta)\cdot1-\theta\cdot(-1)=1$。在其余棱上至少一个重心坐标沿整条棱恒为零，其沿棱导数也为零。统一写为
+在 $e_{ij}$ 上，$\lambda_i=1-\theta$、$\lambda_j=\theta$，被积函数是 $(1-\theta)\cdot1-\theta\cdot(-1)=1$。在其余五条棱上，$a_i,a_j$ 中至少一个不在该棱上，对应的重心坐标及沿棱导数均为零。故
 \[
- \ell_{kl}(\phi_{ij})
- =\int_0^1(\lambda_i\lambda_j'-\lambda_j\lambda_i')\dd\theta
- =\delta_{ik}\delta_{jl}-\delta_{il}\delta_{jk}.
+ \ell_{kl}(\phi_{ij})=\delta_{ik}\delta_{jl}\qquad (i<j,\ k<l).
 \]
-因 $i<j,\ k<l$，结果在同一条有向棱上为 $1$，其余五条为 $0$。所以按 $(12,13,14,23,24,34)$ 排列的自由度矩阵为 $I_6$。空间由两个三维向量参数化，维数至多为 $6$，又有六个线性无关的函数，故它们构成一组基。任意 $v\in\mathcal N(T)$ 均有唯一展开
+\sub{第三步\quad 由线积分证明唯一可解性}
+按 $12,13,14,23,24,34$ 排列，矩阵 $[\ell_{kl}(\phi_{ij})]$ 是 $I_6$，故六个基函数线性无关。又 $\mathcal N(T)$ 由 $c,d$ 的六个分量生成，维数至多为 $6$，故这六个函数构成一组基。将任意 $v$ 按此基展开，再逐个作用 $\ell_{ij}$，得
 \[
- v=\sum_{i<j}\ell_{ij}(v)\phi_{ij}.
+ \boxed{v=\sum_{i<j}\ell_{ij}(v)\phi_{ij}\qquad (v\in\mathcal N(T))}.
 \]
-
+所以任给六个积分值，用它们作系数就得到一个解，且相同积分值对应的两个解之差为零。
 \begin{question}{8(b)}
-两四面体共享面 $F$，公共棱采用相同定向。利用 (a) 的基函数证明，若 $F$ 上三条棱的自由度分别相等，两侧的切向分量就在整个面 $F$ 上相等。
+两四面体共享面 $F$，公共棱采用相同定向。利用 (a) 的基函数证明，若 $F$ 上三条棱的自由度分别相等，两侧的切向分量就在整个 $F$ 上相等。
 \end{question}
-\sub{(b) 公共面的切向迹}
-设公共面 $F$ 的单位法向为 $n$，切向投影为 $P_F=I-nn^\top$。记 $\mu_i=\lambda_i|_F$。对任意切向量 $\tau$，有 $\tau\cdot\grad\lambda_i=\p_\tau\mu_i$，故
+\sub{第一步\quad 找出对面上切向分量有贡献的基函数}
+设两侧为 $T^\pm$，公共面为 $F=[a_1,a_2,a_3]$，固定单位法向 $n$，切向投影为 $P_F=I-nn^\top$。令 $\mu_i^\pm=\lambda_i^\pm|_F$。对任意面内方向 $\tau$，有 $\tau\cdot\grad\lambda_i^\pm=\p_\tau\mu_i^\pm$，故 $P_F\grad\lambda_i^\pm=\grad_F\mu_i^\pm$，即面内梯度。于是
 \[
- P_F\phi_{ij}|_F=\mu_i\grad_F\mu_j-\mu_j\grad_F\mu_i .
+ P_F\phi_{ij}^\pm|_F=\mu_i^\pm\grad_F\mu_j^\pm-\mu_j^\pm\grad_F\mu_i^\pm .
 \]
-若棱不在 $F$ 内，则至少一个端点是对面顶点，对应的 $\mu_i$ 及其面梯度都为零。故这条棱的基函数对面切向迹没有贡献。
-
-若棱在 $F$ 内，则两侧的 $\mu_i$ 都是面内一次函数，在面上三个顶点分别具有相同的取值，故它们在整个面相同，其面梯度也相同。因此
+若棱的一端在面外，该端点的重心坐标及面内梯度在 $F$ 上均为零，故此棱的切向贡献为零。
+\sub{第二步\quad 比较两侧在整个公共面上的展开}
+对 $i=1,2,3$，面内仿射函数 $\mu_i^\pm$ 在三个顶点取值一致，故 $\mu_i^+=\mu_i^-=:\mu_i$。按 (a) 展开并相减，得
 \[
- P_Fv|_F=\sum_{e_{ij}\subset F}\ell_{ij}(v)
-   \big(\mu_i\grad_F\mu_j-\mu_j\grad_F\mu_i\big).
+ P_F(v^+-v^-)|_F=\sum_{1\le i<j\le3}
+ \big[\ell_{ij}(v^+)-\ell_{ij}(v^-)\big](\mu_i\grad_F\mu_j-\mu_j\grad_F\mu_i)=0 .
 \]
-两侧共享三条有向棱上的积分，故整个面上的切向分量一致。这里面切向迹可以随位置变化，三条棱的积分共同确定这个迹。
+按相同定向，三个积分之差均为零，故两侧切向分量在整个 $F$ 上逐点相等。
 
+同一公共面两侧的切向分量相等，但可随位置变化。例如 $v=(0,0,1)^\top\times x=(-x_2,x_1,0)^\top$ 在 $x_3=0$ 面上处处沿切向，却并非常向量。
+\par\endgroup
 \newpage
-\src{Note3 第 20 页\quad 棱元基函数\qquad 数值实现见 hw3.py 中的 nedelec}
-\topic{08}{单位立方体上的旋度方程}
-\begin{question}{8(c) · 精确解与载荷}
-在 $\Omega=(0,1)^3$ 上求解
+\src{Note3 第 19–21 页\quad 棱元空间与旋度弱形式\qquad 解析数据见 hw3.py 的 maxwell\_data}
+\topic{08}{棱元计算实验与离散弱形式}
+\begin{question}{8(c) · 边界条件、右端项与离散弱形式}
+在单位立方体 $\Omega=(0,1)^3$ 上考虑
 \[
  \curl(\curl u)+u=f\quad\text{于 }\Omega,\qquad
  n\times u=0\quad\text{于 }\p\Omega ,
 \]
-其中 $n$ 是单位外法向。给定精确解
+其中 $n$ 为单位外法向。取精确解
 \[
  u(x,y,z)=\big(\sin(\pi y)\sin(\pi z),\ \sin(\pi z)\sin(\pi x),\
  \sin(\pi x)\sin(\pi y)\big)^\top .
 \]
-验证边界条件并计算右端项 $f$。
+验证边界条件并求出 $f$，写出离散弱形式。说明如何统一棱的方向，以及哪些棱自由度需置零。
 \end{question}
-\sub{(c) 边界条件和右端项}
-记 $s_x=\sin(\pi x)$，$c_x=\cos(\pi x)$，其余坐标同理。精确解为 $u=(s_ys_z,s_zs_x,s_xs_y)^\top$。在 $x=0,1$ 上，第二、三分量均为零，故 $n\times u=0$。其余四面由循环置换同理可得。
-
-按旋度的定义，第一分量为 $\p_y u_3-\p_z u_2=\pi s_x(c_y-c_z)$。循环置换得到误差计算所用的精确旋度
+\sub{第一步\quad 验证六个面上的边界条件}
+记 $s_x=\sin(\pi x)$、$c_x=\cos(\pi x)$，其余坐标同理。将 $u=(s_ys_z,s_zs_x,s_xs_y)^\top$ 分别限制在三对边界面上，
+\[
+ \begin{array}{c|ccc}
+ \text{边界面} & x=0,1 & y=0,1 & z=0,1\\ \hline
+ n &\pm e_1&\pm e_2&\pm e_3\\
+ u &(s_ys_z,0,0)^\top&(0,s_zs_x,0)^\top&(0,0,s_xs_y)^\top
+ \end{array}
+\]
+各面上只有法向分量可能非零，故六个面上均满足 $n\times u=0$。
+\sub{第二步\quad 计算精确旋度，由方程求出 $f$}
+按定义，旋度的第一分量为 $\p_yu_3-\p_zu_2=\pi s_x(c_y-c_z)$，循环置换得到
 \[
  \curl u=\pi\big(s_x(c_y-c_z),\,s_y(c_z-c_x),\,s_z(c_x-c_y)\big)^\top .
 \]
-原场 $u$ 的各分量不含自身方向的坐标，故 $\diver u=0$。以第一分量为例，$\p_{xx}u_1=0$，$\p_{yy}u_1=\p_{zz}u_1=-\pi^2u_1$。循环置换即得 $\Delta u=-2\pi^2u$。由旋度恒等式，
+每个分量 $u_i$ 都不含第 $i$ 个坐标，故 $\diver u=0$。又 $\p_{xx}u_1=0$，$\p_{yy}u_1=\p_{zz}u_1=-\pi^2u_1$。其余两分量同理，故 $\Delta u=-2\pi^2u$。由旋度恒等式，
 \[
- \boxed{f=\curl(\curl u)+u=\grad(\diver u)-\Delta u+u=(1+2\pi^2)u} .
+ \boxed{f=\grad(\diver u)-\Delta u+u=(1+2\pi^2)(s_ys_z,s_zs_x,s_xs_y)^\top} .
 \]
-
-\begin{question}{8(c) · 弱形式}
-写出上述边值问题的离散弱形式，用第一族最低阶 Nédélec 棱元组装并求解线性方程组。
-\end{question}
-\sub{(c) 离散弱形式}
-设 $H_0(\mathrm{curl};\Omega)$ 为向量场和旋度均平方可积、边界切向迹为零的空间，取
+\sub{第三步\quad 分部积分，写出离散弱形式}
+$H_0(\mathrm{curl};\Omega)$ 表示场与旋度均平方可积、边界切向分量为零的向量场空间。令
 \[
- X_h=\{v_h\in H_0(\mathrm{curl};\Omega):
-        v_h|_T\in\mathcal N(T),\ \forall T\in\Th\}.
+ X_h=\{v_h\in H_0(\mathrm{curl};\Omega):v_h|_T\in\mathcal N(T),\ T\in\Th\}.
 \]
-令 $w=\curl u$。将 $\diver(w\times v_h)=v_h\cdot(\curl w)-w\cdot(\curl v_h)$ 逐单元积分，得
+取 $v_h\in X_h$，记 $w=\curl u$。将恒等式 $\diver(w\times v_h)=v_h\cdot(\curl w)-w\cdot(\curl v_h)$ 在每个四面体上积分，由散度定理得到
 \[
  \int_T(\curl w)\cdot v_h\dx
- =\int_T w\cdot(\curl v_h)\dx+\int_{\p T}(n_T\times w)\cdot v_h\ds .
+ =\int_T w\cdot(\curl v_h)\dx+\int_{\p T}(n_T\times w)\cdot v_h\,\mathrm dS .
 \]
-内面两侧的外法向相反，$v_h$ 的切向迹相同，故相应面项抵消。外边界上的 $v_h$ 切向迹为零，边界项也消失。因此求 $u_h\in X_h$，使
+因为 $n_T\times w$ 平行于面，面项只取决于 $v_h$ 的切向分量。内面两侧外法向相反，且由 (b) 知切向分量相同，故两侧面项抵消。外边界上切向分量为零，面项也消失。逐片求和并加入原方程中的 $u$ 项，得到离散问题。求 $u_h\in X_h$，使
 \[
- \boxed{(\curl u_h,\curl v_h)_\Omega+(u_h,v_h)_\Omega
-      =(f,v_h)_\Omega\qquad\forall v_h\in X_h} .
+ \boxed{(\curl u_h,\curl v_h)_\Omega+(u_h,v_h)_\Omega=(f,v_h)_\Omega
+ \qquad\forall v_h\in X_h .}
 \]
-取 $v_h=u_h$ 时左边为 $H(\mathrm{curl})$ 范数的平方，故离散矩阵对称正定。
+\sub{第四步\quad 统一棱方向，施加切向边界条件}
+按坐标字典序给顶点编号，每条棱从小编号指向大编号，所有相邻单元共用这个方向和同一个积分值。反向时 $t_{ji}=-t_{ij}$，$\phi_{ji}=-\phi_{ij}$，故局部顺序若相反，需将相应基函数乘以 $-1$。
 
+对每条满足 $e\subset\p\Omega$ 的棱，置 $\ell_e(u_h)=0$。由 (b)，一个边界三角形的三条棱积分全为零就保证整面切向分量为零。程序判断两端点是否有同一坐标同时等于 $0$ 或同时等于 $1$。边界面上的对角线也须置零，若只有两个端点位于边界而棱的内部位于 $\Omega$，则仍保留该自由度。
 \newpage
-\src{Note3 第 20 页\quad 棱元基函数\qquad 数值实现见 hw3.py 中的 nedelec}
-\topic{08}{棱的定向、边界处理与数值结果}
-\begin{question}{8(c) · 组装}
-说明如何统一各单元上棱的定向，哪些棱自由度应置为零，以及如何得到线性方程组。
+\src{Note3 第 20 页\quad 棱元基函数\qquad 代码 hw3.py 中的 nedelec\qquad 结果表 q8\_nedelec.csv}
+\topic{08}{组装、离散解与误差表}
+\begin{question}{8(c) · 组装、求解与收敛阶}
+使用上述最低阶 Nédélec 元组装并求解线性方程组。在至少三级逐次均匀加密的四面体网格上，计算 $\norm{u-u_h}_{L^2(\Omega)}$ 和 $\norm{\curl(u-u_h)}_{L^2(\Omega)}$。提交代码，并用表格列出网格尺寸、两项误差及其观测收敛阶。
 \end{question}
-\sub{(c) 网格、定向与组装}
-沿每个坐标轴等分为 $N$ 段。设小立方体的最小坐标顶点为 $a$、边长为 $\delta=1/N$。对 $(1,2,3)$ 的每个排列 $\sigma$，用以下四个顶点构造一个四面体，
+\sub{第五步\quad 构造逐次均匀加密的四面体网格}
+取 $N=2,4,8,16$，沿每个坐标轴等分为 $N$ 段。设小立方体的最小坐标顶点为 $a$、边长为 $\delta=1/N$。对 $(1,2,3)$ 的每个排列 $\sigma$，用以下四个顶点构造一个四面体，
 \[
  a,\quad a+\delta e_{\sigma_1},\quad
  a+\delta(e_{\sigma_1}+e_{\sigma_2}),\quad a+\delta(1,1,1)^\top .
 \]
-每格得到六个四面体，邻格的公共面剖分一致。共 $6N^3$ 个单元，最大直径 $h=\sqrt3/N$。按网格点的字典序给顶点编号，每条棱从小号指向大号。按此顺序计算 $\phi_{ij}$，若以相反次序构造则须乘 $-1$。
-
-两端点若在同一坐标方向上均取 $0$ 或同为 $1$，则整条棱位于边界，须置零其自由度，包括边界方格的对角线。仅两端点分别在边界上并不足够。
-
-在单元内 $g_i=\grad\lambda_i$ 为常向量。由乘积法则，
+相邻格的公共面剖分一致。共 $6N^3$ 个四面体，每片都含体对角线，故 $h=\sqrt3/N$。
+\sub{第六步\quad 计算单元矩阵和载荷，按有向棱编号组装}
+在单元 $T$ 上记 $g_i=\grad\lambda_i$。因 $g_i$ 是常向量，由乘积法则得
 \[
- \curl\phi_{ij}=\grad\lambda_i\times g_j-\grad\lambda_j\times g_i
- =2g_i\times g_j=:C_{ij}.
+ C_{ij}:=\curl\phi_{ij}
+ =\grad\lambda_i\times g_j-\grad\lambda_j\times g_i=2g_i\times g_j .
 \]
-因此旋度内积只需乘以体积，局部棱 $a,b$ 的矩阵和载荷为
+设 $e,d$ 为 $T$ 的两条局部有向棱。用 $\phi_e$ 测试，代入试探函数 $\phi_d$，得
 \[
- K^T_{ab}=|T|C_a\cdot C_b+\int_T\phi_a\cdot\phi_b\dx,\qquad
- F_a^T=\int_T f\cdot\phi_a\dx .
+ K^T_{ed}=|T|\,C_e\cdot C_d+\int_T\phi_e\cdot\phi_d\dx,\qquad
+ F_e^T=\int_T f\cdot\phi_e\dx .
 \]
-按全局棱编号累加，消去边界棱，求解内部棱系数。
-
-\begin{question}{8(c) · 误差与观测阶}
-在至少三级逐次均匀加密的四面体网格上，计算
+令 $I_T(e)$ 为局部棱 $e$ 的全局编号。将 $K^T_{ed}$ 加到 $K_{I_T(e),I_T(d)}$，将 $F_e^T$ 加到 $F_{I_T(e)}$。消去边界棱的行和列，记所得矩阵和右端为 $K_0,F_0$。
+\sub{第七步\quad 求解线性方程组并还原 $u_h$}
+记自由棱的全局基为 $\Phi_E$。对 $z\ne0$，由 (a) 知 $v_h=\sum_E z_E\Phi_E\ne0$。于是
 \[
- \norm{u-u_h}_{L^2(\Omega)},\qquad \norm{\curl(u-u_h)}_{L^2(\Omega)} .
+ z^\top K_0z=\norm{\curl v_h}_{L^2}^2+\norm{v_h}_{L^2}^2>0 .
 \]
-提交代码，并列表给出网格尺寸、两项误差和各自的观测收敛阶。
-\end{question}
-\sub{均匀加密结果}
-记 $E_0=\norm{u-u_h}_{L^2(\Omega)}$，$E_c=\norm{\curl(u-u_h)}_{L^2(\Omega)}$。
+所以 $K_0$ 对称正定，$K_0U=F_0$ 有唯一解。前三层用稀疏直接法，$N=16$ 用共轭梯度法。把边界棱系数补为零，在每个单元上得到
+\[
+ \boxed{u_h|_T=\sum_{e\subset T} U_{I_T(e)}\phi_e,\qquad
+ (\curl u_h)|_T=\sum_{e\subset T}U_{I_T(e)}C_e .}
+\]
+例如 $N=16$ 时，从 $(0,\half,\half)$ 到 $(\tfrac1{16},\half,\half)$ 的有向棱上，求得积分值 $0.06243336$。该棱上精确场的切向分量恒为 $1$，故精确积分为 $1/16=0.0625$。全部棱系数见 \texttt{q8\_solution\_N*.csv}。
+\sub{第八步\quad 计算两项误差及观测收敛阶}
+用上式在单元内还原数值场和旋度，与第二步的精确表达式比较。记
+\[
+ E_0=\Big(\sum_T\int_T|u-u_h|^2\dx\Big)^{1/2},\qquad
+ E_c=\Big(\sum_T\int_T|\curl u-\curl u_h|^2\dx\Big)^{1/2}.
+\]
+网格直径每次减半，故两项观测阶均按 $r_{2N}=\log_2(E_N/E_{2N})$ 计算，列在细网格行。
 \tabstart{rrrrrrr}
 \toprule
-$N$ & $h$ & 自由棱数 & $E_0$ & 阶 & $E_c$ & 阶\\\midrule
+$N$ & $h$ & 自由棱数 & $E_0$ & 场误差阶 & $E_c$ & 旋度误差阶\\\midrule
 2&0.866025&26&0.50210127&—&1.90864979&—\\
 4&0.433013&316&0.29040047&0.7899&1.05722864&0.8523\\
 8&0.216506&3032&0.15047206&0.9485&0.54056130&0.9678\\
 16&0.108253&26416&0.07590550&0.9872&0.27135900&0.9943\\\bottomrule
 \tabend
-由 $N=8$ 加密至 $16$ 时，两项观测阶分别为 $0.9872$ 和 $0.9943$，均接近理论预期的一阶。
-
-\sub{计算说明}
-用 Duffy 变换和张量积 Gauss 积分，二维、三维每方向分别取 $8$、$6$ 点。仅本题 $N=16$ 用共轭梯度法，其余可解系统用稀疏直接法。运行 \texttt{python hw3.py} 生成三张主表，添加 \texttt{--extra} 可复现第 2、6 题的补充结果。
-
+从 $N=8$ 到 $16$，场误差和旋度误差的观测阶分别为 $0.9872$ 和 $0.9943$，均接近一阶。
 \end{document}
