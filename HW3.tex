@@ -461,10 +461,10 @@ $b_1,b_2$ 表示两个方向的平移，$\omega$ 表示绕原点的无穷小转�
 若去掉零边界条件，取 $v=(-x_2,x_1)^\top$，则 $\eps(v)=0$ 而 $\norm{\grad v}_{L^2}^2=2|\Omega|>0$，故连梯度半范数的估计也不成立。
 
 \newpage
-\src{Note1 第 1–4 页\quad 弱形式与有限元空间\qquad Note3 第 21–23 页\quad 稳定性与零均值约束}
+\src{Note1 第 1–4 页\quad 弱形式与有限元空间\qquad Note3 第 23 页\quad 零均值约束}
 \pdfbookmark[1]{06 Stokes 方程}{q06}
 \topic{06}{对称梯度形式的 Stokes 方程}
-\begin{question}{6(a)}
+\begin{question}{6(a) · 混合弱形式}
 设黏度 $\nu>0$ 为常数，$\eps(u)=\tfrac12(\grad u+(\grad u)^\top)$。速度 $u$ 和压力 $p$ 满足
 \[
  -\diver(2\nu\eps(u))+\grad p=f,\quad \diver u=0\quad\text{于 }\Omega,\qquad
@@ -472,172 +472,206 @@ $b_1,b_2$ 表示两个方向的平移，$\omega$ 表示绕原点的无穷小转�
 \]
 取 $V=H_0^1(\Omega;\R^2)$、$Q=\{q\in L^2(\Omega):\int_\Omega q\dx=0\}$。从动量方程和不可压缩条件推导混合弱形式，说明黏性项为何能写成 $2\nu(\eps(u),\eps(v))$，并解释压力零均值条件。
 \end{question}
-\sub{(a) 混合弱形式}
-令 $V=H_0^1(\Omega;\R^2)$，$Q=L_0^2(\Omega)=\{q\in L^2(\Omega):\int_\Omega q\dx=0\}$。记 $\sigma=2\nu\eps(u)$。用 $v\in V$ 测试动量方程，先对光滑函数逐分量分部积分，
+\sub{第一步\quad 用速度测试函数对动量方程分部积分}
+取 $v\in V$，记 $\sigma=2\nu\eps(u)$。沿用第 5 题的约定 $(\grad v)_{ij}=\p_jv_i$，于是 $(\diver\sigma)_i=\sum_j\p_j\sigma_{ij}$。先对光滑函数计算，用 $v$ 点乘动量方程后积分。两项分别为
 \[
  \begin{aligned}
- (-\diver\sigma,v)&=(\sigma,\grad v)-\int_{\p\Omega}(\sigma n)\cdot v\ds,\\
- (\grad p,v)&=-(p,\diver v)+\int_{\p\Omega}p(v\cdot n)\ds .
+ (-\diver\sigma,v)
+ &=-\sum_{i,j}\int_\Omega(\p_j\sigma_{ij})v_i\dx
+ =\int_\Omega\sigma:\grad v\dx-\int_{\p\Omega}(\sigma n)\cdot v\ds,\\
+ (\grad p,v)
+ &=\sum_i\int_\Omega(\p_i p)v_i\dx
+ =-\int_\Omega p\,\diver v\dx+\int_{\p\Omega}p(v\cdot n)\ds .
  \end{aligned}
 \]
-两个边界项因 $v=0$ 消失。将 $\grad v$ 写成 $\eps(v)+W$，其中 $W^\top=-W$。由 $\sigma^\top=\sigma$，有 $\sigma:W=\sigma^\top:W^\top=-\sigma:W=0$。再将不可压缩方程乘以 $-q$，得到混合弱形式。求 $(u,p)\in V\times Q$，使任意 $(v,q)\in V\times Q$ 满足
+因 $v$ 的边界迹为零，两个边界项均消失。动量方程因此化为
+\[
+ (2\nu\eps(u),\grad v)-(p,\diver v)=(f,v).
+\]
+\sub{第二步\quad 说明黏性项为何只含测试函数的对称梯度}
+写 $\grad v=\eps(v)+W(v)$，其中 $W(v)=\tfrac12(\grad v-(\grad v)^\top)$ 是反对称矩阵。由 Frobenius 内积的定义，同时转置不改变内积，故
+\[
+ \eps(u):W(v)=\eps(u)^\top:W(v)^\top=-\eps(u):W(v)=0 .
+\]
+因此 $(2\nu\eps(u),\grad v)=2\nu(\eps(u),\eps(v))$。分部积分后的各项只涉及速度的一阶弱导数和压力本身，故可在 $V\times Q$ 上定义。
+\sub{第三步\quad 对不可压缩条件作弱检验}
+取 $q\in Q$。用 $-q$ 乘 $\diver u=0$ 后积分得 $-(q,\diver u)=0$。这里选负号是为了让后面矩阵中的两个耦合块互为转置。反过来，由 $u$ 的零边界条件，
+\[
+ \int_\Omega\diver u\dx=\int_{\p\Omega}u\cdot n\ds=0 .
+\]
+所以 $\diver u\in Q$。令 $q=\diver u$ 就得到 $\norm{\diver u}_{L^2}^2=0$，从而连续弱形式确实保证不可压缩。
+\sub{第四步\quad 固定压力常数，写出混合弱形式}
+对任意常数 $c$ 和 $v\in V$，有 $(c,\diver v)=c\int_{\p\Omega}v\cdot n\ds=0$。所以把压力 $p$ 换成 $p+c$ 不改变动量方程。取 $c=-|\Omega|^{-1}\int_\Omega p\dx$，就在所有相差常数的压力中唯一选出均值为零的代表。
+
+综上，求 $(u,p)\in V\times Q$，使
 \[
  \boxed{\begin{aligned}
- 2\nu(\eps(u),\eps(v))-(p,\diver v)&=(f,v),\\
- -(q,\diver u)&=0 .
+  2\nu(\eps(u),\eps(v))-(p,\diver v)&=(f,v) &&\forall v\in V,\\
+  -(q,\diver u)&=0 &&\forall q\in Q .
  \end{aligned}}
 \]
-由于 $\int_\Omega\diver v\dx=0$，常数压力不影响动量方程，零均值固定这个常数。又 $\diver u\in Q$，可令 $q=\diver u$，故第二式确实推出 $\diver u=0$。
-
-\begin{question}{6(b) · 离散空间与方程}
-在三角形网格上使用 Taylor–Hood 元，取连续分片二次速度和连续分片一次压力。写出离散空间和混合有限元方程。
-\end{question}
-\sub{(b) 离散空间和混合方程}
-记 $S_h^k=\{w\in C^0(\overline\Omega):w|_T\in P_k(T),\,T\in\Th\}$。选取
-\[
- V_h=[S_h^2]^2\cap V,\qquad Q_h=S_h^1\cap Q .
-\]
-求 $(u_h,p_h)\in V_h\times Q_h$，使对每个 $(v_h,q_h)\in V_h\times Q_h$ 有
-\[
- 2\nu(\eps(u_h),\eps(v_h))-(p_h,\diver v_h)-(q_h,\diver u_h)=(f,v_h).
-\]
+下文记 $a(u,v)=2\nu(\eps(u),\eps(v))$，$b(v,q)=-(q,\diver v)$，组装时沿用这一符号约定。
 \newpage
-\src{Note2 第 9 页\quad 二次 Lagrange 基\qquad Note1 算法 1、2 与第 3 节\quad 组装及稀疏存储}
-\topic{06}{Taylor–Hood 离散与矩阵组装}
-\begin{question}{6(b) · 矩阵与约束}
-写出 Taylor–Hood 离散的分块矩阵以及速度块和散度块的元素表达式。说明组装时如何施加速度的齐次边界条件和压力零均值约束。
+\src{Note2 第 9 页\quad 二次 Lagrange 基\qquad Note1 算法 1、2\quad 组装\qquad Note3 第 23 页\quad 零均值乘子}
+\topic{06}{Taylor–Hood 离散}
+\begin{question}{6(b)}
+在三角形网格上取连续分片二次速度和连续分片一次压力。写出离散空间、混合有限元方程及其分块矩阵，给出速度块和散度块的元素表达式，并说明组装时如何施加速度边界条件及压力零均值约束。
 \end{question}
-\sub{(b) 从标量基函数到速度块}
-在三角形上，标量速度基为 $\lambda_i(2\lambda_i-1)$ 和 $4\lambda_i\lambda_j$（$i<j$），压力基为 $\lambda_i$。这六个二次基在三个顶点和三个边中点上分别取 Kronecker 数据。用乘积法则计算梯度，
+\sub{第一步\quad 写出离散空间与混合有限元方程}
+令 $S_h^k=\{w\in C^0(\overline\Omega):w|_T\in P_k(T),\ T\in\Th\}$，取
 \[
- \grad[\lambda_i(2\lambda_i-1)]=(4\lambda_i-1)\grad\lambda_i,\qquad
- \grad(4\lambda_i\lambda_j)=4(\lambda_i\grad\lambda_j+\lambda_j\grad\lambda_i).
+ V_h=[S_h^2]^2\cap H_0^1(\Omega;\R^2),\qquad
+ Q_h=\big\{q_h\in S_h^1:\textstyle\int_\Omega q_h\dx=0\big\}.
 \]
-以 $\varphi_a$ 表示全局二次标量基，$\Phi_{a\alpha}=\varphi_a e_\alpha$ 表示向量基，$\chi_k$ 表示全局一次基。这里 $\alpha=1,2$ 标识速度分量。写出对称梯度和散度的分量，
+将 (a) 的两个方程限制到这些空间。求 $(u_h,p_h)\in V_h\times Q_h$，使
 \[
- \eps(\Phi_{a\alpha})_{ij}=
- \tfrac12(\delta_{i\alpha}\p_j\varphi_a+\delta_{j\alpha}\p_i\varphi_a),
+ \begin{aligned}
+ a(u_h,v_h)+b(v_h,p_h)&=(f,v_h) &&\forall v_h\in V_h,\\
+ b(u_h,q_h)&=0 &&\forall q_h\in Q_h .
+ \end{aligned}
+\]
+这里 $\diver u_h$ 一般是分片一次且跨边不连续的函数，未必属于 $Q_h$，所以第二式保证的是离散意义下的不可压缩性。
+\sub{第二步\quad 展开基函数，得到分块矩阵}
+取速度基 $\Phi_{a\alpha}=\varphi_a e_\alpha$，其中 $\varphi_a$ 为内部二次节点基，$e_\alpha$ 为坐标单位向量。记全部压力顶点基为 $\chi_k$，写成
+\[
+ u_h=\sum_{a,\alpha}U_{a\alpha}\Phi_{a\alpha},\qquad
+ p_h=\sum_kP_k\chi_k,\qquad m_k=\int_\Omega\chi_k\dx .
+\]
+压力零均值等价于 $m^\top P=0$。令 $R$ 的列为 $\ker m^\top$ 的一组基，则 $P=R\widehat P$。以 $B$ 表示用全部压力基组装的散度块。取速度基和零均值压力基测试，得
+\[
+ \boxed{\begin{pmatrix}A&B^\top R\\R^\top B&0\end{pmatrix}
+ \binom{U}{\widehat P}=\binom{F}{0}} .
+\]
+\sub{第三步\quad 计算速度块与散度块的元素}
+单元上取 $\varphi_a=\lambda_i(2\lambda_i-1)$ 或 $4\lambda_i\lambda_j$，$\chi_k=\lambda_k$。由 $\p_j(\Phi_{a\alpha})_i=\delta_{i\alpha}\p_j\varphi_a$ 得
+\[
+ \eps(\Phi_{a\alpha})_{ij}=\tfrac12(\delta_{i\alpha}\p_j\varphi_a+\delta_{j\alpha}\p_i\varphi_a),
  \qquad \diver\Phi_{a\alpha}=\p_\alpha\varphi_a .
 \]
-代入 Frobenius 内积并对 $i,j$ 求和。两个同位置的乘积合并为梯度内积项，两个交叉乘积合并为混合项。以行表示测试函数、列表示试探函数，得到
+以行为测试、列为试探。展开对称梯度内积，合并两个同向乘积和两个交叉乘积，得到
 \[
-\begin{aligned}
- A_{a\alpha,b\beta}
- &=2\nu\int_\Omega\eps(\Phi_{b\beta}):\eps(\Phi_{a\alpha})\dx\\
- &=\nu\int_\Omega\big(\delta_{\alpha\beta}\grad\varphi_a\cdot\grad\varphi_b+
+ \begin{aligned}
+ A_{a\alpha,b\beta}&=a(\Phi_{b\beta},\Phi_{a\alpha})
+ =\nu\int_\Omega\big(\delta_{\alpha\beta}\grad\varphi_a\cdot\grad\varphi_b+
                   \p_\beta\varphi_a\,\p_\alpha\varphi_b\big)\dx,\\
- B_{k,a\alpha}&=-\int_\Omega\chi_k\p_\alpha\varphi_a\dx,\qquad
+ B_{k,a\alpha}&=b(\Phi_{a\alpha},\chi_k)=-\int_\Omega\chi_k\p_\alpha\varphi_a\dx,\qquad
  F_{a\alpha}=\int_\Omega f_\alpha\varphi_a\dx .
-\end{aligned}
+ \end{aligned}
 \]
-例如第一分量作测试、第二分量作试探时，$\delta_{12}=0$，故
-$A_{a1,b2}=\nu\int_\Omega(\p_y\varphi_a)(\p_x\varphi_b)\dx$。反过来得到它的转置。对角块中 $A_{a1,b1}$ 的被积函数为 $\nu(2\p_x\varphi_a\p_x\varphi_b+\p_y\varphi_a\p_y\varphi_b)$。
-
-\sub{边界消元和零均值乘子}
-写 $u_h=\sum_{a,\alpha}U_{a\alpha}\Phi_{a\alpha}$，$p_h=\sum_k P_k\chi_k$。分别取速度和压力基作测试，得到速度方程 $AU+B^\top P=F$ 及离散散度方程。
-在零均值压力基下方程为 $\left(\begin{smallmatrix}A&B^\top\\B&0\end{smallmatrix}\right)
-\binom{U}{P}=\binom{F}{0}$，其中 $B$ 取相应的受限矩阵。实际组装保留所有压力顶点，并令 $m_k=\int_\Omega\chi_k\dx$。引入一个标量乘子 $\eta$，求解
+\sub{第四步\quad 组装并施加两个约束}
+按节点编号累加各片积分。边界边上速度至多二次，两端点和中点两分量置零即可保证整边为零，故删除相应速度行列。保留全部压力节点，用乘子 $\eta$ 施加零均值约束，直接求解
 \[
  \begin{pmatrix}A&B^\top&0\\B&0&m\\0&m^\top&0\end{pmatrix}
- \begin{pmatrix}U\\P\\\eta\end{pmatrix}
- =\begin{pmatrix}F\\0\\0\end{pmatrix}.
+ \begin{pmatrix}U\\P\\\eta\end{pmatrix}=
+ \begin{pmatrix}F\\0\\0\end{pmatrix},\qquad
+ m_k=\sum_{T\ni x_k}|T|/3 .
 \]
-边界边上速度是二次多项式。令两端点和中点的两分量都为零即可保证整条边上速度为零，故可删除这些自由度对应的行列。最后一行给出 $m^\top P=\int_\Omega p_h\dx=0$。
-
-令 $\mathbf1$ 为全 $1$ 向量。由 $\sum_k\chi_k=1$，有 $\mathbf1^\top m=|\Omega|$ 和 $\mathbf1^\top BU=-\int_\Omega\diver u_h\dx=0$。左乘第二行得 $\eta|\Omega|=0$，故 $\eta=0$。引入乘子后，原来的散度约束仍成立。
-
+最后一行即 $m^\top P=0$。由 $\sum_k\chi_k=1$，以全 $1$ 向量左乘第二行得 $-\int_\Omega\diver u_h\dx+\eta|\Omega|=0$。速度边界为零，故 $\eta=0$，从而 $BU=0$，原离散约束得到满足。
 \newpage
-\src{Taylor–Hood 元\quad 精确解与误差\qquad 数值实现见 hw3.py 中的 stokes}
-\topic{06}{解析载荷与误差阶}
-\begin{question}{6(c) · 精确解与右端项}
-取 $\nu=1$，$\Omega=(0,1)^2$。令
+\src{第 6(c) 题\quad 实现见 hw3.py 中的 stokes\qquad 结果表 q6\_stokes.csv}
+\topic{06}{数值测试与 Taylor–Hood 解}
+\begin{question}{6(c) · 精确解与数值测试}
+取 $\nu=1$，$\Omega=(0,1)^2$，令
 \[
  \psi=\sin^2(\pi x)\sin^2(\pi y),\qquad
  u=(\p_y\psi,-\p_x\psi)^\top,\qquad p=\cos(\pi x)\cos(\pi y).
 \]
-验证不可压缩条件、边界条件和压力归一化条件，再由动量方程求出 $f$。
+验证不可压缩条件、边界条件和压力归一化条件，并由动量方程求出 $f$。将区域均分为 $N\times N$ 个正方形，每格沿同一方向的对角线剖分，取 $N=4,8,16$。用 (b) 的方法求解，提交代码，并列表给出速度误差 $|u-u_h|_{H^1}$、压力误差 $\norm{p-p_h}_{L^2}$ 及各自的观测收敛阶。
 \end{question}
-\sub{(c) 验证精确解并计算载荷}
-记 $s_x=\sin(\pi x)$，$c_x=\cos(\pi x)$，$S_x=\sin(2\pi x)$，$C_x=\cos(2\pi x)$，$y$ 方向同理。注意 $\p_x(s_x^2)=\pi S_x$，$\p_x S_x=2\pi C_x$。由 $u=(\p_y\psi,-\p_x\psi)^\top$，对 $\psi=s_x^2s_y^2$ 求导得
+\sub{第一步\quad 验证三个条件}
+记 $s_x=\sin(\pi x)$，$c_x=\cos(\pi x)$，$S_x=\sin(2\pi x)$，$C_x=\cos(2\pi x)$，$y$ 方向同理。由 $\p_x(s_x^2)=\pi S_x$，对 $\psi$ 求导得
 \[
- u=\pi(s_x^2 S_y,-S_x s_y^2)^\top,\qquad
+ u=\pi\binom{s_x^2 S_y}{-S_x s_y^2},\qquad
  \grad u=\pi^2\begin{pmatrix}
  S_xS_y&2s_x^2 C_y\\-2 C_x s_y^2&-S_x S_y
  \end{pmatrix}.
 \]
-矩阵迹为零。$x=0,1$ 时 $s_x=S_x=0$，$y=0,1$ 时同理，故 $u|_{\p\Omega}=0$。又 $\int_\Omega p\dx=(\int_0^1\cos(\pi t)\dd t)^2=0$。
-由对称梯度定义，对每一分量都有
-\[
- [\diver(2\eps(u))]_i
- =\sum_j\p_j(\p_j u_i+\p_i u_j)
- =\Delta u_i+\p_i(\diver u)=\Delta u_i.
-\]
-因此黏度取 $1$ 时，只需计算 $-\Delta u+\grad p$。再对速度各分量求一次导数可得
+\key{不可压缩}\quad $\diver u=\p_xu_1+\p_yu_2=\pi^2 S_xS_y-\pi^2 S_xS_y=0$。
+
+\key{速度边界}\quad $x=0,1$ 时 $s_x=S_x=0$，$y=0,1$ 时 $s_y=S_y=0$，故四条边上均有 $u=0$。
+
+\key{压力归一化}\quad $\int_\Omega p\dx=(\int_0^1\cos(\pi t)\dd t)^2=0$。
+\sub{第二步\quad 由动量方程求 $f$}
+按分量展开，$[\diver(2\eps(u))]_i=\sum_j\p_j(\p_j u_i+\p_i u_j)=\Delta u_i+\p_i(\diver u)$。由第一步知 $\diver u=0$，故本题精确解满足 $f=-\Delta u+\grad p$。再求导得
 \[
  \begin{aligned}
  \p_{xx}u_1&=2\pi^3 C_xS_y,&\quad \p_{yy}u_1&=-4\pi^3s_x^2 S_y,\\
  \p_{xx}u_2&=4\pi^3 S_xs_y^2,&\quad \p_{yy}u_2&=-2\pi^3S_xC_y .
  \end{aligned}
 \]
-代入 $2s_x^2=1-C_x$、$2s_y^2=1-C_y$ 及 $\grad p=-\pi(s_xc_y,c_xs_y)^\top$，得到
+代入 $2s_x^2=1-C_x$、$2s_y^2=1-C_y$ 以及 $\grad p=-\pi(s_xc_y,c_xs_y)^\top$，得到
 \[
- \boxed{f=-\Delta u+\grad p=
- \begin{pmatrix}
+ \boxed{f=\begin{pmatrix}
  2\pi^3(1-2C_x)S_y-\pi s_xc_y\\
  -2\pi^3(1-2C_y)S_x-\pi c_xs_y
  \end{pmatrix}} .
 \]
-\begin{question}{6(c) · 数值测试}
-将区域均分为 $N\times N$ 个正方形，沿同一方向的对角线剖分，取 $N=4,8,16$。用 (b) 的方法求解，提交代码，列表报告 $|u-u_h|_{H^1}$、$\norm{p-p_h}_{L^2}$ 和各自的收敛阶，并与理论预期比较。
-\end{question}
-\sub{(c) 速度与压力的误差表}
-沿用第 2 题的网格，计算 $E_u^2=\int_\Omega|\grad u-\grad u_h|_F^2\dx$ 和 $E_p^2=\int_\Omega|p-p_h|^2\dx$。表中上三行对应题设网格，下三行为检验压力收敛阶的补充计算。
+\sub{第三步\quad 按 (b) 求解速度与压力}
+每格连接左下角和右上角，得到 $2N^2$ 个三角形，$h=\sqrt2/N$。在顶点和边中点组装二次速度，在顶点组装一次压力。保留 (b) 的对称梯度形式，解含乘子的分块系统，再用 $U,P$ 还原 $u_h,p_h$。
+
+例如 $N=16$ 时，在 $(1/4,1/4)$ 处算得 $(u_{h,1},u_{h,2},p_h)\approx(1.570659,-1.570664,0.501611)$，精确值为 $(\pi/2,-\pi/2,1/2)$。三级网格上的全部节点值见 \texttt{q6\_solution\_N*.csv}。
+\sub{第四步\quad 按题目指定的范数计算误差和观测阶}
+将各单元上的误差平方积分相加。速度用完整梯度的 Frobenius 范数，压力用函数值之差，
+\[
+ E_u=\Big(\sum_T\int_T|\grad u-\grad u_h|_F^2\dx\Big)^{1/2},\qquad
+ E_p=\Big(\sum_T\int_T|p-p_h|^2\dx\Big)^{1/2}.
+\]
+对两项误差均用 $r_{2N}=\log_2(E_N/E_{2N})$ 计算观测阶，列在细网格行。
 \tabstart{rrrrrr}
 \toprule
 $N$ & $h$ & $E_u$ & 速度阶 & $E_p$ & 压力阶\\\midrule
 4 &0.353553&2.27422228&—&0.63178237&—\\
 8 &0.176777&0.62006913&1.8749&0.05582521&3.5004\\
-16&0.088388&0.15903159&1.9631&0.00486422&3.5206\\\midrule
-32&0.044194&0.04002001&1.9905&0.00055451&3.1329\\
-64&0.022097&0.01002160&1.9976&0.00010555&2.3932\\
-128&0.011049&0.00250644&1.9994&0.00002526&2.0631\\\bottomrule
+16&0.088388&0.15903159&1.9631&0.00486422&3.5206\\\bottomrule
 \tabend
 \newpage
-\src{Note3 第 21–23 页\quad inf-sup 条件\qquad 数值实现见 hw3.py 中的 stokes}
-\topic{06}{收敛阶与等阶元检验}
-\begin{question}{6(c) · 收敛性}
-根据相邻两级网格的误差求观测收敛阶，判断 Taylor–Hood 元的速度与压力误差是否符合理论预期。
+\src{Note3 第 22 页定理 3.2\quad 拟最优误差估计\qquad 补充加密数据 q6\_extra.csv}
+\topic{06}{收敛阶比较与等阶元检验}
+\begin{question}{6(c) · 续}
+将速度与压力的观测收敛阶与理论预期比较。验证 $[P_1]^2\times P_1$ 元能否求解 Stokes 方程。
 \end{question}
-\sub{(c) 观测阶与理论预期}
-以最后两层压力误差为例，网格尺寸减半，观测阶为
+\sub{第五步\quad 将 Taylor–Hood 元的观测阶与理论预期比较}
+第 5(b) 题给出 $a(v_h,v_h)\ge\nu|v_h|_{H^1}^2$。对本题的网格族，另引用 Taylor–Hood 元的标准稳定性结论，即存在与 $h$ 无关的 $\beta>0$，使
 \[
- \frac{\log(E_{p,64}/E_{p,128})}{\log(h_{64}/h_{128})}
- \approx\log_2\!\left(\frac{1.05554\times10^{-4}}{2.52591\times10^{-5}}\right)
- \approx2.0631.
+ \inf_{0\ne q_h\in Q_h}\sup_{0\ne v_h\in V_h}
+ \frac{|b(v_h,q_h)|}{|v_h|_{H^1}\norm{q_h}_{L^2}}\ge\beta .
 \]
-这里引用 Taylor–Hood 元在该网格族上的标准离散 inf-sup 稳定性结论。结合混合有限元拟最优估计，误差可由两个空间的最佳逼近误差控制。二次速度的 $H^1$ 插值误差为 $O(h^{3-1})$，一次压力的 $L^2$ 插值误差为 $O(h^{2})$，故
+上述 inf-sup 条件与速度块的强制性共同保证混合问题的一致稳定性。将 Note3 定理 3.2 用于速度与压力的乘积空间，得到
 \[
- E_u+E_p\le Ch^2\big(|u|_{H^3}+|p|_{H^2}\big).
+ E_u+E_p\le C\Big(\inf_{v_h\in V_h}|u-v_h|_{H^1}
+                 +\inf_{q_h\in Q_h}\norm{p-q_h}_{L^2}\Big).
 \]
-速度趋于二阶。压力在题设网格上观测到约 $3.5$ 阶，继续加密到 $N=128$ 后降至 $2.0631$ 阶，与理论估计相符。仅凭前三层数据无法断言压力具有普遍的 $3.5$ 阶收敛性。
-\begin{question}{6(c) · 等阶元}
-将速度空间改为连续分片一次向量场，压力仍取连续分片一次函数。验证 $[P_1]^2\times P_1$ 元能否求解本题的 Stokes 方程。
-\end{question}
-\sub{未稳定化的 $[P_1]^2\times P_1$ 元}
-把网格点 $(i/N,j/N)$ 按 $i+j$ 除以 $3$ 的余数着色。余数为 $0$ 时取压力值 $2$，其余取 $-1$，再作连续分片线性插值得 $q_h$。若一个小正方形左下角的指标和为 $k$，则右下角和左上角均为 $k+1$，右上角为 $k+2$。沿左下至右上的对角线剖分后，两片的三个顶点均恰有三种颜色。
+速度取二次插值 $I_2u$，压力取一次插值减均值 $q_h=I_1p-\overline{I_1p}$。因 $p$ 的均值为零，减均值后误差不会增大。由插值估计，
+\[
+ |u-I_2u|_{H^1}\le Ch^2|u|_{H^3},\qquad
+ \norm{p-q_h}_{L^2}\le\norm{p-I_1p}_{L^2}\le Ch^2|p|_{H^2}.
+\]
+因此速度的 $H^1$ 半范误差和压力的 $L^2$ 误差都预期为二阶，
+\[
+ \boxed{E_u+E_p\le Ch^2\big(|u|_{H^3}+|p|_{H^2}\big)} .
+\]
+\key{题设网格}\quad 速度阶从 $1.8749$ 升至 $1.9631$，接近理论预期的二阶。压力阶为 $3.5004$ 和 $3.5206$。上式给出误差上界，允许某几层网格上误差下降更快，不能由此推断压力普遍有 $3.5$ 阶精度。
 
-由于 $\int_T\lambda_i\dx=|T|/3$，每个三角形上的线性压力均满足
+\key{补充加密}\quad 另取 $N=32,64,128$，得到压力误差 $5.54508\times10^{-4}$、$1.05554\times10^{-4}$、$2.52591\times10^{-5}$。相对前一级的压力阶依次为 $3.1329$、$2.3932$、$2.0631$，逐渐接近二阶。
+\sub{第六步\quad 验证未稳定化的 $[P_1]^2\times P_1$ 元能否求解}
+改取 $V_h^1=[S_h^1]^2\cap V$，压力仍取 $Q_h$。对顶点 $(i/N,j/N)$ 指定压力值
 \[
- \int_T q_h\dx=\frac{|T|}{3}(2-1-1)=0 .
+ q_h(i/N,j/N)=
+ \begin{cases}2,&i+j\equiv0\pmod3,\\-1,&\text{其余情形},\end{cases}
 \]
-这说明 $q_h\ne0$ 且全局均值为零。对一次速度，$\diver v_h$ 在单元内为常数，故
+并在各片作线性插值。若小正方形左下角的指标和为 $k$，则右下、左上均为 $k+1$，右上为 $k+2$。沿左下至右上的对角线剖分，两片的顶点指标和均为 $k,k+1,k+2$。所以每片上都有
 \[
- (q_h,\diver v_h)=\sum_{T\in\Th}(\diver v_h)|_T\int_Tq_h\dx=0
- \qquad\forall v_h\in [S_h^1]^2\cap V .
+ \int_T q_h\dx=\tfrac{|T|}{3}(2-1-1)=0 .
 \]
-因此若 $(u_h,p_h)$ 是解，则 $(u_h,p_h+cq_h)$ 对任意 $c\in\R$ 仍是解。此压力模式使离散 inf-sup 常数为零，零均值条件无法消除它。
+故 $0\ne q_h\in Q_h$。对任意 $v_h\in V_h^1$，其散度在各片上是常数，从而
+\[
+ b(v_h,q_h)=-\sum_T(\diver v_h)|_T\int_Tq_h\dx=0 .
+\]
+这说明离散 inf-sup 常数为零。数值上，记一次速度的散度块为 $B_1$，同时要求 $B_1^\top z=0$ 和 $m^\top z=0$。三个网格的零均值压力核维数 $(N+1)^2-\operatorname{rank}[B_1\ \ m]$ 均为 $7$。
 
-数值检验中，设 $B_1$ 为一次速度的散度块，$Q$ 为压力系数向量。联立 $B_1^\top Q=0$ 和 $m^\top Q=0$，得到零均值压力核的维数为 $(N+1)^2-\operatorname{rank}[B_1\ \ m]$。取 $N=4,8,16$ 时该维数均为 $7$。故未稳定化的等阶元无法唯一确定速度和压力对。
+\key{方程是否有解}\quad 记 $D=R^\top B_1$，$A_1,F_1$ 为相应的速度块和载荷。由第 5(b) 题，$A_1$ 正定。在 $\ker D$ 上求 $U$ 使 $W^\top A_1U=W^\top F_1$ 对所有 $W\in\ker D$ 成立，正定性保证这样的 $U$ 存在且唯一。于是 $F_1-A_1U\in(\ker D)^\perp=\operatorname{im}D^\top$，故至少存在一个压力。
+
+\key{结论}\quad 等阶系统有解且速度唯一，但 $p_h+cq_h$ 对任意常数 $c$ 都是零均值压力解。因此它不能稳定、唯一地求出速度与压力这对未知量。
 \newpage
 \src{Note3 第 10–11 页\quad 迹不等式}
 \pdfbookmark[1]{07 迹不等式}{q07}

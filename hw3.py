@@ -192,7 +192,7 @@ def stokes_data(X):
     return f, grad.reshape(-1, 2, 2), cx*cy
 
 
-def stokes(N, order=8, check_equal=True):
+def stokes(N, order=8, check_equal=True, export=False):
     P, T, E, TE, bv, be, i, j = mesh(N, 2)
     nv, ns = len(P), len(P)+len(E)
     ids = np.column_stack((T, nv+TE))
@@ -232,6 +232,15 @@ def stokes(N, order=8, check_equal=True):
     U = U.reshape(2, ns)
     p = z[-nv-1:-1]
     assert abs(m @ p) < 1.e-10
+    if export:
+        # 二次速度在顶点及边中点取值，一次压力在顶点取值。
+        nodes = np.vstack((P, P[E].mean(axis=1)))
+        with Path(f'q6_solution_N{N}.csv').open('w', newline='', encoding='utf-8') as out:
+            writer = csv.writer(out, lineterminator='\n')
+            writer.writerow(['node', 'x', 'y', 'u1', 'u2', 'pressure'])
+            for k, (x, y) in enumerate(nodes):
+                writer.writerow(['vertex' if k < nv else 'midpoint', x, y,
+                                 U[0,k], U[1,k], p[k] if k < nv else ''])
     eu, ep = 0., 0.
     for tri, I in zip(T, ids):
         X = P[tri]
@@ -327,7 +336,7 @@ def report(name, method, levels, d, errors, details):
 if __name__ == '__main__':
     report('q2_morley', lambda n: morley(n, export=True), (4,8,16), 2, ['broken_Hessian'],
            ['center_vertex_load', 'free_dofs'])
-    report('q6_stokes', stokes, (4,8,16), 2, ['velocity_H1_semi', 'pressure_L2'],
+    report('q6_stokes', lambda n: stokes(n, export=True), (4,8,16), 2, ['velocity_H1_semi', 'pressure_L2'],
            ['P1_P1_mean_zero_pressure_nullity'])
     report('q8_nedelec', nedelec, (2,4,8,16), 3, ['field_L2', 'curl_L2'],
            ['free_edges'])
