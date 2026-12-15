@@ -1,0 +1,63 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[margin=19mm,top=16mm,bottom=16mm]{geometry}
+\usepackage{amsmath,amssymb,fontspec,booktabs}
+\usepackage[table]{xcolor}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={有限元方法 · 作业三 · 数值计算结果}}
+\setmainfont{Noto Serif CJK SC}
+\setsansfont{Noto Sans CJK SC}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\pagestyle{empty}
+\definecolor{ink}{HTML}{142D42}
+\definecolor{sea}{HTML}{006960}
+\definecolor{slate}{HTML}{425F78}
+\definecolor{pale}{HTML}{EDF4F8}
+\definecolor{linecol}{HTML}{A6BBC4}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\linespread{1.12}
+\newcommand{\repo}[2]{\href{https://github.com/Scimoon233/temp/blob/fem-hw3/#1}{\textcolor{sea}{\sffamily\small #2}}}
+\newcommand{\sectionline}[3]{\par\addvspace{17pt}{\sffamily\bfseries\fontsize{14}{18}\selectfont\textcolor{sea}{#1}\quad #2\hfill\repo{#3}{查看原始数据}}\par}
+\newcommand{\tab}{\par\smallskip\begingroup\small\renewcommand{\arraystretch}{1.38}\arrayrulecolor{linecol}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrrrr@{}}\toprule\rowcolor{white}}
+\newcommand{\tabend}{\bottomrule\end{tabular*}\par\endgroup}
+\newcommand{\key}[1]{\textcolor{ink}{\sffamily\bfseries #1}}
+\begin{document}
+\color{ink}
+{\sffamily\small\color{slate}有限元方法\enspace / \enspace 2026 秋冬\hfill HW3\enspace / \enspace 数值实验}\par
+{\sffamily\bfseries\fontsize{20}{25}\selectfont 作业三\quad 数值计算结果}\par
+{\color{slate}表中 $h$ 是最大单元直径。每次加密后 $h$ 减半，用未舍入的误差计算观测阶 $r_{2N}=\log_2(E_N/E_{2N})$。第一层网格没有可比较的粗网格，故以“—”表示。}\par
+\sectionline{2(c)}{Morley 元与双调和方程}{q2_morley.csv}
+取 $N\times N$ 个正方形，每格沿左下至右上的对角线剖分，$h=\sqrt2/N$。Hessian 格式的分片误差为 $E_H=\big(\sum_T\|D^2(u-u_h)\|_{L^2(T)}^2\big)^{1/2}$。记 $\phi$ 为中心顶点基函数。
+\tab
+$N$ & $h$ & 自由度数 & $(f,\phi)_\Omega$ & 分片 Hessian 误差 $E_H$ & 观测阶\\\midrule
+4&0.353553&49&0.26844308&0.05332357&—\\
+8&0.176777&225&0.07523935&0.02886661&0.8854\\
+16&0.088388&961&0.01934883&0.01479947&0.9639\\
+\tabend
+\key{格式比较}\quad $a_H$ 唯一可解，误差接近一阶收敛。对 $a_\Delta$，每个单元上 $\Delta\phi=0$，故 $a_\Delta(u_h,\phi)=0$。表中三组 $(f,\phi)_\Omega$ 均非零，因而三个网格上均无解。
+\sectionline{6(c)}{Stokes 方程与 Taylor–Hood 元}{q6_stokes.csv}
+取 $\nu=1$，网格同第 2(c) 题。速度取连续分片二次元，压力取连续分片一次元并施加零均值约束。速度误差用 $H^1$ 半范数，压力误差用 $L^2$ 范数。
+\tab
+$N$ & $h$ & $|u-u_h|_{H^1}$ & 速度阶 & $\|p-p_h\|_{L^2}$ & 压力阶\\\midrule
+4 &0.353553&2.27422228&—&0.63178237&—\\
+8 &0.176777&0.62006913&1.8749&0.05582521&3.5004\\
+16&0.088388&0.15903159&1.9631&0.00486422&3.5206\\
+\tabend
+\key{理论比较}\quad 两项误差理论上均为 $O(h^2)$。速度阶接近 2。压力在题设网格上约为 3.5 阶，\repo{q6_extra.csv}{补充加密}至 $N=128$ 时为 $2.0631$ 阶，不能据前三层断定压力具有普遍的 3.5 阶收敛性。
+
+\key{等阶元检验}\quad 未稳定化的 $[P_1]^2\times P_1$ 元在三个网格上的零均值压力核维数均为 7。本题离散方程有解，速度唯一，压力不唯一，故不能稳定地确定速度和压力对。
+\sectionline{8(c)}{四面体上的最低阶 Nédélec 棱元}{q8_nedelec.csv}
+单位立方体每个方向均分为 $N$ 段，每个小立方体划分为六个四面体，$h=\sqrt3/N$。两项误差分别为\par $E_0=\|u-u_h\|_{L^2(\Omega)}$ 和 $E_c=\|\nabla\times(u-u_h)\|_{L^2(\Omega)}$。
+\tab
+$N$ & $h$ & 场误差 $E_0$ & 场误差阶 & 旋度误差 $E_c$ & 旋度误差阶\\\midrule
+2&0.866025&0.50210127&—&1.90864979&—\\
+4&0.433013&0.29040047&0.7899&1.05722864&0.8523\\
+8&0.216506&0.15047206&0.9485&0.54056130&0.9678\\
+16&0.108253&0.07590550&0.9872&0.27135900&0.9943\\
+\tabend
+\key{收敛结果}\quad 从 $N=8$ 加密到 $16$，场误差和旋度误差均约减半，两项观测阶都接近 1。
+\vfill
+{\color{linecol}\hrule}\smallskip
+{\small\sffamily\color{slate}运行 \texttt{python hw3.py} 可生成三张主表和离散解。\hfill \repo{hw3.py}{实验代码}\quad\repo{HW3.pdf}{完整推导与证明}}
+\end{document}
