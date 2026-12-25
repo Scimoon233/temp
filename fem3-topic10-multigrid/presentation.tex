@@ -1,37 +1,60 @@
-% Compile with XeLaTeX. Chinese fonts: Noto CJK (no ctex dependency).
-\documentclass[aspectratio=169,10pt]{beamer}
+% XeLaTeX; native Chinese line breaking, no ctex dependency.
+\documentclass[aspectratio=169,11pt,t]{beamer}
+\usepackage{lmodern}
 \usepackage{fontspec}
 \setsansfont{Noto Sans CJK SC}
 \setmainfont{Noto Serif CJK SC}
-\setmonofont{DejaVu Sans Mono}[Scale=0.86]
+\setmonofont{DejaVu Sans Mono}[Scale=0.90]
 \XeTeXlinebreaklocale "zh"
 \XeTeXlinebreakskip=0pt plus 1pt
-\usepackage{amsmath,amssymb,booktabs,listings}
+\usepackage{amsmath,amssymb,booktabs,colortbl,listings,appendixnumberbeamer,tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
 \usefonttheme{professionalfonts}
 \definecolor{Navy}{HTML}{152D45}
 \definecolor{Teal}{HTML}{007F82}
 \definecolor{Orange}{HTML}{CE6B39}
 \definecolor{Pale}{HTML}{EFF3F5}
+\definecolor{Muted}{HTML}{63788A}
 \setbeamercolor{normal text}{fg=Navy,bg=white}
 \setbeamercolor{structure}{fg=Teal}
-\setbeamercolor{frametitle}{fg=Navy}
+\setbeamercolor{frametitle}{fg=Navy,bg=white}
 \setbeamercolor{alerted text}{fg=Orange}
-\setbeamercolor{block title}{fg=white,bg=Teal}
+\setbeamercolor{block title}{fg=Teal,bg=Pale}
 \setbeamercolor{block body}{fg=Navy,bg=Pale}
-\setbeamerfont{frametitle}{size=\Large,series=\bfseries}
-\setbeamerfont{title}{size=\LARGE,series=\bfseries}
+\setbeamercolor{footline}{fg=Muted,bg=white}
+\setbeamerfont{frametitle}{size=\fontsize{18}{23}\selectfont,series=\bfseries}
+\setbeamerfont{block title}{size=\normalsize,series=\bfseries}
+\setbeamerfont{block body}{size=\normalsize}
 \setbeamertemplate{navigation symbols}{}
-\setbeamertemplate{itemize item}{\small\raise1pt\hbox{\textcolor{Teal}{\textbullet}}}
-\setbeamertemplate{frametitle}{\vspace{0.15cm}\insertframetitle\par\vspace{0.12cm}{\color{Teal}\hrule height 1pt}}
-\setbeamertemplate{footline}{\hspace{0.55cm}\scriptsize\color{Navy!65}课堂展示3 · 第10题\hfill\insertframenumber\hspace{0.55cm}\vspace{0.16cm}}
-\setbeamersize{text margin left=0.55cm,text margin right=0.55cm}
-\setlength{\parskip}{0.4em}
-\lstset{language=Python,basicstyle=\ttfamily\scriptsize,keywordstyle=\color{Teal}\bfseries,
-  commentstyle=\color{Navy!60},stringstyle=\color{Orange},showstringspaces=false,
-  backgroundcolor=\color{Pale},frame=none,columns=fullflexible,keepspaces=true,
-  breaklines=true,aboveskip=0.3em,belowskip=0.3em,xleftmargin=0.15cm,xrightmargin=0.15cm}
-\newcommand{\takeaway}[1]{\begin{beamercolorbox}[sep=0.13cm,wd=\linewidth]{block body}\small\textcolor{Teal}{\bfseries 本页要点}\quad #1\end{beamercolorbox}}
-\newcommand{\smallsource}[1]{{\scriptsize\color{Navy!65}#1\par}}
+\setbeamertemplate{itemize item}{\small\textcolor{Teal}{\textbullet}}
+\setbeamertemplate{frametitle}{\vspace{0.17cm}\insertframetitle\par\vspace{0.17cm}{\color{Teal}\hrule height 0.7pt}\vspace{0.12cm}}
+\setbeamersize{text margin left=0.60cm,text margin right=0.60cm}
+\setlength{\parskip}{0.38em}
+\newcommand{\DeckStage}{问题}
+\newcommand{\stage}[1]{\renewcommand{\DeckStage}{#1}}
+\newif\ifBackup
+\Backupfalse
+\setbeamertemplate{footline}{%
+  \begin{beamercolorbox}[wd=\paperwidth,ht=0.28cm,dp=0.16cm,leftskip=0.60cm,rightskip=0.60cm]{footline}
+  \fontsize{7.5}{9}\selectfont 课堂展示3 · 第10题\hspace{0.35cm}\textcolor{Teal}{\DeckStage}\hfill
+  \ifBackup 备用\;B\insertframenumber\,/\,\inserttotalframenumber\else\insertframenumber\,/\,\inserttotalframenumber\fi
+  \end{beamercolorbox}%
+  \begin{tikzpicture}
+  \fill[Pale] (0,0) rectangle (\paperwidth,0.025cm);
+  \pgfmathsetlengthmacro{\ProgressWidth}{\paperwidth*min(1,\insertframenumber/max(1,\inserttotalframenumber))}
+  \fill[Teal] (0,0) rectangle (\ProgressWidth,0.025cm);
+  \end{tikzpicture}%
+}
+\lstset{language=Python,basicstyle=\ttfamily\fontsize{8.2}{10.8}\selectfont,
+  keywordstyle=\color{Teal}\bfseries,commentstyle=\color{Muted},stringstyle=\color{Orange},
+  showstringspaces=false,backgroundcolor=\color{Pale},columns=fullflexible,keepspaces=true,
+  breaklines=true,numbers=left,numberstyle=\tiny\color{Muted},numbersep=7pt,firstnumber=1,
+  aboveskip=0.3em,belowskip=0.5em,xleftmargin=0.45cm,xrightmargin=0.18cm}
+\newcommand{\takeaway}[1]{\begin{beamercolorbox}[sep=0.15cm,wd=\linewidth]{block body}\small\textcolor{Teal}{\bfseries\(\longrightarrow\)}\quad #1\end{beamercolorbox}}
+\newcommand{\smallsource}[1]{{\fontsize{8}{10}\selectfont\color{Muted}#1\par}}
+\newcommand{\eyebrow}[1]{{\small\bfseries\color{Teal}#1\par}}
+\newcommand{\metric}[3]{\begin{beamercolorbox}[sep=0.18cm,wd=\linewidth]{block body}{\fontsize{25}{29}\selectfont\bfseries\textcolor{#1}{#2}}\par\small #3\end{beamercolorbox}}
+\newcommand{\steptext}[3]{\par\vspace{0.12cm}\textcolor{Teal}{\bfseries #1}\quad\textbf{#2}\par\small #3\normalsize\par\vspace{0.12cm}}
 \input{tables.tex}
 \title{随机跳跃系数椭圆方程}
 \subtitle{几何多重网格 V 循环的收敛实验}
@@ -39,388 +62,418 @@
 \date{}
 \begin{document}
 
+% 01 — Keep page order aligned with speaker_notes.md.
 \begin{frame}[plain]
-  \vspace{0.6cm}
-  {\color{Teal}\large 课堂展示3 / 10}\par\vspace{0.45cm}
-  {\usebeamerfont{title}\inserttitle\par}
-  \vspace{0.2cm}{\Large\insertsubtitle\par}
-  \vspace{0.65cm}
-  \begin{beamercolorbox}[sep=0.3cm,wd=0.93\linewidth]{block body}
-  \large 同样的高导占比、同样的对比度，\par
-  \textcolor{Teal}{为什么仅改变材料分布，就会改变收敛速度？}
-  \end{beamercolorbox}
-  \vspace{0.4cm}\small 连续 $P_1$ 元\quad /\quad 稀疏组装\quad /\quad 五个固定随机样本
-\end{frame}
-
-\begin{frame}{研究对象：只改变系数，固定其余条件}
-\begin{columns}[T,onlytextwidth]
-\column{0.53\textwidth}
-\begin{block}{边值问题}
-\[
- -\nabla\!\cdot(a(x)\nabla u)=1,\quad x\in(0,1)^2,
- \qquad u|_{\partial\Omega}=0.
-\]
-\end{block}
-将区域分成 $8\times8$ 个材料块：
-\[
-a(x)=\begin{cases}\kappa,&\text{32 块高导材料},\\1,&\text{其余 32 块}.\end{cases}
-\]
-\column{0.43\textwidth}
-\textbf{控制变量}
-\begin{itemize}
-\item 高导占比始终为 $50\%$。
-\item 从 64 块中无放回、等概率选 32 块。
-\item 五个固定种子，分布生成后保存。
-\item 同一张图复用于各 $\kappa$ 和细网格。
-\end{itemize}
-\end{columns}
-\vfill\takeaway{比较“对比度”和“空间分布”对同一个求解器的影响。}
-\end{frame}
-
-\begin{frame}{五张材料图：占比相同，位置与连通方式不同}
-\centering\includegraphics[width=\linewidth]{figures/five_materials.pdf}
-\par\vspace{0.3cm}
-\small 青色：$a=\kappa$；浅灰：$a=1$。深色圆点：每边 4 等分的最粗网格节点。
-\vspace{0.35cm}
-\begin{columns}[T,onlytextwidth]
-\column{0.48\textwidth}\small
-\textbf{种子}：11、23、37、51、73。\\每张图严格为 32 块高导、32 块低导。
-\column{0.48\textwidth}\small
-$\kappa=1$ 时所有图对应同一个系数场；\\每种细网格的常系数对照只计算一次。
-\end{columns}
-\vfill\takeaway{后续所有对照使用这五张固定图，避免每次换图引入额外变量。}
-\end{frame}
-
-\begin{frame}{沿用有限元方法：从单元组装到稀疏线性系统}
-\begin{columns}[T,onlytextwidth]
-\column{0.53\textwidth}
-连续分片线性空间 $V_h\subset H_0^1(\Omega)$：
-\[
- u_h=\sum_j u_j\phi_j,\qquad A_h\mathbf u=\mathbf b,
-\]
-\[
- (A_h)_{ij}=\int_\Omega a\,\nabla\phi_i\cdot\nabla\phi_j\,dx.
-\]
-对与材料界面对齐的三角形 $T$，
-\[
- (A_T)_{ij}=a_T|T|\,\nabla\phi_i\cdot\nabla\phi_j,
- \qquad (b_T)_i=|T|/3.
-\]
-\column{0.43\textwidth}
-\textbf{实现中的四个决定}
-\begin{itemize}
-\item 每个正方形统一取西南—东北对角线，得到嵌套三角网格。
-\item $P_1$ 梯度、$a_T$ 与右端项在单元内均可精确积分。
-\item COO 累加局部矩阵，再转 CSR。
-\item 消去零 Dirichlet 边界，仅保留内部未知量。
-\end{itemize}
-\end{columns}
-\vfill\smallsource{方法衔接：Note1 的单元组装、全局组装与边界消元。公式在本题中加入分片常数系数 $a_T$。}
-\end{frame}
-
-\begin{frame}{三个尺度：细网格、材料块与最粗网格}
+\vspace{0.45cm}
+\eyebrow{有限元课堂展示3\quad /\quad 第10题}
+\vspace{0.38cm}
 \begin{columns}[c,onlytextwidth]
-\column{0.43\textwidth}
-\centering\includegraphics[width=\linewidth,height=5.1cm,keepaspectratio]{figures/material_coarse_grid.pdf}
-\column{0.53\textwidth}
-\begin{tabular}{lll}
-\toprule 对象 & 每边等分数 & 尺度\\\midrule
-主实验细网格 & $32$ & $h=1/32$\\
-材料分块 & $8$ & $1/8$\\
-最粗网格 & $4$ & $H=1/4$\\\bottomrule
-\end{tabular}
-\par\vspace{0.35cm}
-层次：$32\rightarrow16\rightarrow8\rightarrow4$。
-\par 一个最粗\textbf{正方形格子}覆盖四个材料块；其内部再分为两个三角形。
-\par 最粗空间内部未知量只有 $(4-1)^2=9$。
+\column{0.61\textwidth}
+{\fontsize{22}{29}\selectfont\bfseries\inserttitle\par}
+\vspace{0.15cm}{\large\insertsubtitle\par}
+\vspace{0.65cm}
+{\fontsize{17}{24}\selectfont 同样的材料占比，\par\textcolor{Teal}{为何收敛速度差很多？}\par}
+\vspace{0.55cm}\small 连续 $P_1$ 元\quad·\quad Note4 V 循环\quad·\quad 五个固定样本
+\column{0.35\textwidth}
+\includegraphics[width=\linewidth]{figures/slide_title_materials.pdf}
+\par\vspace{0.25cm}\centering
+{\fontsize{28}{31}\selectfont\bfseries\color{Teal}50\%}\par
+\small 两张图的高导材料占比完全相同
 \end{columns}
-\vfill\takeaway{细层能分辨材料；最粗层的基函数未随材料分布调整。}
 \end{frame}
 
-\begin{frame}{一个 V 循环：平滑、粗层校正、再平滑}
+% 02
+\stage{问题}
+\begin{frame}{模型固定，考察对比度与材料分布}
 \begin{columns}[T,onlytextwidth]
-\column{0.55\textwidth}
-\begin{enumerate}
-\item 前向 Gauss--Seidel 扫描一次。
-\item 计算残量 $\mathbf r_h=\mathbf b_h-A_h\mathbf u_h$。
-\item 限制残量：$\mathbf r_H=P^T\mathbf r_h$。
-\item 在粗层递归求误差校正 $\mathbf e_H$。
-\item 延拓并更新：$\mathbf u_h\leftarrow\mathbf u_h+P\mathbf e_H$。
-\item 后向 Gauss--Seidel 扫描一次。
-\end{enumerate}
-\column{0.41\textwidth}
-\begin{block}{全程固定的选择}
+\column{0.58\textwidth}
+\eyebrow{单位正方形上的扩散问题}
 \[
- A_H=P^TA_hP
+\begin{aligned}
+-\nabla\!\cdot(a\nabla u)&=1,\qquad x\in(0,1)^2,\\
+u&=0,\qquad x\in\partial\Omega.
+\end{aligned}
 \]
-$P$：粗层 $P_1$ 函数在细节点上的取值。
-\par 最粗层：缓存稀疏 LU，直接求解。
-\end{block}
-\small 粗层解的是\textbf{当前残量对应的误差方程}，递归校正从零开始。
+\vspace{0.15cm}
+\[
+a(x)=\begin{cases}\kappa,&32\text{ 块高导材料},\\1,&32\text{ 块低导材料}.\end{cases}
+\]
+\small 每个材料块边长 $1/8$；$\kappa$ 是高、低导系数的比值。
+\column{0.36\textwidth}
+\metric{Teal}{$32/64$}{无放回、等概率抽取高导块}
+\vspace{0.25cm}
+\textbf{控制变量}
+\begin{itemize}\setlength\itemsep{0.25em}
+\item 固定五个随机种子。
+\item 同一张图用于所有 $\kappa$ 与细网格。
+\item 算法、初值和阈值保持一致。
+\end{itemize}
 \end{columns}
-\smallsource{Note4，第12--13页：$P_1$ 延拓与转置限制；第15--16页：Galerkin 关系与 Algorithm 4.2，本题取 $m=1$。}
-\vfill\takeaway{通常用局部平滑处理局部振荡，再用粗空间处理平滑后留下的误差。}
+\vfill\takeaway{固定材料总量，比较“导得多强”和“材料放在哪”。}
 \end{frame}
 
-\begin{frame}[fragile]{代码与算法对应：递归只求当前残量的校正}
+% 03
+\begin{frame}{五张材料图：数量相同，几何形状不同}
+\vspace{0.18cm}
+\includegraphics[width=\linewidth]{figures/slide_five_materials.pdf}
+\par\vspace{0.20cm}\centering\small
+\textcolor{Teal}{\rule{0.16cm}{0.16cm}}\ 高导 $a=\kappa$\quad
+\textcolor{Muted!25}{\rule{0.16cm}{0.16cm}}\ 低导 $a=1$\quad
+\textcolor{Navy}{$\bullet$}\ 最粗网格节点
+\par\vspace{0.20cm}\raggedright\small
+每张图严格取32块高导材料，种子与实际数组均已保存。\\
+$\kappa=1$ 时五图等价，每种细网格只计算一次常系数对照。
+\vfill\takeaway{后续所有实验都复用这五张固定材料图。}
+\end{frame}
+
+% 04
+\stage{方法}
+\begin{frame}{用 $P_1$ 元组装稀疏系统}
+\begin{columns}[T,onlytextwidth]
+\column{0.58\textwidth}
+\eyebrow{连续分片线性函数}
+\[
+u_h=\sum_j u_j\phi_j,\qquad A_h\mathbf u=\mathbf b.
+\]
+\[
+(A_h)_{ij}=\int_\Omega a\,\nabla\phi_i\!\cdot\!\nabla\phi_j\,dx.
+\]
+\vspace{0.08cm}\textbf{单元内：系数与梯度都是常数}
+\[
+(A_T)_{ij}=a_T|T|\,\nabla\phi_i\!\cdot\!\nabla\phi_j,
+\qquad(b_T)_i=\frac{|T|}{3}.
+\]
+\small 材料界面与细网格对齐，以上积分精确。
+\column{0.36\textwidth}
+\steptext{01}{嵌套三角网格}{每个方格统一取西南—东北对角线。}
+\steptext{02}{COO $\rightarrow$ CSR}{局部 $3\times3$ 矩阵按全局索引累加。}
+\steptext{03}{消去零边界}{只保留内部未知量；矩阵对称正定。}
+\end{columns}
+\vfill\smallsource{有限元组装与边界消元衔接 Note1；本题在单元刚度中加入分片常数系数 $a_T$。}
+\end{frame}
+
+% 05
+\begin{frame}{细网格能分辨材料，最粗层跨过材料界面}
+\begin{columns}[c,onlytextwidth]
+\column{0.43\textwidth}\centering
+\includegraphics[height=4.65cm,width=\linewidth,keepaspectratio]{figures/slide_material_coarse.pdf}
+\par\small 青色：高导块\quad 橙线：最粗三角网格
+\column{0.52\textwidth}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{lcc}
+\toprule 对象 & 每边等分 & 尺度\\\midrule
+细网格 & 32 & $1/32$\\
+材料块 & 8 & $1/8$\\
+最粗网格 & 4 & $1/4$\\\bottomrule
+\end{tabular}
+\par\vspace{0.25cm}
+层次：$32\rightarrow16\rightarrow8\rightarrow4$。
+\par 一个最粗\textbf{正方形格子}覆盖四个材料块，再分成两个三角形。
+\par 最粗内部未知量：$(4-1)^2=\textcolor{Teal}{\mathbf9}$。
+\end{columns}
+\vfill\takeaway{最粗层的形函数由规则几何网格决定，没有随材料分布调整。}
+\end{frame}
+
+% 06
+\begin{frame}{V 循环：沿残量下行，带校正上行}
+\begin{columns}[c,onlytextwidth]
+\column{0.59\textwidth}\centering
+\begin{tikzpicture}[x=0.93cm,y=0.75cm,>=Latex,
+  level/.style={circle,fill=Pale,draw=Muted!35,minimum size=0.78cm,font=\small\bfseries},
+  down/.style={->,Teal,line width=1.2pt},up/.style={->,Orange,line width=1.2pt}]
+\node[Teal,font=\small] at (0.3,3.9) {前向 GS};
+\node[Orange,font=\small] at (5.7,3.9) {后向 GS};
+\foreach \name/\xx/\yy/\nn in {a/0/3/32,b/1/2/16,c/2/1/8,d/3/0/4,e/4/1/8,f/5/2/16,g/6/3/32}
+  \node[level] (\name) at (\xx,\yy) {$\nn$};
+\draw[down] (a)--(b);\draw[down] (b)--(c);\draw[down] (c)--(d);
+\draw[up] (d)--(e);\draw[up] (e)--(f);\draw[up] (f)--(g);
+\node[Teal,font=\small] at (0.25,1.1) {$P^T\mathbf r$};
+\node[Orange,font=\small] at (5.75,1.1) {$P\mathbf e_H$};
+\node[fill=Teal,text=white,inner sep=5pt,font=\small] at (3,-0.95) {最粗层直接解};
+\end{tikzpicture}
+\par\small 圆中数字：每边等分数
+\column{0.36\textwidth}
+\eyebrow{每个非粗层只做一次前、后平滑}
+\[\begin{aligned}
+\mathbf r_h&=\mathbf b_h-A_h\mathbf u_h,\\
+\mathbf r_H&=P^T\mathbf r_h.
+\end{aligned}\]
+\textbf{Galerkin 粗矩阵}
+\[A_H=P^TA_hP\]
+\small $P$ 为标准 $P_1$ 线性插值，限制为转置 $P^T$。
+\end{columns}
+\vfill\takeaway{粗层解的是当前误差的校正，递归调用从零开始。}
+\smallsource{Note4：第12--13页延拓与限制；第15页 Galerkin；第16页 Algorithm 4.2，取 $m=1$。}
+\end{frame}
+
+% 07
+\begin{frame}[fragile]{实际代码：三行完成粗层校正}
 \lstinputlisting[firstline=94,lastline=104]{code/jump_multigrid.py}
 \begin{columns}[T,onlytextwidth]
 \column{0.48\textwidth}\small
-\texttt{lower = tril(A)}：对应 Note4 的 $D-L$。\\
-\texttt{upper = triu(A)}：对应 $D-L^T$。
+\textcolor{Teal}{\textbf{下行}}\quad\texttt{P.T @ residual}\par
+把当前残量传到粗层，递归求 \texttt{ec}。
 \column{0.48\textwidth}\small
-\texttt{ec} 是粗层误差校正；省略 \texttt{u} 时，递归调用从零初值开始。
+\textcolor{Orange}{\textbf{上行}}\quad\texttt{u + P @ ec}\par
+把粗层误差校正延拓回当前层。
 \end{columns}
-\smallsource{记号沿用 Note4：$A=D-L-L^T$，$-L$ 为严格下三角部分。}
-\vfill\takeaway{三角求解写法等价于一次 GS 扫描；没有显式构造矩阵逆。}
+\vfill\smallsource{Note4 记号 $A=D-L-L^T$：\texttt{lower}$=D-L$，\texttt{upper}$=D-L^T$。三角求解对应一遍 GS 扫描。}
 \end{frame}
 
-\begin{frame}{实验协议：区分“达标”与“达到上限”}
+% 08
+\stage{实验}
+\begin{frame}{两组对照，同一个停止标准}
 \begin{columns}[T,onlytextwidth]
 \column{0.48\textwidth}
-\begin{block}{实验一：改变对比度}
-固定 $n=32$，内部未知量 $N=961$。\par
-五张图分别取 $\kappa=1,10^2,10^4,10^6$。
+\begin{block}{01\quad 固定细网格，改变对比度}
+$n=32$，内部未知量 $N=961$。\par
+五张图：$\kappa=1,10^2,10^4,10^6$。
 \end{block}
-\begin{block}{实验二：改变细网格}
-固定种子 11、$\kappa=10^4$。\par
-$n=16,32,64$，最粗层始终为 $n_0=4$。
+\vspace{0.15cm}
+\begin{block}{02\quad 固定材料图，加密细网格}
+种子 11，$\kappa=10^4$。\par
+$n=16,32,64$；最粗层始终 $n_0=4$。
 \end{block}
-\column{0.48\textwidth}
-所有实验 $\mathbf u^{(0)}=0$，每个完整 V 循环后计算
+\column{0.46\textwidth}
+\eyebrow{全部从零初值出发}
 \[
- R_m=\frac{\|\mathbf b-A_h\mathbf u^{(m)}\|_2}{\|\mathbf b\|_2}.
+R_m=\frac{\|\mathbf b-A_h\mathbf u^{(m)}\|_2}{\|\mathbf b\|_2}.
 \]
-达标条件：$R_m\le10^{-8}$。\par
-上限：100 个 V 循环。\par
-\alert{到上限仍未达标，记录 $R_{100}$ 并标记 $100^*$。}
+\vspace{0.1cm}\metric{Teal}{$10^{-8}$}{每次完整 V 循环后的达标阈值}
+\vspace{0.15cm}\small
+最多 100 轮；未达标写作\textcolor{Orange}{\textbf{$100^*$}}，并记录 $R_{100}$。
 \end{columns}
-\vfill\smallsource{所有曲线来自程序实测；残量衡量代数方程求解进度，不等于连续问题的离散误差。}
+\vfill\takeaway{表中的 $100^*$ 是截断上限，不能读作“收敛用了 100 步”。}
 \end{frame}
 
-\begin{frame}{先看常系数：网格加密后，循环数变化较小}
+% 09
+\begin{frame}{常系数对照：网格更密，循环数变化较小}
 \begin{columns}[c,onlytextwidth]
-\column{0.62\textwidth}
-\includegraphics[width=\linewidth]{figures/constant_baseline.pdf}
-\column{0.34\textwidth}
-\centering\begin{tabular}{rrr}
-\toprule $n$ & $N$ & 循环数\\\midrule
-16 & 225 & 13\\32 & 961 & 14\\64 & 3969 & 15\\\bottomrule
-\end{tabular}
-\par\vspace{0.4cm}\raggedright\small
-$\kappa=1$，$n_0=4$。\par
-三种网格均达到 $10^{-8}$。\par
-这提供了后续跳跃系数实验的基线。
+\column{0.67\textwidth}
+\includegraphics[width=\linewidth]{figures/slide_constant.pdf}
+\column{0.29\textwidth}
+\metric{Teal}{$13\to15$}{常系数对照的 V 循环数}
+\vspace{0.2cm}\centering\small\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{rrr}\toprule $n$ & $N$ & 步数\\\midrule
+16 & 225 & 13\\32 & 961 & 14\\64 & 3969 & 15\\\bottomrule\end{tabular}
+\par\vspace{0.15cm}\raggedright\small $\kappa=1$，$n_0=4$。三种网格均达标。
 \end{columns}
-\vfill\takeaway{本次常系数结果近似表现出网格无关性；这还不能推及高对比度。}
+\vfill\takeaway{这组常系数数据提供基线；循环数随网格加密变化较小。}
 \end{frame}
 
-\begin{frame}{固定细网格：对比度越大，样本差异越明显}
-\begin{columns}[c,onlytextwidth]
-\column{0.59\textwidth}
-\centering\renewcommand{\arraystretch}{1.35}
-\begin{tabular}{lrrrr}
-\toprule 种子 & $1$ & $10^2$ & $10^4$ & $10^6$\\\midrule
-\ContrastRows
-\bottomrule
-\end{tabular}
-\par\vspace{0.2cm}\scriptsize 表头为 $\kappa$；表内为 V 循环数。$100^*$ 表示未达标。
-\column{0.37\textwidth}
-\textbf{三个观察}
-\begin{itemize}
-\item 常系数均为 14 步（复用同一次计算）。
-\item $\kappa=10^6$ 时，已达标样本需要 38--93 步。
-\item 种子 11 在三种非平凡对比度下均触及上限。
-\end{itemize}
-\small 不能把这五张固定图的失败比例当成总体失败概率。
-\end{columns}
-\vfill\takeaway{同样的对比度与占比，不能唯一决定 V 循环的收敛速度。}
-\end{frame}
-
-\begin{frame}{高对比度的快慢样本：只换材料分布}
-\centering\includegraphics[width=\linewidth,height=4.65cm,keepaspectratio]{figures/fast_slow.pdf}
-\par\vspace{0.15cm}\small
-$n=32$，$\kappa=10^6$，$n_0=4$。种子 \FastSeed：\FastCycles\ 步达标；
-种子 \SlowSeed：100 步后 $R_{100}\approx0.938$。
-\vfill\takeaway{在五个高对比度样本中，按达标步数与最终残量选取较快、较慢样本。}
-\end{frame}
-
-\begin{frame}{第 5 个 V 循环后的误差：慢样本留下明显幅值}
-\begin{columns}[c,onlytextwidth]
-\column{0.72\textwidth}
-\includegraphics[width=\linewidth,height=4.7cm,keepaspectratio]{figures/error5_absolute.pdf}
-\column{0.25\textwidth}\small
-\[
- e_5=u_h^\star-u_h^{(5)}.
-\]
-$u_h^\star$：稀疏直接法得到的\textbf{离散参考解}。
-\par 共用同一色标，没有逐图归一化。
-\par 细黑线：材料界面。\par 深点：最粗网格节点。
-\par 最大节点误差：\par
-快：\FastErrorMax\par
-慢：\SlowErrorMax
-\end{columns}
-\vfill\takeaway{对照上一页材料图，慢样本的内部高导连通区域留下近似平台状误差。}
-\end{frame}
-
-\begin{frame}{思考问题一：高导区内“几乎常数”不等于“幅值很小”}
+% 10
+\begin{frame}{相同对比度下，样本之间仍有明显差异}
 \begin{columns}[T,onlytextwidth]
-\column{0.51\textwidth}
-离散能量关注的是\textbf{梯度}：
+\column{0.62\textwidth}
+\eyebrow{固定 $n=32$、$n_0=4$；表内为 V 循环数}
+\vspace{0.1cm}\centering\renewcommand{\arraystretch}{1.22}\setlength{\tabcolsep}{8pt}
+\begin{tabular}{lrrrr}\toprule 种子 $\backslash\,\kappa$ & $1$ & $10^2$ & $10^4$ & $10^6$\\\midrule
+\ContrastStyledRows
+\bottomrule\end{tabular}
+\par\vspace{0.15cm}\raggedright
+\smallsource{浅青：较快样本；浅橙：较慢样本。$100^*$表示未达标。}
+\column{0.33\textwidth}
+\metric{Teal}{$38\text{--}93$}{高对比度下，已达标样本的循环数}
+\vspace{0.25cm}
+\metric{Orange}{$1/5$}{每个非平凡对比度下未达标的样本数}
+\end{columns}
+\vfill\takeaway{高导占比与对比度相同，也不能唯一决定收敛速度。}
+\end{frame}
+
+% 11
+\begin{frame}{快慢样本并列：材料位置改变，残量曲线拉开}
+\small $n=32$，$\kappa=10^6$，$n_0=4$；从五个高对比度样本中选取。
+\par\vspace{0.2cm}
+\begin{columns}[c,onlytextwidth]
+\column{0.39\textwidth}
+\includegraphics[width=\linewidth]{figures/slide_fast_slow_maps.pdf}
+\par\vspace{0.25cm}\centering
+\textcolor{Teal}{\textbf{种子37：38步}}\quad\textcolor{Orange}{\textbf{种子11：$100^*$}}
+\par\small 深色点：最粗层节点
+\column{0.58\textwidth}
+\includegraphics[width=\linewidth]{figures/slide_fast_slow_residual.pdf}
+\end{columns}
+\vfill\takeaway{种子37达到阈值；种子11在100轮后仍有 $R_{100}\approx0.938$。}
+\end{frame}
+
+% 12
+\begin{frame}{第5轮误差场：慢样本留下平台状误差}
+\centering
+\includegraphics[width=0.96\linewidth,height=4.55cm,keepaspectratio]{figures/slide_error5.pdf}
+\par\vspace{0.1cm}
+\begin{columns}[c,onlytextwidth]
+\column{0.30\textwidth}\small\textcolor{Teal}{\textbf{快样本}}\quad $\max|e_5|=$\FastErrorMax
+\column{0.30\textwidth}\small\textcolor{Orange}{\textbf{慢样本}}\quad $\max|e_5|=$\SlowErrorMax
+\column{0.34\textwidth}\small $e_5=u_h^\star-u_h^{(5)}$；$u_h^\star$ 为稀疏直接参考解。
+\end{columns}
+\vfill\takeaway{两图共用绝对色标；细线为材料界面，深色点为最粗节点。}
+\end{frame}
+
+% 13
+\stage{讨论}
+\begin{frame}{高导区内变化很小，误差幅值仍可明显}
+\setlength{\abovedisplayskip}{6pt}\setlength{\abovedisplayshortskip}{0pt}
+\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}
 \[
- \|e_h\|_A^2=e^TA_he=\int_\Omega a|\nabla e_h|^2\,dx.
+\|e_h\|_A^2=e^TA_he=\int_\Omega a|\nabla e_h|^2\,dx
+\qquad\text{能量惩罚的是梯度。}
 \]
-\begin{itemize}
-\item 高导区 $a=\kappa\gg1$，区内变化受到强惩罚。
-\item 连通高导区内可以留下幅值明显、变化很小的误差平台。
-\item 与零边界衔接仍要产生梯度；能量并非处处为零。
-\end{itemize}
-\column{0.45\textwidth}
-\begin{block}{慢样本 $e_5$ 的实测量}
-最大节点幅值：\SlowErrorMax\par
-高导区梯度 RMS：\SlowHighGradient\par
-低导区梯度 RMS：\SlowLowGradient
-\end{block}
-\small 标准几何插值不依赖系数；最粗层形函数可能难以用较低能量代价表示这种材料相关的误差形状。
-\par\small 粗节点并非都缺失，问题还在于基函数的形状与材料界面不匹配。
+\begin{columns}[c,onlytextwidth]
+\column{0.54\textwidth}
+\includegraphics[width=0.94\linewidth]{figures/slide_error_slice.pdf}
+\par\small 截线 $y=9/16$；青色底为高导块。
+\column{0.42\textwidth}
+\textbf{慢样本 $e_5$ 的实测量}
+\par\small\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{ll}\toprule
+最大节点幅值 & \SlowErrorMax\\
+高导区梯度 RMS & \SlowHighGradient\\
+低导区梯度 RMS & \SlowLowGradient\\\bottomrule\end{tabular}
+\par\vspace{0.2cm}\normalsize
+区内近常数，幅值仍明显。\par
+粗空间还需表示平台与过渡。
 \end{columns}
-\vfill\takeaway{“平滑”应结合系数与能量理解，不能仅凭几何上的缓慢变化判断。}
+\vfill\takeaway{粗节点并非全部缺失；还要看粗基函数怎样跨过材料界面。}
 \end{frame}
 
-\begin{frame}{固定慢样本加密细网格：没有自动恢复有效收敛}
+% 14
+\begin{frame}{仅加密细网格，没有解决这个慢样本}
+\small 固定种子11、$\kappa=10^4$；最粗层始终为 $n_0=4$。
+\par\vspace{0.15cm}
 \begin{columns}[c,onlytextwidth]
-\column{0.62\textwidth}
-\includegraphics[width=\linewidth]{figures/mesh_dependence.pdf}
-\column{0.34\textwidth}
-\centering\small\renewcommand{\arraystretch}{1.35}
-\begin{tabular}{rrrr}
-\toprule $n$ & $N$ & 步数 & $R_{100}$\\\midrule
-\MeshRows
-\bottomrule
-\end{tabular}
-\par\vspace{0.3cm}\raggedright
-种子 11，$\kappa=10^4$，$n_0=4$。\par
-三次均未达阈值，不能把三个“100”解读为收敛步数不随网格变化。
+\column{0.66\textwidth}
+\includegraphics[width=\linewidth]{figures/slide_mesh.pdf}
+\column{0.30\textwidth}
+\eyebrow{三次均为 $100^*$}
+\centering\small\renewcommand{\arraystretch}{1.4}\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{rrr}\toprule $n$ & $N$ & $R_{100}$\\\midrule
+\MeshCompactRows
+\bottomrule\end{tabular}
+\par\vspace{0.3cm}\raggedright\normalsize
+三个“100”都只是上限，真实达标步数尚未测得。
 \end{columns}
-\vfill\takeaway{这一组数据只支持“细网格加密未解决该慢样本的问题”。}
+\vfill\takeaway{局部放大显示平台差异；这组结果不能作为网格无关收敛的证据。}
 \end{frame}
 
-\begin{frame}{思考问题二：把最粗层改为材料尺度会怎样？}
+% 15
+\begin{frame}{最粗层改为材料尺度：本样本29步达标}
+\small 相同慢样本：种子11，$\kappa=10^6$，细网格 $n=32$。
+\par\vspace{0.15cm}
 \begin{columns}[c,onlytextwidth]
-\column{0.62\textwidth}
-\includegraphics[width=\linewidth]{figures/coarse_alignment.pdf}
-\column{0.34\textwidth}\small
-同一个慢样本：种子 11、$\kappa=10^6$、细网格 $n=32$。
-\par\renewcommand{\arraystretch}{1.3}
-\begin{tabular}{lrr}
-\toprule 最粗层 & $4$ & $8$\\\midrule
+\column{0.66\textwidth}
+\includegraphics[width=\linewidth]{figures/slide_coarse_alignment.pdf}
+\column{0.30\textwidth}
+\metric{Teal}{$\AlignedCycles$ 步}{最粗层改为 $n_0=8$ 后达标}
+\par\vspace{0.15cm}\small\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{lrr}\toprule 最粗 $n_0$ & 4 & 8\\\midrule
 内部未知量 & 9 & 49\\
 总层数 & 4 & 3\\
-V 循环数 & $100^*$ & \AlignedCycles\\\bottomrule
-\end{tabular}
-\par\vspace{0.2cm}粗层直接求解规模增大；同时省去 $8\to4$ 的粗化。
+V 循环数 & $100^*$ & 29\\\bottomrule\end{tabular}
+\par\small 粗层直接系统增大，同时省去 $8\to4$ 的粗化。
 \end{columns}
-\vfill\takeaway{本样本 29 步达标；代价包括更大的粗层求解。这是样本观察，不是一般保证。}
+\vfill\takeaway{收益：本例循环数下降。代价：更大的粗层求解；改进幅度仅针对该样本。}
 \end{frame}
 
-\begin{frame}{回答核心问题：标准 V 循环对这组跳跃系数不稳健}
-\begin{enumerate}
-\item \textbf{对比度提高，循环数可能明显增加。}\par
-\small $n=32$ 时从常系数的 14 步，变为高对比度的 38--93 步或 100 步未达标。\normalsize
-\item \textbf{空间分布影响误差能否被粗空间有效校正。}\par
-\small 固定占比与对比度，仍观察到显著样本差异；误差场显示材料相关的平台形状。\normalsize
-\item \textbf{细网格更密，未必能弥补粗空间的问题。}\par
-\small 本次慢样本加密后仍未达标；改为 $n_0=8$ 后，该样本的循环数明显下降。\normalsize
-\end{enumerate}
-\vfill\takeaway{结论限于指定算法与五张固定图；没有证明所有跳跃系数下的收敛率。}
+% 16
+\begin{frame}{结论：粗空间要能表示材料相关的剩余误差}
+\steptext{01}{对比度提高，求解可能明显变慢}{常系数14步；高对比度样本为38--93步，或100步仍未达标。}
+\vspace{0.2cm}
+\steptext{02}{空间分布同样重要}{固定占比与对比度，仍有显著样本差异；慢样本留下平台状误差。}
+\vspace{0.2cm}
+\steptext{03}{细层更密，未必能弥补粗空间的问题}{本次加密未解决慢样本；改最粗层后，该样本29步达标。}
+\vfill\takeaway{结论限于指定算法和五张固定图，不把样本比例解释为总体失败概率。}
 \end{frame}
 
-\begin{frame}{资料、复现与讨论}
-\textbf{资料对应}
-\begin{itemize}
-\item 《课堂展示3》第10题：模型、材料生成、V 循环配置与实验协议。
-\item Note4《Iterative Methods》，Yuwen Li：第12--13页延拓与限制；第15页 Galerkin；第16页 Algorithm 4.2、4.4。
-\item Note1：有限元组装与零 Dirichlet 边界消元的既有方法。
-\end{itemize}
-\smallsource{题库标作 Note5；按实际上传讲义核对，相应内容位于 note4.pdf 第4节。此处页码为 PDF 页码，与正文印刷页码一致。}
-\vspace{0.15cm}\textbf{提交内容}
-\begin{itemize}
-\item Beamer 源码与 PDF；逐页讲稿、概念清单及提问准备。
-\item 可运行 Python 程序；保存的材料图、循环历史、参考解与误差数据。
-\end{itemize}
-\vspace{0.15cm}\textbf{程序核对}
-\small 插值再现仿射函数；单元/全局组装检查；Galerkin 与直接粗层组装对照；小规模直接解对照均通过。
-\vfill\centering\Large\textcolor{Teal}{谢谢，欢迎提问。}
+% 17
+\stage{资料}
+\begin{frame}{参考与复现}
+\begin{columns}[T,onlytextwidth]
+\column{0.62\textwidth}
+\eyebrow{Note4 · Iterative Methods · Yuwen Li}
+\vspace{0.12cm}
+\begin{tabular}{ll}
+第12--13页 & $P_1$ 延拓、转置限制\\[0.2cm]
+第15页 & Galerkin 粗矩阵\\[0.2cm]
+第16页 & Algorithm 4.2：V循环\\[0.2cm]
+& Algorithm 4.4：外层迭代
+\end{tabular}
+\par\vspace{0.25cm}\smallsource{题库标作Note5；所需内容经核对位于实际文件note4.pdf第4节。有限元组装衔接Note1。}
+\column{0.32\textwidth}
+\eyebrow{完整材料已提交}
+\small Beamer源码与PDF\par
+逐页讲稿与提问清单\par
+稀疏求解程序、种子与材料图\par
+原始残量历史、参考解与误差\par
+\vspace{0.2cm}\smallsource{插值、组装、Galerkin及直接解对照均已核对。}
+\end{columns}
+\vfill\centering{\fontsize{24}{30}\selectfont\color{Teal}谢谢，欢迎提问。}\par\vspace{0.25cm}
 \end{frame}
 
+\Backuptrue
+\stage{答疑}
 \appendix
-\begin{frame}{备用 A：标准 $P_1$ 延拓不是双线性插值}
-\small 西南—东北对角线固定后，粗层三角形上的函数是线性的。
-\begin{center}\renewcommand{\arraystretch}{1.4}
-\begin{tabular}{lll}
-\toprule 细节点位置 & 对应的粗节点 & 权重\\\midrule
+\begin{frame}{备用 A｜标准 $P_1$ 延拓的权重从哪里来？}
+西南—东北对角线固定后，粗层三角形上的函数是线性的。
+\begin{center}\renewcommand{\arraystretch}{1.45}
+\begin{tabular}{lll}\toprule 细节点位置 & 对应粗节点 & 权重\\\midrule
 与粗节点重合 & 该节点 & $1$\\
-粗水平边或竖直边中点 & 该边两个端点 & $1/2,1/2$\\
-粗正方形中心 & 西南、东北两个端点 & $1/2,1/2$\\\bottomrule
+水平边或竖直边中点 & 边的两个端点 & $1/2,1/2$\\
+粗正方形中心 & 西南、东北端点 & $1/2,1/2$\\\bottomrule
 \end{tabular}\end{center}
-正方形中心落在粗三角形的对角边上，因此不是四个角各取 $1/4$。
+正方形中心位于对角边上，因此不是四角各取 $1/4$。
 \[
 P_{ij}=\phi_j^H(x_i^h),\qquad
 P_{\rm full}\mathbf1=\mathbf1,\quad
 P_{\rm full}\mathbf x_H=\mathbf x_h,\quad P_{\rm full}\mathbf y_H=\mathbf y_h.
 \]
-\small 处理零 Dirichlet 边界后，仅保留内部行列；边界基函数的值固定为零。
+\vfill\smallsource{Note4第12--13页。零Dirichlet边界处理后，P仅保留内部行列。}
 \end{frame}
 
-\begin{frame}{备用 B：GS 三角求解与 Galerkin 的含义}
+\begin{frame}{备用 B｜三角求解为何等价于一次 GS？}
 \begin{columns}[T,onlytextwidth]
 \column{0.48\textwidth}
-沿用 Note4：$A=D-L-L^T$，$-L$ 为严格下三角部分。
+\eyebrow{Note4 记号：$A=D-L-L^T$}
+$-L$ 为严格下三角部分。
 \[
- \mathbf u^+=\mathbf u+(D-L)^{-1}(\mathbf b-A\mathbf u).
+\mathbf u^+=\mathbf u+(D-L)^{-1}(\mathbf b-A\mathbf u).
 \]
-整理得到
+整理得
 \[
- (D-L)\mathbf u^+=\mathbf b+L^T\mathbf u,
+(D-L)\mathbf u^+=\mathbf b+L^T\mathbf u.
 \]
-即一次前向 GS；后向用 $D-L^T$。
-\par\small 程序的 \texttt{lower/upper} 都\textbf{包含}对角线，分别对应 $D-L$、$D-L^T$。参见 Note4 第4、16页。
+即前向GS；后向用 $D-L^T$。
+\par\small \texttt{lower/upper} 均包含对角线，分别对应 $D-L$、$D-L^T$。
 \column{0.48\textwidth}
-粗层能量满足
+\eyebrow{Galerkin 保持粗空间能量}
 \[
- \mathbf e_H^TA_H\mathbf e_H
- =(P\mathbf e_H)^TA_h(P\mathbf e_H).
+\mathbf e_H^TA_H\mathbf e_H=(P\mathbf e_H)^TA_h(P\mathbf e_H).
 \]
-因此使用 $A_H=P^TA_hP$。\par
-\small $n=4$ 时不直接按一个单元中心取材料系数；粗层三角形跨材料界面，Galerkin 自动继承细层双线性型。
+所以取 $A_H=P^TA_hP$。
+\par\vspace{0.25cm}\small 最粗 $n_0=4$ 时三角形跨材料界面。使用Galerkin继承细层双线性型，避免按粗单元中心重新赋系数。
 \end{columns}
+\vfill\smallsource{Note4第4、15--16页；三角求解不显式构造逆矩阵。}
 \end{frame}
 
-\begin{frame}{备用 C：未达标时，完整报告最终残量}
-\centering\renewcommand{\arraystretch}{1.4}
-\begin{tabular}{rrrr}
-\toprule 种子 & $\kappa$ & V 循环数 & $R_{100}$\\\midrule
+\begin{frame}{备用 C｜未达标样本的最终残量与参考解精度}
+\centering\renewcommand{\arraystretch}{1.45}
+\begin{tabular}{rrrr}\toprule 种子 & $\kappa$ & V循环数 & $R_{100}$\\\midrule
 \FailureRows
-\bottomrule
-\end{tabular}
-\par\vspace{0.3cm}\raggedright\small
-以上均为细网格 $n=32$、最粗层 $n_0=4$。\\
-“未达标”仅表示在指定 100 步内没有达到 $10^{-8}$，不等同于证明迭代发散。
-\par\vspace{0.3cm}\textbf{参考解也做了残量核对}\par
-快样本：\FastDirectResidual；慢样本：\SlowDirectResidual。
-\par 高对比度下直接解受浮点舍入影响；这里的参考解用于比较同一离散系统的迭代误差。
+\bottomrule\end{tabular}
+\par\vspace{0.25cm}\raggedright
+\small 固定细网格 $n=32$、最粗层 $n_0=4$。未达标只表示100轮内未到阈值，不等于证明发散。
+\par\vspace{0.25cm}\textbf{稀疏直接参考解的相对残量}
+\par 快样本：\FastDirectResidual\quad 慢样本：\SlowDirectResidual
+\par\small 高对比度下保留实际舍入影响；参考解属于同一个离散系统。
 \end{frame}
 
-\begin{frame}{备用 D：区分三个“误差”与五样本结论的边界}
-\begin{itemize}
-\item \textbf{代数残量}：$\mathbf r=\mathbf b-A_h\mathbf u^{(m)}$，本题停止标准。
-\item \textbf{迭代误差}：$e_h=u_h^\star-u_h^{(m)}$，满足 $A_h\mathbf e=\mathbf r$（忽略参考解舍入）。
-\item \textbf{离散误差}：$u-u_h$，需要另行分析；本实验没有求连续精确解。
-\end{itemize}
+\begin{frame}{备用 D｜残量、迭代误差与离散误差}
+\steptext{01}{代数残量}{\(\mathbf r=\mathbf b-A_h\mathbf u^{(m)}\)，本题用它判断停止。}
+\steptext{02}{迭代误差}{\(e_h=u_h^\star-u_h^{(m)}\)，满足\(A_h\mathbf e=\mathbf r\)（忽略参考解舍入）。}
+\steptext{03}{离散误差}{\(u-u_h\)，需要另行分析，本实验未求连续精确解。}
 \[
 \|\mathbf e\|_A^2=\mathbf r^TA_h^{-1}\mathbf r,
-\qquad \|\mathbf r\|_2\text{ 不直接等于 }\|\mathbf e\|_A.
+\qquad\text{残量与能量误差需区分。}
 \]
-\small 五张材料图展示了“可能出现的差异”，没有估计总体概率。改最粗层的实验同时改变了粗层规模与总层数，不能将全部改进仅归因于某一个因素。
+\vfill\smallsource{改最粗层同时改变粗空间规模、层数与直接求解范围，不能把改进全部归因于单一因素。}
 \end{frame}
 \end{document}

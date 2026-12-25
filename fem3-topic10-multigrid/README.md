@@ -2,12 +2,16 @@
 
 本目录独立于仓库旧的三维有限元展示。主讲采用 **LaTeX Beamer**，17页主讲 + 4页备用，建议12–15分钟；侧重实验与解释，完整收敛理论不作为主讲内容。
 
+当前版放大图表标注与代码，加入V循环路径图、快慢样本行高亮、误差场真实截线和残量平台局部放大。页脚标出讲述阶段与主讲进度，备用页单独编号B1–B4。原始实验结果未改变；逐页讲稿仍按相同17页顺序对应。
+
 - [展示PDF](presentation.pdf) / [Beamer源码](presentation.tex)
+- [全页缩略预览](preview.png)
 - [逐页讲稿与提问准备PDF](speaker_notes.pdf) / [可编辑Markdown](speaker_notes.md)
 - [原题摘录](task10.md)
 - [Note4与实现的逐项对照](note4_alignment.md)
 - [实际数值结果](data/results.json) / [循环历史](data/histories.json)
 - [求解程序](code/jump_multigrid.py) / [绘图程序](code/make_figures.py)
+- [投影版图表生成](code/make_slide_figures.py)
 
 ## 已核对的参考讲义
 
@@ -48,7 +52,7 @@
 
 ## 复现
 
-需要Python 3、NumPy、SciPy、Matplotlib；XeLaTeX、latexmk、Beamer、fontspec及Noto CJK字体。讲稿PDF另外需要Pandoc、fvextra、newunicodechar。本环境为Python 3.12.14、NumPy 2.3.5、SciPy 1.17.0。无需ctex，使用XeTeX原生中文换行。可直接阅读已编译PDF，不必重装环境。
+需要Python 3、NumPy、SciPy、Matplotlib；XeLaTeX、latexmk、Beamer、fontspec、TikZ、colortbl、appendixnumberbeamer、Latin Modern及Noto CJK字体。讲稿PDF另外需要Pandoc、fvextra、newunicodechar。本环境为Python 3.12.14、NumPy 2.3.5、SciPy 1.17.0。无需ctex，使用XeTeX原生中文换行。可直接阅读已编译PDF，不必重装环境。
 
 在本目录运行：
 
@@ -62,6 +66,7 @@ make all
 ```bash
 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python code/jump_multigrid.py
 python code/make_figures.py
+python code/make_slide_figures.py
 python code/make_tables.py
 latexmk -xelatex -interaction=nonstopmode -halt-on-error -outdir=.build presentation.tex
 cp .build/presentation.pdf presentation.pdf
@@ -78,3 +83,5 @@ cp .build/presentation.pdf presentation.pdf
 `setup_seconds`包含细网格组装、层次构造、三角部分提取和粗LU分解；`solve_seconds`包含V循环与每轮残量检测，不包含绘图、文件导出或后续参考解。时间是当前机器的单次测量，不能当作性能保证。
 
 `tables.tex`从JSON自动生成，主结果表、未达标残量表及快慢样本量保持可追溯。原始CSV便于用其他工具复核。PDF图为独立导出文件，其中误差着色使用栅格化以控制体积，坐标和文字仍为矢量。
+
+`slide_*.pdf/png`为投影版图表，字体更大、网格线更少，使用同一组JSON/NPZ数据。误差截线取慢样本y=9/16的33个实际节点，背景材料区间取同一材料数组；残量平台内嵌图是相同历史的局部放大，明确标注线性纵轴。完整细节图仍保留。

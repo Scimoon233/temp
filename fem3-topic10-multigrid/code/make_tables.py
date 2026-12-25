@@ -17,7 +17,16 @@ for seed in S['seeds']:
 failed=[sum(not r['converged'] for r in S['contrast'] if r['kappa']==k) for k in S['kappas']]
 rows.append(r'\midrule 未达阈值 / 5 & '+' & '.join(map(str,failed))+r' \\')
 out+=command('ContrastRows','\n'.join(rows))
+styled=[]
+for seed in S['seeds']:
+    rr=[r for r in S['contrast'] if r['seed']==seed]
+    prefix=r'\rowcolor{Orange!9}' if seed==S['selected']['slow']['seed'] else (r'\rowcolor{Teal!9}' if seed==S['selected']['fast']['seed'] else '')
+    values=[str(r['cycles']) if r['converged'] else r'{\color{Orange}\bfseries 100\textsuperscript{*}}' for r in rr]
+    styled.append(prefix+str(seed)+' & '+' & '.join(values)+r' \\')
+styled.append(r'\midrule 未达标 / 5 & '+' & '.join(map(str,failed))+r' \\')
+out+=command('ContrastStyledRows','\n'.join(styled))
 out+=command('MeshRows','\n'.join(f"{r['n']} & {r['N']} & 100* & {r['final_residual']:.4f}"+r' \\' for r in S['mesh']))
+out+=command('MeshCompactRows','\n'.join(f"{r['n']} & {r['N']} & {r['final_residual']:.4f}"+r' \\' for r in S['mesh']))
 out+=command('BaselineRows','\n'.join(f"{r['n']} & {r['N']} & {r['cycles']} & "+sci(r['final_residual'])+r' \\' for r in S['constant_baselines']))
 failures=[r for r in S['contrast'] if not r['converged']]
 out+=command('FailureRows','\n'.join(f"{r['seed']} & "+sci(r['kappa'])+' & 100 & '+sci(r['final_residual'])+r' \\' for r in failures))

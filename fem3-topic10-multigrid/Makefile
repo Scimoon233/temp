@@ -8,6 +8,7 @@ experiment:
 	OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 $(PYTHON) code/jump_multigrid.py
 figures:
 	$(PYTHON) code/make_figures.py
+	$(PYTHON) code/make_slide_figures.py
 tables:
 	$(PYTHON) code/make_tables.py
 pdf: tables
