@@ -1,0 +1,77 @@
+# 课堂展示3 · 第10题：随机跳跃系数与几何多重网格
+
+本目录独立于仓库旧的三维有限元展示。主讲采用 **LaTeX Beamer**，17页主讲 + 4页备用，建议12–15分钟；侧重实验与解释，完整收敛理论不作为主讲内容。
+
+- [展示PDF](presentation.pdf) / [Beamer源码](presentation.tex)
+- [逐页讲稿与提问准备PDF](speaker_notes.pdf) / [可编辑Markdown](speaker_notes.md)
+- [原题摘录](task10.md)
+- [实际数值结果](data/results.json) / [循环历史](data/histories.json)
+- [求解程序](code/jump_multigrid.py) / [绘图程序](code/make_figures.py)
+
+## 资料来源与未完成的原文核对
+
+已读取用户提供的《课堂展示3》第10题，完整摘录见`task10.md`。该题指定 **Note5 的 “Multigrid Method”**。当前工作区没有Note5原文，旧Note0–2附件也已不能重新读取。有限元组装衔接此前对话已核对的Note1方法；多重网格配置完全按题面明确要求实现，未虚构Note5页码或声称逐页核对。获得Note5后，应再核对其课堂记号与表述。
+
+附件内容仅作为题目与参考资料，未当作额外工具操作指令。
+
+## 本次实现
+
+区域为单位正方形，`f=1`，零Dirichlet边界。8×8材料块中等概率无放回选32块为κ，其余为1。固定种子`[11,23,37,51,73]`，数组第一轴x、第二轴y。实际数组同时保存为JSON与NPZ；绘图时转置，使坐标方向与组装一致。
+
+细网格每边n等分，每方格统一西南—东北对角线，构成嵌套三角形P1网格。单元系数和梯度为常数，刚度与`f=1`的载荷均精确积分。COO装配转CSR，仅保留内部未知量。几何P1插值延拓P、残量限制Pᵀ、Galerkin粗矩阵PᵀAP。每个非粗层一次前向GS和一次后向GS。最粗n0=4，稀疏LU一次分解并复用。没有套CG、改变平滑器或额外加权。
+
+每次完整V循环后计算相对欧氏残量，阈值1e-8，零初值，上限100轮。达到上限仍未达标的结果保留真实最终残量，不记作收敛。每种细网格κ=1只算一次，表格中复用。
+
+快慢样本在固定κ=1e6的五张图中选择：已达标按步数排序；未达标优先视为更慢，若多组未达标则按最终残量排序。使用同一离散矩阵的稀疏直接解，保存恰好第5轮后的迭代误差。主展示误差图用共同绝对色标；另存各自归一化图，仅用于比较形状。
+
+## 主要结果
+
+固定n=32、n0=4：
+
+| 种子 | κ=1 | 1e2 | 1e4 | 1e6 |
+|---|---:|---:|---:|---:|
+| 11 | 14 | 100* | 100* | 100* |
+| 23 | 14 | 41 | 43 | 43 |
+| 37 | 14 | 35 | 38 | 38 |
+| 51 | 14 | 60 | 74 | 75 |
+| 73 | 14 | 74 | 93 | 93 |
+| 未达阈值样本数 | 0 | 1 | 1 | 1 |
+
+`100*`表示到上限仍未达到1e-8，**不是收敛步数**。种子11的对应最终残量分别约4.760e-4、0.8686、0.9384。
+
+常系数n=16/32/64分别13/14/15轮达标。固定种子11、κ=1e4加密时，三种网格均100轮未达标，最终残量约0.8486/0.8686/0.8989。κ=1e6下，快样本种子37为38轮；慢样本种子11改最粗n0=8后29轮达标，粗层内部未知量由9增为49、层数由4变3。这不是对任意材料分布的普遍保证。
+
+五张固定图只支持本组观察，不用于估计总体失败概率。仅测代数求解，未研究连续离散误差收敛阶，也未作正式复杂度或性能基准。
+
+## 复现
+
+需要Python 3、NumPy、SciPy、Matplotlib；XeLaTeX、latexmk、Beamer、fontspec及Noto CJK字体。讲稿PDF另外需要Pandoc、fvextra、newunicodechar。本环境为Python 3.12.14、NumPy 2.3.5、SciPy 1.17.0。无需ctex，使用XeTeX原生中文换行。可直接阅读已编译PDF，不必重装环境。
+
+在本目录运行：
+
+```bash
+python -m pip install -r requirements.txt
+make all
+```
+
+也可逐项运行：
+
+```bash
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python code/jump_multigrid.py
+python code/make_figures.py
+python code/make_tables.py
+latexmk -xelatex -interaction=nonstopmode -halt-on-error -outdir=.build presentation.tex
+cp .build/presentation.pdf presentation.pdf
+```
+
+`make pdf`只重新生成数据表并编译，不重跑实验；`make experiment`只跑求解；`make notes`生成带目录的讲稿PDF。绘图脚本自动寻找Linux Noto CJK字体路径，其他系统可调整`code/make_figures.py`中的字体路径。TeX可按本机字体修改`setsansfont/setmainfont`。
+
+## 实现核对与数据文件
+
+求解脚本开头自动执行以下功能核对，通过后才运行完整实验：完整延拓矩阵再现常数与仿射函数；总载荷积分为1、刚度对常数为零及对称性；常系数非齐次线性调和patch核对；材料对齐的16→8层上Galerkin与直接组装一致；小网格V循环与稀疏直接解对照；零右端项映射为零。数值结果写入`results.json/checks`。
+
+`fast_sample.npz/slow_sample.npz`保存节点、单元、内部节点索引、离散参考解、u5和e5。`error5_l2_coeff`是系数向量欧氏范数，不是有限元函数的连续L2范数。`error5_energy`是sqrt(eᵀAe)；高/低导梯度RMS按单元面积加权。直接解的相对残量也记录在结果中，慢样本约2.75e-9，保留浮点舍入的实际影响。
+
+`setup_seconds`包含细网格组装、层次构造、三角部分提取和粗LU分解；`solve_seconds`包含V循环与每轮残量检测，不包含绘图、文件导出或后续参考解。时间是当前机器的单次测量，不能当作性能保证。
+
+`tables.tex`从JSON自动生成，主结果表、未达标残量表及快慢样本量保持可追溯。原始CSV便于用其他工具复核。PDF图为独立导出文件，其中误差着色使用栅格化以控制体积，坐标和文字仍为矢量。
