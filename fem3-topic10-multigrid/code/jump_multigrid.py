@@ -1,8 +1,8 @@
-"""P1 FEM and geometric V-cycles for the supplied presentation-3 task 10.
+"""P1 FEM and geometric V-cycles: Note4 Algorithm 4.2 (m=1), task 10.
 
 Run: OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python code/jump_multigrid.py
 The coefficient is constant on exactly 32 of 64 high-conductivity blocks.
-No exact continuous solution is assumed. All coarse matrices are Galerkin.
+No exact continuous solution is assumed. Galerkin matrices: Note4 p.15.
 """
 from pathlib import Path
 from dataclasses import dataclass

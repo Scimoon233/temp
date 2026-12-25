@@ -158,6 +158,7 @@ $P$：粗层 $P_1$ 函数在细节点上的取值。
 \end{block}
 \small 粗层解的是\textbf{当前残量对应的误差方程}，递归校正从零开始。
 \end{columns}
+\smallsource{Note4，第12--13页：$P_1$ 延拓与转置限制；第15--16页：Galerkin 关系与 Algorithm 4.2，本题取 $m=1$。}
 \vfill\takeaway{通常用局部平滑处理局部振荡，再用粗空间处理平滑后留下的误差。}
 \end{frame}
 
@@ -165,11 +166,12 @@ $P$：粗层 $P_1$ 函数在细节点上的取值。
 \lstinputlisting[firstline=94,lastline=104]{code/jump_multigrid.py}
 \begin{columns}[T,onlytextwidth]
 \column{0.48\textwidth}\small
-\texttt{lower = tril(A)}：含对角线的下三角。\\
-\texttt{upper = triu(A)}：含对角线的上三角。
+\texttt{lower = tril(A)}：对应 Note4 的 $D-L$。\\
+\texttt{upper = triu(A)}：对应 $D-L^T$。
 \column{0.48\textwidth}\small
 \texttt{ec} 是粗层误差校正；省略 \texttt{u} 时，递归调用从零初值开始。
 \end{columns}
+\smallsource{记号沿用 Note4：$A=D-L-L^T$，$-L$ 为严格下三角部分。}
 \vfill\takeaway{三角求解写法等价于一次 GS 扫描；没有显式构造矩阵逆。}
 \end{frame}
 
@@ -337,9 +339,10 @@ V 循环数 & $100^*$ & \AlignedCycles\\\bottomrule
 \textbf{资料对应}
 \begin{itemize}
 \item 《课堂展示3》第10题：模型、材料生成、V 循环配置与实验协议。
+\item Note4《Iterative Methods》，Yuwen Li：第12--13页延拓与限制；第15页 Galerkin；第16页 Algorithm 4.2、4.4。
 \item Note1：有限元组装与零 Dirichlet 边界消元的既有方法。
 \end{itemize}
-\smallsource{题目指定的多重网格参考为 Note5。本次尚未获得其原文，算法按题面明确给出的 V 循环实现；未引用 Note5 的未核对页码或表述。}
+\smallsource{题库标作 Note5；按实际上传讲义核对，相应内容位于 note4.pdf 第4节。此处页码为 PDF 页码，与正文印刷页码一致。}
 \vspace{0.15cm}\textbf{提交内容}
 \begin{itemize}
 \item Beamer 源码与 PDF；逐页讲稿、概念清单及提问准备。
@@ -372,16 +375,16 @@ P_{\rm full}\mathbf x_H=\mathbf x_h,\quad P_{\rm full}\mathbf y_H=\mathbf y_h.
 \begin{frame}{备用 B：GS 三角求解与 Galerkin 的含义}
 \begin{columns}[T,onlytextwidth]
 \column{0.48\textwidth}
-写 $A=D+L+U$，$L,U$ 不含对角线。
+沿用 Note4：$A=D-L-L^T$，$-L$ 为严格下三角部分。
 \[
- \mathbf u^+=\mathbf u+(D+L)^{-1}(\mathbf b-A\mathbf u).
+ \mathbf u^+=\mathbf u+(D-L)^{-1}(\mathbf b-A\mathbf u).
 \]
 整理得到
 \[
- (D+L)\mathbf u^+=\mathbf b-U\mathbf u,
+ (D-L)\mathbf u^+=\mathbf b+L^T\mathbf u,
 \]
-即一次前向 GS；后向用 $D+U$。
-\par\small 程序的 \texttt{lower/upper} 都\textbf{包含}对角线，和此处 $L/U$ 的记号不同。
+即一次前向 GS；后向用 $D-L^T$。
+\par\small 程序的 \texttt{lower/upper} 都\textbf{包含}对角线，分别对应 $D-L$、$D-L^T$。参见 Note4 第4、16页。
 \column{0.48\textwidth}
 粗层能量满足
 \[

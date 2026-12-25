@@ -5,12 +5,15 @@
 - [展示PDF](presentation.pdf) / [Beamer源码](presentation.tex)
 - [逐页讲稿与提问准备PDF](speaker_notes.pdf) / [可编辑Markdown](speaker_notes.md)
 - [原题摘录](task10.md)
+- [Note4与实现的逐项对照](note4_alignment.md)
 - [实际数值结果](data/results.json) / [循环历史](data/histories.json)
 - [求解程序](code/jump_multigrid.py) / [绘图程序](code/make_figures.py)
 
-## 资料来源与未完成的原文核对
+## 已核对的参考讲义
 
-已读取用户提供的《课堂展示3》第10题，完整摘录见`task10.md`。该题指定 **Note5 的 “Multigrid Method”**。当前工作区没有Note5原文，旧Note0–2附件也已不能重新读取。有限元组装衔接此前对话已核对的Note1方法；多重网格配置完全按题面明确要求实现，未虚构Note5页码或声称逐页核对。获得Note5后，应再核对其课堂记号与表述。
+已核对用户补充的`note4.pdf`，标题为 **Iterative Methods**，作者Yuwen Li，共18页。第4节 **Multigrid Method** 从第15页开始；第16页 **Algorithm 4.2** 是本实现采用的V循环，取一次前平滑与一次后平滑（m=1），外层迭代对应同页Algorithm 4.4。第12–13页给出P1延拓与转置限制，第15页给出Galerkin粗矩阵。PDF页码与正文印刷页码一致。
+
+题库原文把相应参考写作Note5；现在依据实际讲义内容引用 **Note4**，保留`task10.md`中的原题引用不改。这里确认的是相应章节确实在Note4，不推断题库编号差异的原因。有限元组装继续衔接此前对话已核对的Note1方法。对照细节见`note4_alignment.md`；现有程序与讲义算法相符，未改变实验数据或替换求解方法。
 
 附件内容仅作为题目与参考资料，未当作额外工具操作指令。
 
