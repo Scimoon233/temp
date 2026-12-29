@@ -2,7 +2,7 @@
 from pathlib import Path
 import json
 import numpy as np
-from energy_projection import project
+from energy_projection import project, sixth_cycle
 ROOT=Path(__file__).resolve().parent.parent
 S=json.loads((ROOT/'data/results.json').read_text())
 def sci(x):
@@ -59,6 +59,11 @@ with np.load(ROOT/'data/slow_sample.npz') as z:
         coords = ' '.join(f'({i},{1000*w:.9f})' for i,w in enumerate(q[ids]))
         out += command('Proj'+tag, coords)
         out += command('Removed'+tag, f'{100*fraction:.5f}' if n == 4 else f'{100*fraction:.1f}')
+    correction, direct = sixth_cycle(z)
+    for tag, q in [('Correction', correction), ('Bottom', direct)]:
+        # Chart uses units of 1e-6, with the same 9 nodes as the projection.
+        out += command('Cycle'+tag, ' '.join(f'({i},{1e6*w:.8f})' for i,w in enumerate(q[ids])))
+    out += command('CycleAtB', f'{correction[ids[4]]*1e7:.2f}')
     v = e[ids]
     mid = (v[0]+v[-1])/2
     out += command('EdgeCurve', ' '.join(f'({i},{1000*w:.7f})' for i,w in enumerate(v)))

@@ -8,7 +8,31 @@ from pathlib import Path
 import numpy as np
 from scipy.sparse.linalg import spsolve
 
-from jump_multigrid import assemble, prolongation
+from jump_multigrid import VCycle, assemble, prolongation
+
+
+def sixth_cycle(snapshot):
+    """Return the correction added on n=32 before post-smoothing, and the
+    n=4 direct solution interpolated to n=32 for comparison."""
+    returned = {}
+
+    class RecordedCycle(VCycle):
+        def cycle(self, b, u=None, level=0):
+            value = super().cycle(b, u, level)
+            returned[level] = value
+            return value
+
+    A, b, mesh = assemble(32, snapshot['material'], 1e6)
+    mg = RecordedCycle(A, 32, 4)
+    mg.cycle(b, snapshot['u5'])
+    P = mg.levels[0].P
+    correction = P @ returned[1]
+    for level in mg.levels[1:-1]:
+        P = P @ level.P
+    coarse = P @ returned[len(mg.levels) - 1]
+    full = np.zeros((len(mesh['node']), 2))
+    full[mesh['free']] = np.column_stack((correction, coarse))
+    return full.T
 
 
 def project(snapshot):

@@ -385,46 +385,42 @@ $\mathbf d_i$ 选择最优改变量 $\delta$。
 \end{frame}
 
 % 15
-\begin{frame}{为什么一条粗网格边难以拟合这段误差？}
+\begin{frame}[label=edge]{为什么 4 等分时的最优校正几乎为零？}
 \begin{columns}[c,onlytextwidth]
 \column{.53\textwidth}
-\heading{样本 11 的第 5 轮误差}
+\heading{样本 11 的第 5 轮误差与两种精确校正}
 \centering
-\begin{tikzpicture}[x=.72cm,y=.185cm,>=Latex]
-\fill[Teal!9] (0,0) rectangle (4,18.2);
+\begin{tikzpicture}[x=.73cm,y=.21cm,>=Latex]
+\fill[Teal!8] (0,0) rectangle (4,18);
 \foreach \y/\t in {0/0,8/0.008,16/0.016}{
   \draw[Muted!22] (0,\y)--(8,\y);
   \node[left,Muted,font=\footnotesize] at (0,\y) {\t};}
-\draw[Muted!75] (0,18.2) --(0,0)--(8.2,0);
-\foreach \x/\t in {0/A,4/B,8/C}{
-  \node[below,font=\small] at (\x,-.38) {$\t$};}
-\draw[Teal,line width=1.3pt,dashed] (0,\EdgeLeft)--(8,\EdgeRight);
-\draw[Orange,line width=1.4pt] plot[mark=*,mark size=1.6pt] coordinates {\EdgeCurve};
-\draw[Muted,dotted,thick] (4,0)--(4,\EdgeMean);
-\draw[<->,Navy,thick] (4,8.85)--(4,14.8);
-\fill[Teal] (4,\EdgeMean) circle[radius=2.2pt];
-\fill[Orange] (4,\EdgeMiddle) circle[radius=2.2pt];
-\node[Orange,anchor=west,font=\small] at (4.25,16.3) {$\MidObserved$};
-\node[Teal,anchor=east,font=\small] at (3.8,6.7) {$\MidLinear$};
-\node[Teal,font=\footnotesize] at (2,2.35) {紧邻高导块};
-\draw[Orange,line width=1.5pt] (-.3,-5.8)--(.38,-5.8);
-\node[right,font=\footnotesize] at (.45,-5.8) {细网格误差};
-\draw[Teal,line width=1.5pt,dashed] (3.95,-5.8)--(4.67,-5.8);
-\node[right,font=\footnotesize] at (4.71,-5.8) {端点连线};
+\draw[Muted!65] (0,18) --(0,0);
+\foreach \x/\t in {0/A,4/B,8/C}
+  \node[below,font=\small] at (\x,-.38) {$\t$};
+\draw[Muted!60,dotted] (4,0)--(4,16);
+\draw[Muted,line width=1pt,dashed] (0,\EdgeLeft)--(8,\EdgeRight);
+\draw[Orange,line width=1.35pt] plot[mark=*,mark size=1.55pt] coordinates {\EdgeCurve};
+\draw[Teal,line width=1.5pt] plot coordinates {\ProjEight};
+\draw[Navy,line width=1.7pt] plot coordinates {\ProjFour};
+\node[Orange,anchor=west,font=\footnotesize] at (4.32,16.25) {原误差};
+\node[Teal,anchor=west,font=\footnotesize] at (4.95,12.25) {8 等分校正};
+\node[Muted,font=\footnotesize] (demo) at (1.82,6.45) {端点连线};
+\draw[->,Muted] (demo.north) -- (2.8,10.16);
+\node[Navy,anchor=west,font=\footnotesize] at (.2,1.85) {4 等分校正};
 \end{tikzpicture}
-\column{.437\textwidth}
-\heading{每边 4 等分时，$AC$ 是一条边}
-粗层函数 $v_H$ 在 $AC$ 上只能是直线。\\[.08cm]
-因此，中点 $B$ 的值由两端决定。
-\[
-v_H(B)=\frac{v_H(A)+v_H(C)}{2}
-\]
-\heading[Orange]{如果校正量匹配两端误差}
-虚线在 $B$ 处约为实际误差的一半。\\[.08cm]
-按虚线校正会在 $AB$ 上引入斜率，\\[.08cm]
-使相邻高导块的剩余误差能量增大。
+\column{.438\textwidth}
+\heading[Navy]{4 等分时，$AC$ 上的斜率固定}
+若沿灰色虚线校正，$AB$ 上的梯度\\[.08cm]
+会让高导区的误差能量增大。\\[.08cm]
+在 $B$ 处，最优校正仅为 $5.71\times 10^{-8}$。
+\gap
+\heading{8 等分时，$B$ 成为独立节点}
+校正量可以在 $AB$ 上保持平坦，\\[.08cm]
+再沿 $BC$ 下降。中点的校正量达到\\[.08cm]
+$0.0129$，接近原误差 $0.0158$。
 \end{columns}
-\subnote{截线 $y=1/2$，$x\in[1/2,3/4]$。虚线仅演示端点插值。每边 8 等分时，粗层函数可以在 $B$ 处改变斜率。}
+\subnote{浅青色段紧邻高导块。两种校正均为全域能量投影，灰色虚线仅示意端点插值。\hfill\hyperlink{projection}{\key{能量降幅}}\quad\hyperlink{actual}{\key{第 6 轮实测}}}
 \end{frame}
 
 % 16
@@ -485,7 +481,7 @@ $n=32$ 时，常系数只需 14 轮。$\kappa=10^6$ 时，四组用了 38 至 93
 \par\vspace{.52cm}
 {\color{Navy!16}\hrule}\vspace{.22cm}
 \meta{Note 4，第 12--16 页，算法 4.2 和 4.4。\hfill
-\hyperlink{interp}{\key{插值}}\quad\hyperlink{gs}{\key{GS 与粗矩阵}}\quad\hyperlink{res}{\key{残量}}\quad\hyperlink{err}{\key{误差}}\quad\hyperlink{derive}{\key{推导}}\quad\hyperlink{projection}{\key{投影实验}}}
+\hyperlink{interp}{\key{插值}}\quad\hyperlink{gs}{\key{GS 与粗矩阵}}\quad\hyperlink{res}{\key{残量}}\quad\hyperlink{err}{\key{误差}}\quad\hyperlink{derive}{\key{推导}}\quad\hyperlink{projection}{\key{投影}}\quad\hyperlink{actual}{\key{校正量}}}
 \end{frame}
 
 \renewcommand{\appendixname}{答疑}
@@ -646,7 +642,40 @@ $A_h\mathbf e_m=\mathbf r_m$。实验中用稀疏直接法得到的 $u_h^\star$ 
 8 & 49 & \key{$\RemovedEight\%$}\\\bottomrule
 \end{tabular*}
 \end{columns}
-\subnote{$P$ 表示从各粗空间到 $n=32$ 的复合延拓，$\mathbf q=P(P^TA_hP)^{-1}P^TA_h\mathbf e_5$。此处只比较两个空间的近似能力。}
+\subnote{$P$ 表示从各粗空间到 $n=32$ 的复合延拓，$\mathbf q=P(P^TA_hP)^{-1}P^TA_h\mathbf e_5$。\hfill\hyperlink{edge}{\key{返回第 15 页}}}
+\end{frame}
+
+\begin{frame}[label=actual]{第 6 轮 V 循环实际加回了多少校正量？}
+样本 11，$n=32$，$n_0=4$，$\kappa=10^6$。沿第 15 页的 $AC$ 取值，纵轴放大到 $10^{-6}$ 量级。
+\par\vspace{.38cm}
+\begin{columns}[c,onlytextwidth]
+\column{.525\textwidth}\centering
+\begin{tikzpicture}[x=.75cm,y=2.5cm,>=Latex]
+\foreach \y/\t in {0/0,.4/0.4,.8/0.8,1.2/1.2}{
+  \draw[Muted!22] (0,\y)--(8,\y);
+  \node[left,Muted,font=\footnotesize] at (0,\y) {\t};}
+\node[Muted,font=\footnotesize] at (.22,1.48) {$\times 10^{-6}$};
+\draw[Muted!60,dotted] (4,0)--(4,1.4);
+\foreach \x/\t in {0/A,4/B,8/C}
+  \node[below,font=\small] at (\x,-.035) {$\t$};
+\draw[Teal,line width=1.4pt] plot[mark=*,mark size=1.6pt] coordinates {\CycleCorrection};
+\draw[Navy,line width=1.1pt,dashed] plot coordinates {\CycleBottom};
+\node[Teal,anchor=west,font=\small\bfseries] at (0,1.05) {细层收到的校正量};
+\node[Navy,anchor=west,font=\footnotesize] (direct) at (.05,.62) {最粗层解的线性延拓};
+\draw[->,Navy] (direct.south) -- (2.6,.081);
+\end{tikzpicture}
+\column{.435\textwidth}
+\heading{在后向扫描前记录校正量}
+实线取自代码 \texttt{lev.P @ ec}，包含\\[.08cm]
+中间层的平滑和校正。虚线只将\\[.08cm]
+最粗层的解逐层插值到细网格。
+\gap
+\heading[Navy]{看平台上的中点 $B$}
+第 5 轮后，误差约为 $0.0158$。\\[.08cm]
+本次加回的校正量只有
+$\CycleAtB\times10^{-7}$。
+\end{columns}
+\subnote{第 24 页单独比较两个粗空间。这里记录完整 V 循环中的一次上行校正。\hfill\hyperlink{edge}{\key{返回第 15 页}}}
 \end{frame}
 
 \end{document}
