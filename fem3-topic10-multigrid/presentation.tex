@@ -351,6 +351,40 @@ $n$ & 未知量 $N$ & 循环数\\\midrule
 \end{frame}
 
 % 14
+\begin{frame}[label=energy]{GS 和粗网格校正如何最小化误差能量？}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+设当前误差为 $\mathbf e$，残量为 $\mathbf r=A_h\mathbf e$。给当前解加上校正量 $\mathbf q$ 后，误差能量为
+\[
+  \mathcal E(\mathbf q)=\|\mathbf e-\mathbf q\|_{A_h}^2
+  =(\mathbf e-\mathbf q)^T A_h(\mathbf e-\mathbf q).
+\]
+\vspace{.13cm}
+\begin{columns}[T,onlytextwidth]
+\column{.465\textwidth}
+\heading{GS 每次只调整一个节点}
+固定其余节点，沿第 $i$ 个坐标方向\\[.07cm]
+$\mathbf d_i$ 选择最优改变量 $\delta$。
+\[
+  \min_{\delta}\mathcal E(\delta\mathbf d_i)
+  \quad\Rightarrow\quad \delta=\frac{r_i}{(A_h)_{ii}}
+\]
+单独改变节点值会在平台上产生梯度。
+\column{.49\textwidth}
+\heading[Orange]{精确粗网格校正同时调整多个节点}
+在粗空间能表示的所有校正量 $P\mathbf c$ 中，\\[.07cm]
+选取使剩余误差能量最小的一个。
+\[
+  \min_{\mathbf c}\mathcal E(P\mathbf c)
+  \quad\Rightarrow\quad P^TA_hP\mathbf c=P^T\mathbf r
+\]
+最优校正仍受粗基函数形状的限制。
+\end{columns}
+\par\vspace{.31cm}
+{\color{Navy!16}\hrule}\vspace{.17cm}
+\meta{V 循环在中间层递归近似求解，最粗层直接求解。停止条件仍为相对残量。\hfill\hyperlink{derive}{\key{查看推导}}}
+\end{frame}
+
+% 15
 \begin{frame}{为什么一条粗网格边难以拟合这段误差？}
 \begin{columns}[c,onlytextwidth]
 \column{.53\textwidth}
@@ -391,40 +425,6 @@ v_H(B)=\frac{v_H(A)+v_H(C)}{2}
 使相邻高导块的剩余误差能量增大。
 \end{columns}
 \subnote{截线 $y=1/2$，$x\in[1/2,3/4]$。虚线仅演示端点插值。每边 8 等分时，粗层函数可以在 $B$ 处改变斜率。}
-\end{frame}
-
-% 15
-\begin{frame}[label=energy]{GS 和粗网格校正如何最小化误差能量？}
-\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
-设当前误差为 $\mathbf e$，残量为 $\mathbf r=A_h\mathbf e$。给当前解加上校正量 $\mathbf q$ 后，误差能量为
-\[
-  \mathcal E(\mathbf q)=\|\mathbf e-\mathbf q\|_{A_h}^2
-  =(\mathbf e-\mathbf q)^T A_h(\mathbf e-\mathbf q).
-\]
-\vspace{.13cm}
-\begin{columns}[T,onlytextwidth]
-\column{.465\textwidth}
-\heading{GS 每次只调整一个节点}
-固定其余节点，沿第 $i$ 个坐标方向\\[.07cm]
-$\mathbf d_i$ 选择最优改变量 $\delta$。
-\[
-  \min_{\delta}\mathcal E(\delta\mathbf d_i)
-  \quad\Rightarrow\quad \delta=\frac{r_i}{(A_h)_{ii}}
-\]
-单独改变节点值会在平台上产生梯度。
-\column{.49\textwidth}
-\heading[Orange]{精确粗网格校正同时调整多个节点}
-在粗空间能表示的所有校正量 $P\mathbf c$ 中，\\[.07cm]
-选取使剩余误差能量最小的一个。
-\[
-  \min_{\mathbf c}\mathcal E(P\mathbf c)
-  \quad\Rightarrow\quad P^TA_hP\mathbf c=P^T\mathbf r
-\]
-最优校正仍受粗基函数形状的限制。
-\end{columns}
-\par\vspace{.31cm}
-{\color{Navy!16}\hrule}\vspace{.17cm}
-\meta{V 循环在中间层递归近似求解，最粗层直接求解。停止条件仍为相对残量。\hfill\hyperlink{derive}{\key{查看推导}}}
 \end{frame}
 
 % 16
@@ -610,7 +610,7 @@ $A_h\mathbf e_m=\mathbf r_m$。实验中用稀疏直接法得到的 $u_h^\star$ 
   \underbrace{(P^TAP)}_{A_H}\mathbf c=P^T\mathbf r .
 \]
 \end{columns}
-\meta{$A$ 对称正定且 $P$ 列满秩，所以两种校正量都唯一。\hfill\hyperlink{energy}{\key{返回第 15 页}}}
+\meta{$A$ 对称正定且 $P$ 列满秩，所以两种校正量都唯一。\hfill\hyperlink{energy}{\key{返回第 14 页}}}
 \end{frame}
 
 \begin{frame}[label=projection]{单独做一次精确粗空间校正，能消除多少能量？}
@@ -633,7 +633,7 @@ $A_h\mathbf e_m=\mathbf r_m$。实验中用稀疏直接法得到的 $u_h^\star$ 
 \node[Teal,anchor=west,font=\footnotesize] at (.25,10.2) {8 等分校正量};
 \node[Navy,anchor=west,font=\footnotesize] at (.25,2.5) {4 等分校正量};
 \end{tikzpicture}
-\subnote{沿第 14 页的 $AC$ 显示校正前的误差和两种校正量。}
+\subnote{沿第 15 页的 $AC$ 显示校正前的误差和两种校正量。}
 \column{.442\textwidth}
 \heading{全域误差能量的降幅}
 \[
