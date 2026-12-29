@@ -2,6 +2,7 @@
 from pathlib import Path
 import json
 import numpy as np
+from energy_projection import project
 ROOT=Path(__file__).resolve().parent.parent
 S=json.loads((ROOT/'data/results.json').read_text())
 def sci(x):
@@ -51,6 +52,13 @@ with np.load(ROOT/'data/slow_sample.npz') as z:
     ids = np.flatnonzero((y == .5) & (x >= .5) & (x <= .75))
     ids = ids[np.argsort(x[ids])]
     assert np.allclose(x[ids], np.arange(16,25)/32)
+    # AB borders a high-conductivity block above it, BC borders two low ones.
+    assert np.array_equal(tile[4:6, 3:5], [[0, 1], [0, 0]])
+    for n, (q, fraction) in project(z).items():
+        tag = 'Four' if n == 4 else 'Eight'
+        coords = ' '.join(f'({i},{1000*w:.9f})' for i,w in enumerate(q[ids]))
+        out += command('Proj'+tag, coords)
+        out += command('Removed'+tag, f'{100*fraction:.5f}' if n == 4 else f'{100*fraction:.1f}')
     v = e[ids]
     mid = (v[0]+v[-1])/2
     out += command('EdgeCurve', ' '.join(f'({i},{1000*w:.7f})' for i,w in enumerate(v)))

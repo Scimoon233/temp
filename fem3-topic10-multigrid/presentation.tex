@@ -351,43 +351,83 @@ $n$ & 未知量 $N$ & 循环数\\\midrule
 \end{frame}
 
 % 14
-\begin{frame}{为什么最粗网格难以表示这段误差？}
+\begin{frame}{为什么一条粗网格边难以拟合这段误差？}
 \begin{columns}[c,onlytextwidth]
-\column{.54\textwidth}
-\heading{沿最粗网格的一条边观察误差}
+\column{.53\textwidth}
+\heading{样本 11 的第 5 轮误差}
 \centering
-\begin{tikzpicture}[x=.74cm,y=.182cm,>=Latex]
+\begin{tikzpicture}[x=.72cm,y=.185cm,>=Latex]
+\fill[Teal!9] (0,0) rectangle (4,18.2);
 \foreach \y/\t in {0/0,8/0.008,16/0.016}{
   \draw[Muted!22] (0,\y)--(8,\y);
   \node[left,Muted,font=\footnotesize] at (0,\y) {\t};}
-\draw[Muted!75] (0,18) --(0,0)--(8.22,0);
+\draw[Muted!75] (0,18.2) --(0,0)--(8.2,0);
 \foreach \x/\t in {0/A,4/B,8/C}{
   \node[below,font=\small] at (\x,-.38) {$\t$};}
-\draw[Teal,line width=1.35pt,dashed] (0,\EdgeLeft)--(8,\EdgeRight);
-\draw[Orange,line width=1.4pt] plot[mark=*,mark size=1.7pt] coordinates {\EdgeCurve};
-\draw[Muted,dotted,thick] (4,0)--(4,\EdgeMiddle);
+\draw[Teal,line width=1.3pt,dashed] (0,\EdgeLeft)--(8,\EdgeRight);
+\draw[Orange,line width=1.4pt] plot[mark=*,mark size=1.6pt] coordinates {\EdgeCurve};
+\draw[Muted,dotted,thick] (4,0)--(4,\EdgeMean);
+\draw[<->,Navy,thick] (4,8.85)--(4,14.8);
 \fill[Teal] (4,\EdgeMean) circle[radius=2.2pt];
 \fill[Orange] (4,\EdgeMiddle) circle[radius=2.2pt];
-\draw[Orange,line width=1.5pt] (0,-5.7)--(.68,-5.7);
-\node[right,font=\footnotesize] at (.74,-5.7) {细网格误差};
-\draw[Teal,line width=1.5pt,dashed] (4.2,-5.7)--(4.92,-5.7);
-\node[right,font=\footnotesize] at (4.96,-5.7) {端点线性插值};
+\node[Orange,anchor=west,font=\small] at (4.25,16.3) {$\MidObserved$};
+\node[Teal,anchor=east,font=\small] at (3.8,6.7) {$\MidLinear$};
+\node[Teal,font=\footnotesize] at (2,2.35) {紧邻高导块};
+\draw[Orange,line width=1.5pt] (-.3,-5.8)--(.38,-5.8);
+\node[right,font=\footnotesize] at (.45,-5.8) {细网格误差};
+\draw[Teal,line width=1.5pt,dashed] (3.95,-5.8)--(4.67,-5.8);
+\node[right,font=\footnotesize] at (4.71,-5.8) {端点连线};
 \end{tikzpicture}
-\subnote{样本 11，第 5 轮。\quad $y=1/2$，$x$ 从 $1/2$ 到 $3/4$。}
-\column{.423\textwidth}
-\heading{粗网格边上只能线性变化}
-$A$ 和 $C$ 是相邻粗节点，$B$ 是中点。\\[.07cm]
-由两端误差线性插值得到中点值
+\column{.437\textwidth}
+\heading{每边 4 等分时，$AC$ 是一条边}
+粗层函数 $v_H$ 在 $AC$ 上只能是直线。\\[.08cm]
+因此，中点 $B$ 的值由两端决定。
 \[
-\frac{e_5(A)+e_5(C)}{2}\approx\textcolor{Teal}{\MidLinear}
+v_H(B)=\frac{v_H(A)+v_H(C)}{2}
 \]
-实际中点误差 $e_5(B)\approx\textcolor{Orange}{\MidObserved}$。
-\par\vspace{.32cm}
-要同时匹配这三个点，粗网格函数\\[.07cm]
-需要在 $B$ 处改变斜率。
+\heading[Orange]{如果校正量匹配两端误差}
+虚线在 $B$ 处约为实际误差的一半。\\[.08cm]
+按虚线校正会在 $AB$ 上引入斜率，\\[.08cm]
+使相邻高导块的剩余误差能量增大。
 \end{columns}
+\subnote{截线 $y=1/2$，$x\in[1/2,3/4]$。虚线仅演示端点插值。每边 8 等分时，粗层函数可以在 $B$ 处改变斜率。}
 \end{frame}
+
 % 15
+\begin{frame}[label=energy]{GS 和粗网格校正如何最小化误差能量？}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+设当前误差为 $\mathbf e$，残量为 $\mathbf r=A_h\mathbf e$。给当前解加上校正量 $\mathbf q$ 后，误差能量为
+\[
+  \mathcal E(\mathbf q)=\|\mathbf e-\mathbf q\|_{A_h}^2
+  =(\mathbf e-\mathbf q)^T A_h(\mathbf e-\mathbf q).
+\]
+\vspace{.13cm}
+\begin{columns}[T,onlytextwidth]
+\column{.465\textwidth}
+\heading{GS 每次只调整一个节点}
+固定其余节点，沿第 $i$ 个坐标方向\\[.07cm]
+$\mathbf d_i$ 选择最优改变量 $\delta$。
+\[
+  \min_{\delta}\mathcal E(\delta\mathbf d_i)
+  \quad\Rightarrow\quad \delta=\frac{r_i}{(A_h)_{ii}}
+\]
+单独改变节点值会在平台上产生梯度。
+\column{.49\textwidth}
+\heading[Orange]{精确粗网格校正同时调整多个节点}
+在粗空间能表示的所有校正量 $P\mathbf c$ 中，\\[.07cm]
+选取使剩余误差能量最小的一个。
+\[
+  \min_{\mathbf c}\mathcal E(P\mathbf c)
+  \quad\Rightarrow\quad P^TA_hP\mathbf c=P^T\mathbf r
+\]
+最优校正仍受粗基函数形状的限制。
+\end{columns}
+\par\vspace{.31cm}
+{\color{Navy!16}\hrule}\vspace{.17cm}
+\meta{V 循环在中间层递归近似求解，最粗层直接求解。停止条件仍为相对残量。\hfill\hyperlink{derive}{\key{查看推导}}}
+\end{frame}
+
+% 16
 \stage{网格对照}
 \begin{frame}{加密细网格后，样本 11 仍未在 100 轮内达标}
 固定样本 11 和 $\kappa=10^4$，最粗网格始终取 $n_0=4$。
@@ -409,7 +449,7 @@ $n$ & 未知量 $N$ & $R_{100}$\\\midrule
 \end{columns}
 \end{frame}
 
-% 16
+% 17
 \begin{frame}{最粗网格与材料块对齐后，样本 11 在第 29 轮达标}
 回到 $\kappa=10^6$、$n=32$ 的实验，将最粗网格从每边 4 等分改为 8 等分。
 \par\vspace{.34cm}
@@ -431,7 +471,7 @@ V 循环数 & \warn{$100^*$} & \key{\AlignedCycles}\\\bottomrule
 \end{columns}
 \end{frame}
 
-% 17
+% 18
 \stage{结论}
 \begin{frame}[label=summary]{材料分布影响收敛，粗网格的选择也很重要}
 \heading{对比度相同的样本，收敛速度也可能相差很大}
@@ -444,8 +484,8 @@ $n=32$ 时，常系数只需 14 轮。$\kappa=10^6$ 时，四组用了 38 至 93
 将 $n_0$ 从 4 改为 8 后，样本 11 在第 29 轮达标，最粗层的未知量从 9 个增至 49 个。
 \par\vspace{.52cm}
 {\color{Navy!16}\hrule}\vspace{.22cm}
-\meta{Yuwen Li，Note 4 · Iterative Methods，第 12--16 页，算法 4.2 和 4.4。\hfill
-\hyperlink{interp}{\key{插值}}\quad\hyperlink{gs}{\key{GS 与粗矩阵}}\quad\hyperlink{res}{\key{残量}}\quad\hyperlink{err}{\key{误差}}}
+\meta{Note 4，第 12--16 页，算法 4.2 和 4.4。\hfill
+\hyperlink{interp}{\key{插值}}\quad\hyperlink{gs}{\key{GS 与粗矩阵}}\quad\hyperlink{res}{\key{残量}}\quad\hyperlink{err}{\key{误差}}\quad\hyperlink{derive}{\key{推导}}\quad\hyperlink{projection}{\key{投影实验}}}
 \end{frame}
 
 \renewcommand{\appendixname}{答疑}
@@ -541,4 +581,72 @@ $\kappa=10^6$ 时，样本 37 为 \FastDirectResidual{}，样本 11 为 \SlowDir
 \heading{残量和迭代误差由刚度矩阵联系起来}
 $A_h\mathbf e_m=\mathbf r_m$。实验中用稀疏直接法得到的 $u_h^\star$ 近似 $u_h$，估计第 5 轮迭代误差。
 \end{frame}
+
+\begin{frame}[label=derive]{如何从能量最小化推导 GS 更新和 Galerkin 方程？}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+记 $A=A_h$，$\mathbf r=\mathbf b-A\mathbf u=A\mathbf e$。把校正后的误差能量展开，得到
+\[
+ \mathcal E(\mathbf q)=
+ \underbrace{\mathbf e^TA\mathbf e}_{\text{与校正量无关}}
+ -2\mathbf q^T\mathbf r+\mathbf q^TA\mathbf q.
+\]
+\begin{columns}[T,onlytextwidth]
+\column{.46\textwidth}
+\heading{GS 单点更新}
+取 $\mathbf q=\delta\mathbf d_i$，$\mathbf d_i$ 为单位坐标向量。
+\[
+\frac{d\mathcal E}{d\delta}=-2r_i+2 A_{ii}\delta=0
+\]
+所以 $u_i\gets u_i+r_i/A_{ii}$。\\[.1cm]
+下一节点立即使用刚更新的值。
+\column{.49\textwidth}
+\heading[Orange]{Galerkin 粗层校正}
+取 $\mathbf q=P\mathbf c$，对粗层系数 $\mathbf c$ 求导。
+\[
+\nabla_{\mathbf c}\mathcal E=-2P^T\mathbf r+2P^TAP\mathbf c=\mathbf0
+\]
+整理得到粗层校正方程
+\[
+  \underbrace{(P^TAP)}_{A_H}\mathbf c=P^T\mathbf r .
+\]
+\end{columns}
+\meta{$A$ 对称正定且 $P$ 列满秩，所以两种校正量都唯一。\hfill\hyperlink{energy}{\key{返回第 15 页}}}
+\end{frame}
+
+\begin{frame}[label=projection]{单独做一次精确粗空间校正，能消除多少能量？}
+对样本 11 的同一个 $\mathbf e_5$，分别投影到每边 4 等分和 8 等分的空间，全程不做 GS 扫描。
+\par\vspace{.32cm}
+\begin{columns}[c,onlytextwidth]
+\column{.52\textwidth}
+\centering
+\begin{tikzpicture}[x=.71cm,y=.175cm]
+\foreach \y/\t in {0/0,8/0.008,16/0.016}{
+  \draw[Muted!22] (0,\y)--(8,\y);
+  \node[left,Muted,font=\footnotesize] at (0,\y) {\t};}
+\draw[Muted!75] (0,18) --(0,0)--(8.2,0);
+\foreach \x/\t in {0/A,4/B,8/C}{
+  \node[below,font=\small] at (\x,-.38) {$\t$};}
+\draw[Orange,line width=1.3pt] plot[mark=*,mark size=1.45pt] coordinates {\EdgeCurve};
+\draw[Teal,line width=1.4pt,dashed] plot coordinates {\ProjEight};
+\draw[Navy,line width=1.35pt,densely dotted] plot coordinates {\ProjFour};
+\node[Orange,anchor=west,font=\footnotesize] at (4.4,16.2) {原误差};
+\node[Teal,anchor=west,font=\footnotesize] at (.25,10.2) {8 等分校正量};
+\node[Navy,anchor=west,font=\footnotesize] at (.25,2.5) {4 等分校正量};
+\end{tikzpicture}
+\subnote{沿第 14 页的 $AC$ 显示校正前的误差和两种校正量。}
+\column{.442\textwidth}
+\heading{全域误差能量的降幅}
+\[
+ 1-\frac{\|\mathbf e_5-\mathbf q\|_{A_h}^2}{\|\mathbf e_5\|_{A_h}^2}
+\]
+\tabstyle
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}\toprule
+每边等分 & 自由度 & 能量降幅\\\midrule
+4 & 9 & $\RemovedFour\%$\\
+8 & 49 & \key{$\RemovedEight\%$}\\\bottomrule
+\end{tabular*}
+\end{columns}
+\subnote{$P$ 表示从各粗空间到 $n=32$ 的复合延拓，$\mathbf q=P(P^TA_hP)^{-1}P^TA_h\mathbf e_5$。此处只比较两个空间的近似能力。}
+\end{frame}
+
 \end{document}
